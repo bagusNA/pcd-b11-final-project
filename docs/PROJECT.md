@@ -4,7 +4,7 @@
 **Mata Kuliah:** Pengolahan Citra Digital
 **Kategori Proyek:** Analisis Citra Penginderaan Jauh
 **Lokasi Penelitian:** Desa Timbulsloko, Kabupaten Demak, Jawa Tengah, Indonesia
-**Status:** Perencanaan dan pengembangan metodologi
+**Status:** Implementasi berjalan. Notebook 01 (preprocessing) dan Notebook 04–06 (water index, segmentasi, deteksi batas) sudah tersedia. Evaluasi terhadap ground truth menunggu mask air-darat (lihat bagian 18).
 
 ---
 
@@ -15,7 +15,7 @@
 | Nama Proyek | Deteksi Kemunduran Garis Pantai akibat Abrasi dan Rob di Pesisir Demak |
 | Lokasi | Pesisir Demak, Jawa Tengah |
 | Objek Penelitian | Batas antara badan air dan daratan (garis pantai) |
-| Dataset | Landsat 8/9 dan Sentinel-2 |
+| Dataset | Landsat 8/9 dan Sentinel-2 (yang sudah dipakai sejauh ini: Sentinel-2 L2A tanggal 12 Agu 2016 dan 26 Jun 2026) |
 | Format Data | Citra satelit multispektral |
 | Bahasa Pemrograman | Python |
 | Platform | Google Colab dan Google Earth Engine |
@@ -113,6 +113,31 @@ COPERNICUS/S2_SR_HARMONIZED
 
 Perbedaan resolusi spasial harus diperhatikan. Untuk perbandingan NDWI dan MNDWI pada Sentinel-2, gunakan grid yang konsisten sesuai resolusi kanal yang digunakan. Untuk perbandingan langsung antarsensor, samakan proyeksi dan resolusi analisis, misalnya 30 meter.
 
+### 3.1.1 Dataset yang Digunakan Saat Ini
+
+Dataset yang sudah dikumpulkan (paket `pcd.zip`) hanya berisi Sentinel-2 L2A. Citra Landsat 8/9 belum digunakan.
+
+| Atribut | Tahun 2016 | Tahun 2026 |
+|---|---|---|
+| Sensor / level | Sentinel-2 L2A | Sentinel-2 L2A |
+| Tanggal akuisisi | 12 Agustus 2016 | 26 Juni 2026 |
+| Kanal | B03 (Green), B04 (Red), B08 (NIR), B11 (SWIR1) | B03, B04, B08, B11 |
+| Format | GeoTIFF per kanal, nilai reflektansi float32 (varian "Raw") | sama |
+| Ukuran grid | 585 × 587 piksel | 585 × 587 piksel |
+| Sistem koordinat | EPSG:4326 (derajat) | EPSG:4326 (derajat) |
+| Ukuran piksel | sekitar 9,9 m (grid 10 m) | sekitar 9,9 m (grid 10 m) |
+| Piksel valid | 178.916 (52,1%) | 178.916 (52,1%) |
+| Piksel nodata | 47,9% (bernilai 0 di tepi citra yang miring) | 47,9% |
+| Kanal indeks air | B03, B08, B11 | B03, B08, B11 |
+
+Catatan penggunaan data:
+
+1. Kanal B11 (SWIR1, aslinya 20 m) sudah berada pada grid yang sama dengan B03 dan B08, sehingga NDWI dan MNDWI dihitung pada grid 10 m yang konsisten.
+2. Piksel nodata harus dikeluarkan dari histogram, penentuan threshold Otsu, ekstraksi tepi, dan seluruh metrik evaluasi. Jika tidak, tepi citra terbaca sebagai garis pantai dan nilai akurasi menjadi terlalu optimistis.
+3. Data awan (SCL/QA) belum disertakan dalam paket. Pemeriksaan sisa awan dilakukan secara visual pada Notebook 01.
+4. Hanya ada satu citra per tahun. Kondisi pasang surut pada kedua tanggal belum diketahui, sehingga selisih posisi waterline antara 2016 dan 2026 belum dapat dipisahkan dari pengaruh pasang surut (lihat bagian 6.3).
+5. Pembagian data: 2016 sebagai data pengembangan (penentuan parameter), 2026 sebagai data uji. Dengan hanya dua tanggal, tidak ada data validasi terpisah, sehingga hal ini dicatat sebagai keterbatasan.
+
 ### 3.2 Data Pendukung
 
 | Data | Sumber | Kegunaan |
@@ -135,6 +160,14 @@ Sumber ground truth:
 4. Pengukuran lapangan GPS apabila tersedia.
 
 Ground truth harus dibuat secara independen dari hasil algoritma yang diuji. Jika menggunakan digitasi visual, sumber citra, tanggal, skala, dan ketidakpastian interpretasinya perlu dicatat.
+
+**Status ground truth saat ini:** berkas `GroundTruth_2016.png` dan `GroundTruth_2026.png` di dalam `pcd.zip` berupa gambar figur (Citra Asli, Histogram Stretching, CLAHE) dengan garis merah yang digambar di atas panel CLAHE. Berkas tersebut belum dapat dipakai untuk menghitung IoU, Dice, atau F1 karena:
+
+1. ukuran gambar (4245 × 1349 dan 5345 × 1833 piksel) tidak sama dengan raster (585 × 587 piksel) dan tidak memiliki georeferensi;
+2. berupa garis atau lingkaran anotasi, bukan mask biner air-darat;
+3. cakupannya adalah figur tiga panel, sehingga tidak sejajar piksel dengan citra satelit.
+
+Yang dibutuhkan: mask biner air-darat per tahun (putih = air, hitam = darat) yang sejajar dengan raster 585 × 587, dinamai `GT_mask_2016.png` dan `GT_mask_2026.png`, diletakkan di folder `pcd/2016/` dan `pcd/2026/`. Notebook 04–06 mencari berkas ini secara otomatis.
 
 ---
 
@@ -836,6 +869,8 @@ Struktur notebook mengikuti urutan pengerjaan dan luaran yang diminta dosen.
 | 09 | Shoreline Change | Overlay, transek, dan perhitungan perubahan |
 | 10 | Comparative Analysis | Perbandingan seluruh teknik, evaluasi, dan kesimpulan |
 
+**Catatan pelaksanaan:** Notebook 04, 05, dan 06 dikerjakan sebagai tiga berkas terpisah sesuai tabel di atas: `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, dan `notebooks/06_edge_detection.ipynb`. Setiap notebook dapat dijalankan sendiri. Fungsi yang dipakai berada di `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, dan `src/evaluation.py`. Citra dibaca dari `data/raw/sentinel2/<tahun>/`, mask ground truth dari `data/ground_truth/masks/`, hasil olahan ditulis ke `data/processed/` (ndwi, mndwi, segmentation, edges, contours), serta gambar, peta, dan tabel ke `results/figures`, `results/maps`, dan `results/metrics`. Notebook 01–03 dikerjakan terpisah oleh Fauzan.
+
 ### Format Implementasi Setiap Teknik
 
 Setiap teknik pengolahan citra wajib mempunyai struktur berikut:
@@ -1085,6 +1120,78 @@ Susunan laporan:
 
 ---
 
-**Status Proyek:** Perencanaan dan pengembangan metodologi.
+# 18. Status Implementasi dan Hasil Sementara (Notebook 04–06)
+
+**Pelaksana:** Fikhar Riyazul Islam (11240131)
+**Berkas:** `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`
+**Data:** Sentinel-2 L2A, 12 Agu 2016 dan 26 Jun 2026 (lihat bagian 3.1.1)
+**Penting:** angka di bawah dihitung langsung dari citra tanpa ground truth. Angka ini menggambarkan distribusi indeks dan luas hasil segmentasi, **bukan akurasi**. Nilai IoU, Dice, Precision, Recall, F1, dan Mean Boundary Distance belum diisi karena menunggu mask ground truth yang benar (bagian 3.3).
+
+## 18.1 Konfigurasi yang Dijalankan
+
+| Notebook | Teknik | Parameter |
+|---|---|---|
+| 04 | NDWI dan MNDWI | NDWI = (B03 − B08)/(B03 + B08); MNDWI = (B03 − B11)/(B03 + B11); piksel nodata dikeluarkan |
+| 05 | Fixed Threshold | T = 0 sebagai baseline; sweep T dari −0,30 sampai 0,40 (langkah 0,02); T terbaik ditentukan pada 2016 setelah ground truth tersedia |
+| 05 | Otsu Threshold | dihitung pada piksel valid saja |
+| 06 | Morphological Operation | kernel elips: Opening 3×3, lalu Closing 5×5; Morphological Gradient 3×3 |
+| 06 | Canny | Gaussian σ = 1,0; ambang hysteresis 50 dan 150 pada mask; komponen tepi kurang dari 20 piksel dianggap noise |
+| 06 | Evaluasi batas | toleransi pencocokan 1 dan 2 piksel (sekitar 10 dan 20 m); tepi dalam jarak 3 piksel dari area nodata dibuang |
+| Semua | Random seed | 42 |
+
+## 18.2 Hasil Sementara Notebook 04: Distribusi Indeks Air (piksel valid)
+
+| Tahun | Indeks | Median | % piksel > 0 | Threshold Otsu | Separabilitas |
+|---|---|---|---|---|---|
+| 2016 | NDWI | 0,287 | 72,1 | 0,163 | 0,720 |
+| 2016 | MNDWI | 0,472 | 79,4 | 0,339 | 0,744 |
+| 2026 | NDWI | 0,630 | 76,9 | 0,206 | 0,837 |
+| 2026 | MNDWI | 0,828 | 86,9 | 0,423 | 0,811 |
+
+Separabilitas adalah rasio varians antarkelas Otsu terhadap varians total (0–1). Nilainya hanya mengukur seberapa mudah histogram dipisah menjadi dua kelas, dan belum menunjukkan ketepatan terhadap kenyataan di lapangan. Pada 2016 MNDWI sedikit lebih tinggi, sedangkan pada 2026 NDWI sedikit lebih tinggi, sehingga selisihnya kecil dan belum cukup untuk menyatakan indeks yang lebih baik.
+
+## 18.3 Hasil Sementara Notebook 05: Luas Air Hasil Segmentasi
+
+| Tahun | Indeks | Metode | Threshold | Persen piksel valid sebagai air | Luas air (km²) |
+|---|---|---|---|---|---|
+| 2016 | NDWI | Fixed | 0,000 | 72,1 | 12,62 |
+| 2016 | NDWI | Otsu | 0,163 | 60,2 | 10,55 |
+| 2016 | MNDWI | Fixed | 0,000 | 79,4 | 13,90 |
+| 2016 | MNDWI | Otsu | 0,339 | 59,4 | 10,41 |
+| 2026 | NDWI | Fixed | 0,000 | 76,9 | 13,48 |
+| 2026 | NDWI | Otsu | 0,206 | 71,2 | 12,48 |
+| 2026 | MNDWI | Fixed | 0,000 | 86,9 | 15,22 |
+| 2026 | MNDWI | Otsu | 0,423 | 72,6 | 12,72 |
+
+Pengamatan: luas air sangat bergantung pada threshold (MNDWI 2016 turun dari 79,4% ke 59,4% antara T = 0 dan Otsu). Baseline T = 0 belum tervalidasi dan kemungkinan melebihkan area air di zona lumpur, tambak, dan genangan. Selisih luas antara 2016 dan 2026 belum boleh ditafsirkan sebagai abrasi atau rob, karena kondisi pasang surut pada kedua tanggal belum diketahui.
+
+## 18.4 Hasil Sementara Notebook 06: Karakteristik Tepi (mask MNDWI Otsu setelah Opening dan Closing)
+
+| Tahun | Metode | Piksel tepi | Jumlah komponen | Komponen kecil (< 20 px) |
+|---|---|---|---|---|
+| 2016 | Morphological Gradient | 13.472 | 46 | 6 |
+| 2016 | Batas tipis 1 piksel dari mask | 6.741 | 53 | 22 |
+| 2016 | Canny pada mask | 9.017 | 61 | 16 |
+| 2016 | Canny langsung pada citra indeks | 24.352 | 742 | 421 |
+| 2026 | Morphological Gradient | 12.259 | 56 | 15 |
+| 2026 | Batas tipis 1 piksel dari mask | 6.132 | 57 | 23 |
+| 2026 | Canny pada mask | 8.067 | 70 | 22 |
+| 2026 | Canny langsung pada citra indeks | 15.584 | 507 | 331 |
+
+Pengamatan: Canny yang dijalankan langsung pada citra indeks menghasilkan ratusan fragmen tepi kecil (noise), sedangkan Canny pada mask hasil segmentasi jauh lebih bersih. Pada level ini kualitas tepi baru dinilai dari kontinuitas dan jumlah noise, belum dari kecocokan dengan garis pantai referensi.
+
+## 18.5 Yang Belum Diisi
+
+| Item | Syarat |
+|---|---|
+| IoU, Dice, Precision, Recall, F1, Accuracy segmentasi (bagian 8.2) | Mask ground truth air-darat 2016 dan 2026 |
+| Threshold tetap terbaik hasil sweep pada 2016 | Mask ground truth 2016 |
+| Precision, Recall, F1, Mean Boundary Distance, MAE, RMSE batas (bagian 8.3) | Mask ground truth, atau garis pantai hasil digitasi |
+| Kesimpulan indeks dan metode terbaik (bagian 7) | Seluruh evaluasi di atas |
+| Interpretasi perubahan 2016–2026 sebagai abrasi atau rob | Data pasang surut pada tanggal akuisisi dan validasi spasial |
+
+---
+
+**Status Proyek:** Implementasi berjalan. Notebook 04–06 sudah dijalankan pada data Sentinel-2 2016 dan 2026. Evaluasi akurasi menunggu ground truth.
 
 **Prinsip pelaksanaan:** Setiap teknik akan diimplementasikan, divisualisasikan, dievaluasi, dan dibandingkan. Nilai akurasi, hasil pengujian invariansi, laju abrasi, dan versi pustaka final hanya akan diisi setelah eksperimen benar-benar dilakukan.

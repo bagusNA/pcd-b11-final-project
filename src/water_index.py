@@ -1,0 +1,70 @@
+"""Water Index (Teknik 4): pembacaan band Sentinel-2, perhitungan NDWI dan MNDWI.
+
+Berisi juga fungsi bantu baca/tulis raster yang dipakai notebook 04-06.
+"""
+import glob
+import os
+
+import numpy as np
+import rasterio
+
+BANDS = ("B03", "B08", "B11")  # Green, NIR, SWIR1
+
+
+def load_bands(raw_dir, year):
+    """Baca B03 (Green), B08 (NIR), B11 (SWIR1) dari <raw_dir>/<year>/.
+
+    Return (bands, valid, profile). valid=False pada piksel nodata (tepi citra miring).
+    """
+    bands, profile = {}, None
+    for b in BANDS:
+        files = glob.glob(os.path.join(raw_dir, str(year), f"*_{b}_(Raw).tiff"))
+        if not files:
+            raise FileNotFoundError(f"Band {b} tahun {year} tidak ditemukan di {raw_dir}/{year}")
+        with rasterio.open(files[0]) as src:
+            bands[b] = src.read(1).astype("float32")
+            profile = src.profile
+    valid = (bands["B03"] > 0) & (bands["B08"] > 0) & (bands["B11"] > 0)
+    return bands, valid, profile
+
+
+def pixel_size_m(profile):
+    """Ukuran piksel (m). Raster ber-CRS EPSG:4326 (derajat), dikonversi dengan lintang tengah citra."""
+    t = profile["transform"]
+    lat = t.f + t.e * profile["height"] / 2
+    dx = abs(t.a) * 111320 * np.cos(np.radians(lat))
+    dy = abs(t.e) * 110574
+    return float(np.sqrt(dx * dy))
+
+
+def norm_diff(a, b):
+    """(a - b) / (a + b)"""
+    return ((a - b) / (a + b + 1e-9)).astype("float32")
+
+
+def compute_indices(bands, valid):
+    """Return (ndwi, mndwi); piksel nodata = NaN.
+
+    NDWI  = (Green - NIR)   / (Green + NIR)
+    MNDWI = (Green - SWIR1) / (Green + SWIR1)
+    """
+    ndwi = norm_diff(bands["B03"], bands["B08"])
+    mndwi = norm_diff(bands["B03"], bands["B11"])
+    ndwi[~valid] = np.nan
+    mndwi[~valid] = np.nan
+    return ndwi, mndwi
+
+
+def stretch(band, valid, p=(2, 98)):
+    """Histogram stretching persentil, hanya untuk visualisasi (bukan untuk perhitungan indeks)."""
+    lo, hi = np.percentile(band[valid], p)
+    return np.clip((band - lo) / (hi - lo), 0, 1)
+
+
+def save_tif(path, arr, profile, nodata=None, dtype=None):
+    """Simpan array sebagai GeoTIFF 1 band dengan georeferensi dari `profile`."""
+    prof = profile.copy()
+    prof.update(count=1, dtype=dtype or arr.dtype, nodata=nodata, compress="lzw")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with rasterio.open(path, "w", **prof) as dst:
+        dst.write(arr.astype(prof["dtype"]), 1)
