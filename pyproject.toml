@@ -1,0 +1,9 @@
+[project]
+name = "pcd-final-project"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "jupyterlab>=4.6.7",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+]
