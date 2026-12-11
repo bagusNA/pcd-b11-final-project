@@ -1,92 +1,92 @@
 # PROJECT.md
-# Deteksi Kemunduran Garis Pantai akibat Abrasi dan Rob di Pesisir Demak
+# Detection of Shoreline Retreat due to Coastal Erosion and Tidal Flooding in the Demak Coastal Area
 
-**Mata Kuliah:** Pengolahan Citra Digital
-**Kategori Proyek:** Analisis Citra Penginderaan Jauh
-**Lokasi Penelitian:** Desa Timbulsloko, Kabupaten Demak, Jawa Tengah, Indonesia
-**Status:** Implementasi berjalan. Notebook 01 (preprocessing) dan Notebook 04–06 (water index, segmentasi, deteksi batas) sudah tersedia. Evaluasi terhadap ground truth menunggu mask air-darat (lihat bagian 18).
+**Course:** Digital Image Processing
+**Project Category:** Remote Sensing Image Analysis
+**Study Area:** Timbulsloko Village, Demak Regency, Central Java, Indonesia
+**Status:** Implementation in progress. Notebook 01 (preprocessing) and Notebooks 04–06 (water index, segmentation, boundary detection) are available. Evaluation against ground truth is pending water–land masks (see Section 18).
 
 ---
 
-## 1. Informasi Proyek
+## 1. Project Information
 
-| Komponen | Keterangan |
+| Component | Description |
 |---|---|
-| Nama Proyek | Deteksi Kemunduran Garis Pantai akibat Abrasi dan Rob di Pesisir Demak |
-| Lokasi | Pesisir Demak, Jawa Tengah |
-| Objek Penelitian | Batas antara badan air dan daratan (garis pantai) |
-| Dataset | Landsat 8/9 dan Sentinel-2 (yang sudah dipakai sejauh ini: Sentinel-2 L2A tanggal 12 Agu 2016 dan 26 Jun 2026) |
-| Format Data | Citra satelit multispektral |
-| Bahasa Pemrograman | Python |
-| Platform | Google Colab dan Google Earth Engine |
-| Metode Indeks Air | NDWI dan MNDWI |
-| Metode Segmentasi | Fixed Threshold dan Otsu Threshold |
-| Metode Deteksi Batas | Morphological Operation dan Canny Edge Detection |
-| Ekstraksi Fitur | Chain Code dan Fourier Descriptor |
-| Analisis Perubahan | Perbandingan posisi garis pantai dan transek |
+| Project Name | Detection of Shoreline Retreat due to Coastal Erosion and Tidal Flooding in the Demak Coastal Area |
+| Location | Demak Coast, Central Java |
+| Object of Study | Boundary between water bodies and land (shoreline) |
+| Dataset | Landsat 8/9 and Sentinel-2 (used so far: Sentinel-2 L2A, 12 Aug 2016 and 26 Jun 2026) |
+| Data Format | Multispectral satellite imagery |
+| Programming Language | Python |
+| Platform | Google Colab and Google Earth Engine |
+| Water Index Methods | NDWI and MNDWI |
+| Segmentation Methods | Fixed Threshold and Otsu Threshold |
+| Boundary Detection Methods | Morphological Operations and Canny Edge Detection |
+| Feature Extraction | Chain Code and Fourier Descriptor |
+| Change Analysis | Comparison of shoreline position and transects |
 
 ---
 
-## 2. Latar Belakang
+## 2. Background
 
-Pada 7 Oktober 2026, pemerintah mengumumkan proyek pembangunan tanggul laut Pantura sepanjang 575 kilometer yang diawali dengan penanaman mangrove di Desa Timbulsloko, Kabupaten Demak. Program tersebut merupakan bagian dari pendekatan perlindungan pesisir yang menggabungkan infrastruktur fisik (*grey infrastructure*) dan solusi berbasis alam (*nature-based solution*), seperti penanaman mangrove.
+On 7 October 2026, the government announced a 575-kilometer sea wall project along the Pantura (the northern coast of Java), starting with mangrove planting in Timbulsloko Village, Demak Regency. The program is part of a coastal protection approach that combines physical infrastructure (*grey infrastructure*) with nature-based solutions, such as mangrove planting.
 
-Sumber: [Katadata - Giant Sea Wall Pantura Dimulai dengan Penanaman Mangrove di Demak](https://katadata.co.id/ekonomi-hijau/investasi-hijau/6ac63c3907686/giant-sea-wall-pantura-dimulai-dengan-penanaman-mangrove-di-demak).
+Source: [Katadata — Giant Sea Wall Pantura Begins with Mangrove Planting in Demak](https://katadata.co.id/ekonomi-hijau/investasi-hijau/6ac63c3907686/giant-sea-wall-pantura-dimulai-dengan-penanaman-mangrove-di-demak).
 
-Wilayah pesisir Demak menghadapi permasalahan abrasi, banjir rob, sedimentasi, dan perubahan kondisi lingkungan pesisir. Kondisi tersebut dapat menyebabkan perubahan posisi garis pantai serta berkurangnya luas daratan.
+The coastal area of Demak faces problems of coastal erosion, tidal flooding, sedimentation, and changes in coastal environmental conditions. These conditions can shift the shoreline position and reduce the land area.
 
-Penginderaan jauh menggunakan citra satelit memungkinkan pengamatan perubahan wilayah pesisir secara multitemporal. Citra Landsat 8/9 dan Sentinel-2 menyediakan informasi spektral yang dapat dimanfaatkan untuk membedakan badan air dan daratan.
+Remote sensing using satellite imagery enables multitemporal observation of coastal change. Landsat 8/9 and Sentinel-2 imagery provide spectral information that can be used to distinguish water bodies from land.
 
-Proyek ini menerapkan teknik pengolahan citra digital mulai dari pra-pemrosesan, peningkatan kualitas citra, transformasi indeks spektral, segmentasi, deteksi tepi, hingga ekstraksi fitur bentuk kontur.
+This project applies digital image processing techniques ranging from preprocessing, image quality enhancement, and spectral index transformation to segmentation, edge detection, and contour shape feature extraction.
 
-Hasil pengolahan kemudian digunakan untuk memperoleh representasi garis pantai dan membandingkan perubahan bentuk serta posisinya pada beberapa periode pengamatan.
+The processing results are then used to obtain a representation of the shoreline and to compare changes in its shape and position across several observation periods.
 
 ### 2.1 Problem Statement
 
-Bagaimana menerapkan dan membandingkan teknik pengolahan citra digital pada citra satelit Landsat 8/9 dan Sentinel-2 untuk memperoleh garis pantai secara otomatis serta mengidentifikasi perubahan bentuk dan posisi garis pantai di wilayah pesisir Demak?
+How can digital image processing techniques be applied to and compared on Landsat 8/9 and Sentinel-2 satellite imagery to obtain the shoreline automatically and identify changes in shoreline shape and position in the coastal area of Demak?
 
-Permasalahan teknis yang dikaji:
+Technical problems examined:
 
-1. Bagaimana pengaruh preprocessing dan peningkatan kualitas citra terhadap keterlihatan batas air dan daratan?
-2. Bagaimana perbedaan hasil NDWI dan MNDWI dalam mengidentifikasi badan air?
-3. Bagaimana efektivitas Fixed Threshold dan Otsu Threshold dalam melakukan segmentasi?
-4. Bagaimana Morphological Operation dan Canny Edge Detection membantu memperoleh batas garis pantai?
-5. Bagaimana Chain Code dan Fourier Descriptor merepresentasikan karakteristik bentuk garis pantai?
-6. Bagaimana hasil ekstraksi garis pantai dapat digunakan untuk mengukur perubahan posisi antartahun?
+1. How do preprocessing and image quality enhancement affect the visibility of the water–land boundary?
+2. How do NDWI and MNDWI differ in identifying water bodies?
+3. How effective are Fixed Threshold and Otsu Threshold for segmentation?
+4. How do Morphological Operations and Canny Edge Detection help obtain the shoreline boundary?
+5. How do Chain Code and Fourier Descriptor represent the shape characteristics of the shoreline?
+6. How can the extracted shorelines be used to measure interannual position change?
 
-### 2.2 Tujuan Proyek
+### 2.2 Project Objectives
 
-1. Mengimplementasikan minimal lima teknik pengolahan citra digital dalam satu pipeline.
-2. Meningkatkan kualitas citra satelit sebelum proses segmentasi.
-3. Membandingkan efektivitas NDWI dan MNDWI.
-4. Membandingkan metode thresholding untuk memisahkan badan air dan daratan.
-5. Mengekstraksi batas air dan daratan sebagai kontur garis pantai.
-6. Mengimplementasikan Chain Code dan Fourier Descriptor sebagai metode ekstraksi fitur.
-7. Mengevaluasi hasil setiap tahapan menggunakan data referensi.
-8. Menganalisis perubahan posisi garis pantai berdasarkan hasil ekstraksi multitemporal.
+1. Implement at least five digital image processing techniques in a single pipeline.
+2. Improve satellite image quality before segmentation.
+3. Compare the effectiveness of NDWI and MNDWI.
+4. Compare thresholding methods for separating water bodies and land.
+5. Extract the water–land boundary as a shoreline contour.
+6. Implement Chain Code and Fourier Descriptor as feature extraction methods.
+7. Evaluate the results of each stage using reference data.
+8. Analyze shoreline position change based on multitemporal extraction results.
 
-### 2.3 Ruang Lingkup
+### 2.3 Scope
 
-Fokus utama proyek adalah pengolahan citra digital dan ekstraksi garis pantai.
+The main focus of the project is digital image processing and shoreline extraction.
 
-Deteksi abrasi dilakukan melalui analisis perubahan posisi garis pantai pada beberapa waktu pengamatan.
+Erosion detection is carried out through analysis of shoreline position change over several observation times.
 
-Untuk rob, hasil citra dapat digunakan untuk mengidentifikasi indikasi genangan air pada waktu perekaman. Namun, satu citra optik tidak cukup untuk membuktikan kejadian rob berulang. Interpretasi rob membutuhkan informasi tambahan seperti waktu pasang surut, data ketinggian air, dan elevasi wilayah.
+For rob (tidal flooding), the imagery can be used to identify indications of water inundation at the recording time. However, a single optical image is not sufficient to prove repeated rob events. Interpreting rob requires additional information such as tide times, water level data, and regional elevation.
 
 ---
 
-## 3. Dataset dan Sumber Data
+## 3. Dataset and Data Sources
 
-### 3.1 Dataset Citra Satelit
+### 3.1 Satellite Imagery Dataset
 
-Dua sumber citra utama yang digunakan:
+Two main image sources are used:
 
-| Dataset | Resolusi Spektral | Kanal yang Digunakan | Kegunaan |
+| Dataset | Spatial Resolution | Bands Used | Purpose |
 |---|---|---|---|
-| Landsat 8/9 Collection 2 Level-2 | 30 meter | Green, NIR, SWIR1 | Analisis garis pantai multitemporal |
-| Sentinel-2 Level-2A | Green dan NIR 10 meter; SWIR1 20 meter | B3, B8, B11 | Ekstraksi garis pantai dengan detail spasial lebih tinggi |
+| Landsat 8/9 Collection 2 Level-2 | 30 meters | Green, NIR, SWIR1 | Multitemporal shoreline analysis |
+| Sentinel-2 Level-2A | Green and NIR 10 meters; SWIR1 20 meters | B3, B8, B11 | Shoreline extraction with higher spatial detail |
 
-Kanal yang digunakan untuk perhitungan indeks:
+Bands used for index calculation:
 
 **Landsat 8/9:**
 - Green: Band 3 (`SR_B3`)
@@ -98,7 +98,7 @@ Kanal yang digunakan untuk perhitungan indeks:
 - NIR: Band 8 (`B8`)
 - SWIR1: Band 11 (`B11`)
 
-Koleksi data Google Earth Engine:
+Google Earth Engine data collections:
 
 ```python
 # Landsat 8
@@ -111,239 +111,239 @@ LANDSAT/LC09/C02/T1_L2
 COPERNICUS/S2_SR_HARMONIZED
 ```
 
-Perbedaan resolusi spasial harus diperhatikan. Untuk perbandingan NDWI dan MNDWI pada Sentinel-2, gunakan grid yang konsisten sesuai resolusi kanal yang digunakan. Untuk perbandingan langsung antarsensor, samakan proyeksi dan resolusi analisis, misalnya 30 meter.
+Spatial resolution differences must be considered. When comparing NDWI and MNDWI on Sentinel-2, use a consistent grid according to the resolution of the bands used. For direct comparison between sensors, match the projection and analysis resolution, for example 30 meters.
 
-### 3.1.1 Dataset yang Digunakan Saat Ini
+### 3.1.1 Dataset Currently Used
 
-Dataset yang sudah dikumpulkan (paket `pcd.zip`) hanya berisi Sentinel-2 L2A. Citra Landsat 8/9 belum digunakan.
+The dataset collected so far (the `pcd.zip` package) contains only Sentinel-2 L2A. Landsat 8/9 imagery has not been used.
 
-| Atribut | Tahun 2016 | Tahun 2026 |
+| Attribute | Year 2016 | Year 2026 |
 |---|---|---|
 | Sensor / level | Sentinel-2 L2A | Sentinel-2 L2A |
-| Tanggal akuisisi | 12 Agustus 2016 | 26 Juni 2026 |
-| Kanal | B03 (Green), B04 (Red), B08 (NIR), B11 (SWIR1) | B03, B04, B08, B11 |
-| Format | GeoTIFF per kanal, nilai reflektansi float32 (varian "Raw") | sama |
-| Ukuran grid | 585 × 587 piksel | 585 × 587 piksel |
-| Sistem koordinat | EPSG:4326 (derajat) | EPSG:4326 (derajat) |
-| Ukuran piksel | sekitar 9,9 m (grid 10 m) | sekitar 9,9 m (grid 10 m) |
-| Piksel valid | 178.916 (52,1%) | 178.916 (52,1%) |
-| Piksel nodata | 47,9% (bernilai 0 di tepi citra yang miring) | 47,9% |
-| Kanal indeks air | B03, B08, B11 | B03, B08, B11 |
+| Acquisition date | 12 August 2016 | 26 June 2026 |
+| Bands | B03 (Green), B04 (Red), B08 (NIR), B11 (SWIR1) | B03, B04, B08, B11 |
+| Format | Per-band GeoTIFF, float32 reflectance ("Raw" variant) | same |
+| Grid size | 585 × 587 pixels | 585 × 587 pixels |
+| Coordinate system | EPSG:4326 (degrees) | EPSG:4326 (degrees) |
+| Pixel size | about 9.9 m (10 m grid) | about 9.9 m (10 m grid) |
+| Valid pixels | 178,916 (52.1%) | 178,916 (52.1%) |
+| Nodata pixels | 47.9% (value 0 at the tilted image edges) | 47.9% |
+| Water index bands | B03, B08, B11 | B03, B08, B11 |
 
-Catatan penggunaan data:
+Data usage notes:
 
-1. Kanal B11 (SWIR1, aslinya 20 m) sudah berada pada grid yang sama dengan B03 dan B08, sehingga NDWI dan MNDWI dihitung pada grid 10 m yang konsisten.
-2. Piksel nodata harus dikeluarkan dari histogram, penentuan threshold Otsu, ekstraksi tepi, dan seluruh metrik evaluasi. Jika tidak, tepi citra terbaca sebagai garis pantai dan nilai akurasi menjadi terlalu optimistis.
-3. Data awan (SCL/QA) belum disertakan dalam paket. Pemeriksaan sisa awan dilakukan secara visual pada Notebook 01.
-4. Hanya ada satu citra per tahun. Kondisi pasang surut pada kedua tanggal belum diketahui, sehingga selisih posisi waterline antara 2016 dan 2026 belum dapat dipisahkan dari pengaruh pasang surut (lihat bagian 6.3).
-5. Pembagian data: 2016 sebagai data pengembangan (penentuan parameter), 2026 sebagai data uji. Dengan hanya dua tanggal, tidak ada data validasi terpisah, sehingga hal ini dicatat sebagai keterbatasan.
+1. Band B11 (SWIR1, originally 20 m) is already on the same grid as B03 and B08, so NDWI and MNDWI are computed on a consistent 10 m grid.
+2. Nodata pixels must be excluded from histograms, Otsu threshold determination, edge extraction, and all evaluation metrics. Otherwise, the image border is read as shoreline and accuracy values become overly optimistic.
+3. Cloud data (SCL/QA) is not included in the package. Residual cloud checks are done visually in Notebook 01.
+4. There is only one image per year. The tidal conditions on the two dates are unknown, so the waterline position difference between 2016 and 2026 cannot be separated from tidal effects (see Section 6.3).
+5. Data split: 2016 as development data (parameter selection), 2026 as test data. With only two dates, there is no separate validation data, so this is recorded as a limitation.
 
-### 3.2 Data Pendukung
+### 3.2 Supporting Data
 
-| Data | Sumber | Kegunaan |
+| Data | Source | Purpose |
 |---|---|---|
-| Data garis pantai referensi | Digitasi manual atau BIG | Ground truth |
-| Citra resolusi tinggi | Google Earth atau sumber lain yang tersedia | Interpretasi visual |
-| Data pasang surut | BIG atau sumber oseanografi | Interpretasi dan koreksi posisi waterline |
-| Digital Elevation Model (DEM) | Data elevasi yang tersedia | Analisis topografi dan indikasi genangan |
-| Batas wilayah penelitian | BIG atau digitasi GIS | Membuat Region of Interest (ROI) |
+| Reference shoreline data | Manual digitization or BIG (Geospatial Information Agency) | Ground truth |
+| High-resolution imagery | Google Earth or other available sources | Visual interpretation |
+| Tidal data | BIG or oceanographic sources | Interpretation and waterline position correction |
+| Digital Elevation Model (DEM) | Available elevation data | Topographic analysis and inundation indication |
+| Study area boundary | BIG or GIS digitization | Create a Region of Interest (ROI) |
 
 ### 3.3 Ground Truth
 
-Ground truth digunakan untuk mengevaluasi hasil segmentasi dan ekstraksi garis pantai.
+Ground truth is used to evaluate segmentation and shoreline extraction results.
 
-Sumber ground truth:
+Ground truth sources:
 
-1. Mask air dan daratan hasil anotasi manual.
-2. Garis pantai hasil digitasi manual.
-3. Citra resolusi tinggi yang tersedia pada periode yang mendekati tanggal akuisisi citra satelit.
-4. Pengukuran lapangan GPS apabila tersedia.
+1. Manually annotated water and land masks.
+2. Manually digitized shoreline.
+3. High-resolution imagery available for a period close to the satellite image acquisition date.
+4. GPS field measurements, if available.
 
-Ground truth harus dibuat secara independen dari hasil algoritma yang diuji. Jika menggunakan digitasi visual, sumber citra, tanggal, skala, dan ketidakpastian interpretasinya perlu dicatat.
+Ground truth must be created independently of the algorithm results being tested. If visual digitization is used, the image source, date, scale, and interpretation uncertainty must be recorded.
 
-**Status ground truth saat ini:** berkas `GroundTruth_2016.png` dan `GroundTruth_2026.png` di dalam `pcd.zip` berupa gambar figur (Citra Asli, Histogram Stretching, CLAHE) dengan garis merah yang digambar di atas panel CLAHE. Berkas tersebut belum dapat dipakai untuk menghitung IoU, Dice, atau F1 karena:
+**Current ground truth status:** the files `GroundTruth_2016.png` and `GroundTruth_2026.png` inside `pcd.zip` are figure images (Original Image, Histogram Stretching, CLAHE) with red lines drawn over the CLAHE panel. These files cannot yet be used to compute IoU, Dice, or F1 because:
 
-1. ukuran gambar (4245 × 1349 dan 5345 × 1833 piksel) tidak sama dengan raster (585 × 587 piksel) dan tidak memiliki georeferensi;
-2. berupa garis atau lingkaran anotasi, bukan mask biner air-darat;
-3. cakupannya adalah figur tiga panel, sehingga tidak sejajar piksel dengan citra satelit.
+1. their image sizes (4245 × 1349 and 5345 × 1833 pixels) differ from the raster (585 × 587 pixels) and they are not georeferenced;
+2. they are annotation lines or circles, not binary water–land masks;
+3. they cover a three-panel figure, so they are not pixel-aligned with the satellite image.
 
-Yang dibutuhkan: mask biner air-darat per tahun (putih = air, hitam = darat) yang sejajar dengan raster 585 × 587, dinamai `GT_mask_2016.png` dan `GT_mask_2026.png`, diletakkan di folder `pcd/2016/` dan `pcd/2026/`. Notebook 04–06 mencari berkas ini secara otomatis.
+What is needed: a binary water–land mask per year (white = water, black = land) aligned with the 585 × 587 raster, named `GT_mask_2016.png` and `GT_mask_2026.png`, placed in the `pcd/2016/` and `pcd/2026/` folders. Notebooks 04–06 look for these files automatically.
 
 ---
 
-# 4. Pipeline Pengolahan Citra Digital
+# 4. Digital Image Processing Pipeline
 
-Pipeline dirancang mengikuti tiga kelompok teknik yang diwajibkan dalam panduan tugas besar:
+The pipeline is designed according to the three technique groups required by the final project guidelines:
 
-1. Preprocessing dan peningkatan kualitas citra.
-2. Processing dan transformasi citra.
-3. Analisis dan ekstraksi fitur.
+1. Preprocessing and image quality enhancement.
+2. Image processing and transformation.
+3. Analysis and feature extraction.
 
-Terdapat delapan teknik utama yang akan diimplementasikan dan dianalisis.
+Eight main techniques will be implemented and analyzed.
 
-## 4.1 Preprocessing dan Peningkatan Kualitas Citra
+## 4.1 Preprocessing and Image Quality Enhancement
 
-Tahapan ini bertujuan memperbaiki kualitas data sebelum proses transformasi dan segmentasi.
+This stage aims to improve data quality before transformation and segmentation.
 
-### Teknik 1 — Cloud and Shadow Masking
+### Technique 1 — Cloud and Shadow Masking
 
-**Tujuan:**
+**Purpose:**
 
-Menghilangkan gangguan berupa awan dan bayangan awan yang dapat memengaruhi nilai spektral citra.
+Remove disturbances in the form of clouds and cloud shadows that can affect image spectral values.
 
-**Metode:**
+**Method:**
 
-- Landsat: menggunakan QA_PIXEL.
-- Sentinel-2: menggunakan Scene Classification Layer (SCL), dengan pilihan cloud probability sebagai data pendukung.
+- Landsat: use QA_PIXEL.
+- Sentinel-2: use the Scene Classification Layer (SCL), with cloud probability as optional supporting data.
 
-**Proses:**
+**Process:**
 
-1. Membaca citra satelit.
-2. Mengidentifikasi piksel awan dan bayangan.
-3. Membuat cloud mask.
-4. Menghilangkan piksel yang terkontaminasi.
-5. Menghasilkan citra bebas awan sejauh kualitas data memungkinkan.
+1. Read the satellite image.
+2. Identify cloud and shadow pixels.
+3. Create a cloud mask.
+4. Remove contaminated pixels.
+5. Produce a cloud-free image as far as data quality allows.
 
 **Output:**
 
-Citra satelit yang telah melalui proses masking.
+Satellite imagery that has gone through the masking process.
 
-**Analisis:**
+**Analysis:**
 
-Membandingkan citra sebelum dan sesudah masking serta memeriksa apakah piksel awan dan bayangan masih tersisa.
+Compare images before and after masking and check whether cloud and shadow pixels remain.
 
-### Teknik 2 — Geometric Registration dan Image Cropping
+### Technique 2 — Geometric Registration and Image Cropping
 
-**Tujuan:**
+**Purpose:**
 
-Memastikan citra memiliki posisi geografis yang konsisten dan hanya mencakup area penelitian.
+Ensure images have consistent geographic positions and cover only the study area.
 
-**Metode:**
+**Method:**
 
 - Geometric Registration.
 - Region of Interest (ROI) Cropping.
 
-**Proses:**
+**Process:**
 
-1. Memeriksa sistem koordinat citra.
-2. Memeriksa kesesuaian posisi antarcitra.
-3. Melakukan registrasi tambahan apabila ditemukan pergeseran geometrik.
-4. Menentukan ROI di wilayah pesisir Demak.
-5. Memotong citra berdasarkan ROI.
-6. Menyamakan grid, ukuran piksel, dan proyeksi jika diperlukan.
+1. Check the image coordinate system.
+2. Check positional consistency between images.
+3. Perform additional registration if geometric shifts are found.
+4. Define the ROI in the Demak coastal area.
+5. Crop the image based on the ROI.
+6. Match the grid, pixel size, and projection if necessary.
 
 **Output:**
 
-Citra yang memiliki wilayah pengamatan dan referensi spasial konsisten.
+Images with a consistent observation area and spatial reference.
 
-**Analisis:**
+**Analysis:**
 
-Membandingkan posisi objek yang sama pada beberapa periode serta menghitung kesalahan registrasi menggunakan titik kontrol atau titik ikat.
+Compare the positions of the same objects across several periods and calculate registration error using control points or tie points.
 
-### Teknik 3 — Contrast Enhancement
+### Technique 3 — Contrast Enhancement
 
-**Tujuan:**
+**Purpose:**
 
-Meningkatkan kontras visual agar perbedaan karakteristik badan air dan daratan lebih mudah diamati.
+Improve visual contrast so that differences between water bodies and land are easier to observe.
 
-**Metode yang dibandingkan:**
+**Methods compared:**
 
 1. Histogram Stretching.
 2. Contrast Limited Adaptive Histogram Equalization (CLAHE).
 
-**Proses:**
+**Process:**
 
-1. Membaca citra masukan.
-2. Mengubah representasi citra ke format yang sesuai.
-3. Menerapkan Histogram Stretching.
-4. Menerapkan CLAHE.
-5. Membandingkan hasil peningkatan kontras.
-6. Menyimpan hasil visualisasi.
+1. Read the input image.
+2. Convert the image to a suitable representation.
+3. Apply Histogram Stretching.
+4. Apply CLAHE.
+5. Compare the contrast enhancement results.
+6. Save the visualization results.
 
 **Output:**
 
-Citra dengan peningkatan kontras menggunakan dua metode berbeda.
+Images with contrast enhancement using two different methods.
 
-**Analisis:**
+**Analysis:**
 
-- Perubahan distribusi histogram.
-- Perbedaan kontras lokal dan global.
-- Keterlihatan batas air dan daratan.
-- Potensi munculnya noise akibat peningkatan kontras.
+- Changes in histogram distribution.
+- Differences in local and global contrast.
+- Visibility of the water–land boundary.
+- Potential noise introduced by contrast enhancement.
 
-**Catatan:**
+**Note:**
 
-Contrast Enhancement digunakan untuk jalur visualisasi. Kanal reflektansi asli tetap digunakan untuk menghitung NDWI dan MNDWI agar transformasi kontras tidak mengubah nilai indeks spektral.
+Contrast Enhancement is used for the visualization path. The original reflectance bands remain in use for computing NDWI and MNDWI so that contrast transformations do not change spectral index values.
 
 ---
 
-## 4.2 Processing dan Transformasi Citra
+## 4.2 Image Processing and Transformation
 
-Tahapan ini bertujuan mengubah citra multispektral menjadi representasi yang lebih mudah digunakan untuk memisahkan badan air dan daratan.
+This stage aims to transform multispectral imagery into a representation that is easier to use for separating water bodies and land.
 
-### Teknik 4 — Water Index Transformation
+### Technique 4 — Water Index Transformation
 
-**Tujuan:**
+**Purpose:**
 
-Mengidentifikasi badan air melalui perbedaan karakteristik pantulan spektral.
+Identify water bodies through differences in spectral reflectance characteristics.
 
-**Metode yang dibandingkan:**
+**Methods compared:**
 
 1. Normalized Difference Water Index (NDWI).
 2. Modified Normalized Difference Water Index (MNDWI).
 
-**Rumus NDWI:**
+**NDWI formula:**
 
 ```text
 NDWI = (Green - NIR) / (Green + NIR)
 ```
 
-**Rumus MNDWI:**
+**MNDWI formula:**
 
 ```text
 MNDWI = (Green - SWIR1) / (Green + SWIR1)
 ```
 
-**Proses:**
+**Process:**
 
-1. Membaca kanal Green, NIR, dan SWIR1.
-2. Menghitung NDWI.
-3. Menghitung MNDWI.
-4. Menghasilkan citra indeks air.
-5. Memvisualisasikan hasil menggunakan color map.
-6. Membandingkan distribusi nilai indeks.
+1. Read the Green, NIR, and SWIR1 bands.
+2. Compute NDWI.
+3. Compute MNDWI.
+4. Produce water index images.
+5. Visualize the results using a color map.
+6. Compare index value distributions.
 
 **Output:**
 
-- Citra NDWI.
-- Citra MNDWI.
-- Histogram distribusi nilai indeks.
+- NDWI image.
+- MNDWI image.
+- Histogram of index value distribution.
 
-**Analisis:**
+**Analysis:**
 
-- Perbedaan karakteristik air dan daratan.
-- Kemampuan membedakan badan air dan area terbangun.
-- Pengaruh air keruh dan sedimentasi.
-- Kemampuan membedakan area perairan dan vegetasi pesisir.
+- Differences in water and land characteristics.
+- Ability to distinguish water bodies from built-up areas.
+- Effect of turbid water and sedimentation.
+- Ability to distinguish water areas from coastal vegetation.
 
-### Teknik 5 — Thresholding Segmentation
+### Technique 5 — Thresholding Segmentation
 
-**Tujuan:**
+**Purpose:**
 
-Memisahkan piksel badan air dan daratan berdasarkan nilai indeks air.
+Separate water body and land pixels based on water index values.
 
-**Metode yang dibandingkan:**
+**Methods compared:**
 
 1. Fixed Threshold.
 2. Otsu Threshold.
 
-Adaptive Threshold dapat ditambahkan sebagai eksperimen tambahan apabila diperlukan.
+Adaptive Threshold can be added as an additional experiment if needed.
 
 **Fixed Threshold:**
 
-Menggunakan nilai ambang yang ditentukan berdasarkan pengujian, termasuk nilai 0 sebagai baseline awal yang perlu divalidasi.
+Uses a threshold value determined through testing, including the value 0 as an initial baseline that must be validated.
 
-Contoh:
+Example:
 
 ```python
 water_mask = mndwi > threshold
@@ -352,91 +352,91 @@ land_mask = ~water_mask
 
 **Otsu Threshold:**
 
-Menggunakan distribusi histogram untuk menentukan nilai ambang secara otomatis.
+Uses the histogram distribution to determine the threshold value automatically.
 
-**Proses:**
+**Process:**
 
-1. Menggunakan citra NDWI atau MNDWI.
-2. Menentukan threshold manual.
-3. Menghasilkan mask air dan daratan.
-4. Menerapkan Otsu Threshold.
-5. Menghasilkan mask kedua metode.
-6. Membandingkan hasil segmentasi.
+1. Use the NDWI or MNDWI image.
+2. Determine the manual threshold.
+3. Produce water and land masks.
+4. Apply Otsu Threshold.
+5. Produce masks for both methods.
+6. Compare segmentation results.
 
 **Output:**
 
-Mask biner air dan daratan dari masing-masing metode.
+Binary water and land masks from each method.
 
-**Analisis:**
+**Analysis:**
 
-- Ketepatan pemisahan air dan daratan.
-- Jumlah piksel salah klasifikasi.
-- Noise pada wilayah pesisir.
-- Kemampuan segmentasi pada daerah berlumpur dan bervegetasi.
-- Pengaruh perubahan threshold terhadap hasil mask.
+- Accuracy of water and land separation.
+- Number of misclassified pixels.
+- Noise in coastal areas.
+- Segmentation performance in muddy and vegetated areas.
+- Effect of threshold changes on the mask result.
 
-### Teknik 6 — Morphological Operation dan Edge Detection
+### Technique 6 — Morphological Operations and Edge Detection
 
-**Tujuan:**
+**Purpose:**
 
-Memperbaiki hasil segmentasi serta memperoleh batas antara badan air dan daratan.
+Improve segmentation results and obtain the boundary between water bodies and land.
 
-**Metode:**
+**Methods:**
 
 1. Morphological Opening.
 2. Morphological Closing.
 3. Canny Edge Detection.
 
-**Proses:**
+**Process:**
 
-1. Membaca mask hasil thresholding.
-2. Menghilangkan noise menggunakan Morphological Opening.
-3. Menutup celah kecil menggunakan Morphological Closing.
-4. Menghasilkan batas objek menggunakan Morphological Gradient.
-5. Melakukan deteksi tepi menggunakan Canny.
-6. Membandingkan hasil batas dari masing-masing pendekatan.
+1. Read the thresholding mask.
+2. Remove noise using Morphological Opening.
+3. Close small gaps using Morphological Closing.
+4. Produce object boundaries using Morphological Gradient.
+5. Perform edge detection using Canny.
+6. Compare the boundary results from each approach.
 
 **Output:**
 
-- Mask hasil operasi morfologi.
-- Citra tepi Canny.
-- Kandidat garis batas air dan daratan.
+- Mask after morphological operations.
+- Canny edge image.
+- Candidate water–land boundary lines.
 
-**Analisis:**
+**Analysis:**
 
-- Kontinuitas garis batas.
-- Jumlah noise dan edge yang tidak relevan.
-- Kemampuan mempertahankan bentuk garis pantai.
-- Perbedaan hasil Canny dan Morphological Gradient.
+- Continuity of the boundary line.
+- Amount of noise and irrelevant edges.
+- Ability to preserve shoreline shape.
+- Differences between Canny and Morphological Gradient results.
 
-Canny Edge Detection tidak otomatis menghasilkan garis pantai. Tepi yang diperoleh harus diperiksa dan dikaitkan dengan batas air-daratan dari hasil segmentasi.
+Canny Edge Detection does not automatically produce a shoreline. The obtained edges must be inspected and linked to the water–land boundary from the segmentation result.
 
 ---
 
-## 4.3 Analisis dan Ekstraksi Fitur
+## 4.3 Analysis and Feature Extraction
 
-Tahapan ini bertujuan mengubah hasil deteksi batas menjadi representasi geometris yang dapat dianalisis.
+This stage aims to transform boundary detection results into geometric representations that can be analyzed.
 
-### Teknik 7 — Contour Extraction dan Chain Code
+### Technique 7 — Contour Extraction and Chain Code
 
-**Tujuan:**
+**Purpose:**
 
-Mengekstraksi garis pantai sebagai kontur dan merepresentasikan arah perubahan bentuknya.
+Extract the shoreline as a contour and represent the direction of its shape change.
 
-**Metode:**
+**Methods:**
 
 - Contour Extraction.
 - Freeman Chain Code (8-directional).
 
-**Proses:**
+**Process:**
 
-1. Membaca mask hasil segmentasi dan perbaikan morfologi.
-2. Mengekstraksi kontur menggunakan OpenCV.
-3. Memilih kontur yang merepresentasikan batas air dan daratan pada ROI.
-4. Mengubah urutan titik kontur menjadi Chain Code.
-5. Menampilkan representasi arah kontur.
+1. Read the mask from segmentation and morphological refinement.
+2. Extract contours using OpenCV.
+3. Select the contour representing the water–land boundary in the ROI.
+4. Convert the contour point sequence into a Chain Code.
+5. Display the contour direction representation.
 
-**Contoh representasi Chain Code:**
+**Chain Code representation example:**
 
 ```text
        3  2  1
@@ -448,107 +448,107 @@ Mengekstraksi garis pantai sebagai kontur dan merepresentasikan arah perubahan b
 
 **Output:**
 
-- Kontur garis pantai.
-- Urutan Chain Code.
-- Visualisasi arah perubahan kontur.
+- Shoreline contour.
+- Chain Code sequence.
+- Visualization of contour change direction.
 
-**Analisis:**
+**Analysis:**
 
-- Bentuk dan arah kontur.
-- Perubahan pola garis pantai.
-- Tingkat kompleksitas kontur.
-- Sensitivitas terhadap noise dan perubahan resolusi.
+- Contour shape and direction.
+- Shoreline pattern change.
+- Contour complexity level.
+- Sensitivity to noise and resolution changes.
 
-### Teknik 8 — Fourier Descriptor
+### Technique 8 — Fourier Descriptor
 
-**Tujuan:**
+**Purpose:**
 
-Mendeskripsikan bentuk garis pantai melalui representasi frekuensi sehingga karakteristik bentuk kontur dapat dibandingkan.
+Describe shoreline shape through a frequency representation so that contour shape characteristics can be compared.
 
-**Metode:**
+**Method:**
 
-Discrete Fourier Transform (DFT) pada representasi koordinat kontur.
+Discrete Fourier Transform (DFT) on the contour coordinate representation.
 
-**Proses:**
+**Process:**
 
-1. Mengambil kontur hasil ekstraksi.
-2. Menyiapkan koordinat X dan Y.
-3. Melakukan normalisasi posisi dan skala.
-4. Menghitung Fourier Descriptor.
-5. Memilih sejumlah koefisien frekuensi.
-6. Membandingkan deskriptor dari kontur beberapa periode.
-7. Memvisualisasikan rekonstruksi kontur dari beberapa tingkat harmonik.
+1. Take the extracted contour.
+2. Prepare the X and Y coordinates.
+3. Normalize position and scale.
+4. Compute the Fourier Descriptor.
+5. Select a number of frequency coefficients.
+6. Compare descriptors from contours of several periods.
+7. Visualize contour reconstruction at several harmonic levels.
 
 **Output:**
 
 - Fourier Descriptor.
-- Grafik koefisien frekuensi.
-- Visualisasi hasil rekonstruksi kontur.
-- Perbandingan karakteristik bentuk garis pantai.
+- Frequency coefficient plot.
+- Contour reconstruction visualization.
+- Comparison of shoreline shape characteristics.
 
-**Analisis:**
+**Analysis:**
 
-- Perubahan karakteristik bentuk kontur.
-- Pengaruh jumlah harmonik terhadap detail bentuk.
-- Kestabilan deskriptor terhadap transformasi geometris.
-- Perbedaan karakteristik kontur dari beberapa periode pengamatan.
+- Change in contour shape characteristics.
+- Effect of the number of harmonics on shape detail.
+- Stability of descriptors under geometric transformations.
+- Difference in contour characteristics across observation periods.
 
-**Catatan teknis:**
+**Technical note:**
 
-Fourier Descriptor klasik umumnya diterapkan pada kontur tertutup. Karena garis pantai merupakan garis terbuka, penelitian perlu menggunakan parameterisasi kurva terbuka atau penutupan kontur yang konsisten pada seluruh periode. Penutupan buatan tidak boleh menciptakan fitur pantai palsu.
+Classical Fourier Descriptors are generally applied to closed contours. Because a shoreline is an open curve, the study needs to use an open-curve parameterization or a consistent contour closure across all periods. Artificial closure must not create false shoreline features.
 
 ---
 
-# 5. Invariansi dan Pengujian Deskriptor
+# 5. Invariance and Descriptor Testing
 
-Invariansi digunakan untuk mengetahui kestabilan representasi bentuk ketika objek mengalami transformasi geometris.
+Invariance is used to determine the stability of a shape representation when the object undergoes geometric transformations.
 
-### 5.1 Jenis Invariansi
+### 5.1 Types of Invariance
 
-| Invariansi | Pengujian | Tujuan |
+| Invariance | Test | Purpose |
 |---|---|---|
-| Translasi | Menggeser kontur pada sumbu X dan Y | Memeriksa kestabilan bentuk terhadap perubahan posisi |
-| Rotasi | Memutar kontur dengan sudut tertentu | Memeriksa kestabilan terhadap perubahan orientasi |
-| Skala | Memperbesar dan memperkecil kontur | Memeriksa kestabilan bentuk terhadap ukuran |
-| Starting Point | Mengubah titik awal pembacaan kontur | Memeriksa kestabilan urutan representasi |
+| Translation | Shift the contour along the X and Y axes | Check shape stability under position change |
+| Rotation | Rotate the contour by a certain angle | Check stability under orientation change |
+| Scale | Enlarge and shrink the contour | Check shape stability under size change |
+| Starting point | Change the starting point of contour traversal | Check stability of the representation sequence |
 
-### 5.2 Implementasi Pengujian
+### 5.2 Implementation of Tests
 
-1. Mengambil satu kontur sebagai data referensi.
-2. Membuat versi transformasi translasi.
-3. Membuat versi transformasi rotasi.
-4. Membuat versi transformasi skala.
-5. Mengubah titik awal pembacaan kontur.
-6. Menghitung Chain Code dan Fourier Descriptor.
-7. Membandingkan hasil sebelum dan sesudah transformasi.
+1. Take one contour as reference data.
+2. Create a translated version.
+3. Create a rotated version.
+4. Create a scaled version.
+5. Change the starting point of contour traversal.
+6. Compute Chain Code and Fourier Descriptor.
+7. Compare results before and after transformation.
 
-### 5.3 Analisis Invariansi
+### 5.3 Invariance Analysis
 
-Chain Code secara alami tidak bergantung pada posisi awal koordinat atau translasi. Namun, rotasi memerlukan normalisasi arah, sedangkan perbedaan skala dan resolusi dapat memengaruhi kuantisasi kontur.
+Chain Code is naturally independent of the initial coordinate position or translation. However, rotation requires direction normalization, while scale and resolution differences can affect contour quantization.
 
-Fourier Descriptor dapat dibuat invariant terhadap translasi, rotasi, skala, dan titik awal melalui normalisasi koefisien yang sesuai.
+Fourier Descriptors can be made invariant to translation, rotation, scale, and starting point through appropriate coefficient normalization.
 
-Pengujian dilakukan dengan menghitung selisih atau jarak antardeskriptor setelah transformasi.
+Tests are performed by computing the difference or distance between descriptors after transformation.
 
-**Kriteria evaluasi:**
+**Evaluation criteria:**
 
-Semakin kecil perubahan nilai deskriptor setelah transformasi yang relevan, semakin baik kestabilan representasinya.
+The smaller the change in descriptor values after the relevant transformation, the better the representation stability.
 
-Invariansi bentuk tidak boleh menghilangkan posisi geografis dan ukuran aktual garis pantai yang dibutuhkan untuk pengukuran abrasi.
+Shape invariance must not remove the geographic position and actual size of the shoreline needed for erosion measurement.
 
 ---
 
-# 6. Analisis Perubahan Garis Pantai
+# 6. Shoreline Change Analysis
 
-Bagian ini merupakan penerapan hasil ekstraksi fitur untuk menjawab permasalahan utama proyek.
+This section applies the feature extraction results to answer the project's main problem.
 
-Setelah garis pantai diperoleh dari beberapa periode citra, dilakukan analisis perubahan posisi.
+After shorelines are obtained from several image periods, position change analysis is performed.
 
-### 6.1 Overlay Garis Pantai
+### 6.1 Shoreline Overlay
 
-Garis pantai dari setiap periode pengamatan ditampilkan dalam satu sistem koordinat.
+The shoreline from each observation period is displayed in one coordinate system.
 
-Contoh:
+Example:
 
 ```text
 Shoreline 2015
@@ -558,156 +558,156 @@ Shoreline 2024
 Shoreline 2026
 ```
 
-Tahun aktual menyesuaikan ketersediaan citra yang memenuhi persyaratan kualitas.
+The actual years follow the availability of imagery that meets quality requirements.
 
-### 6.2 Pengukuran Jarak
+### 6.2 Distance Measurement
 
-Pengukuran dilakukan menggunakan transek yang dibuat tegak lurus terhadap baseline.
+Measurements are made using transects drawn perpendicular to a baseline.
 
-Parameter:
+Parameters:
 
 - Net Shoreline Movement (NSM).
 - End Point Rate (EPR).
 - Linear Regression Rate (LRR).
 
-Rumus EPR:
+EPR formula:
 
 ```text
-EPR = NSM / Selisih waktu dalam tahun
+EPR = NSM / Time difference in years
 ```
 
-NSM mengukur perpindahan bersih antara dua garis pantai, EPR mengukur laju perubahan antara dua periode, dan LRR menghitung kecenderungan perubahan berdasarkan regresi linear dari beberapa periode.
+NSM measures the net displacement between two shorelines, EPR measures the rate of change between two periods, and LRR calculates the change trend based on linear regression from several periods.
 
-Interpretasi tanda positif dan negatif harus mengikuti arah transek yang telah ditetapkan.
+The interpretation of positive and negative signs must follow the direction of the established transect.
 
-Untuk pengolahan lanjutan, dapat menggunakan Digital Shoreline Analysis System (DSAS) dari USGS.
+For further processing, the Digital Shoreline Analysis System (DSAS) from USGS can be used.
 
-Dokumentasi: https://www.usgs.gov/software/digital-shoreline-analysis-system-version-6
+Documentation: https://www.usgs.gov/software/digital-shoreline-analysis-system-version-6
 
-### 6.3 Catatan Pengaruh Pasang Surut
+### 6.3 Note on Tidal Influence
 
-Garis pantai yang diekstraksi dari citra optik merupakan waterline pada saat citra direkam, bukan selalu batas morfologi pantai yang tetap.
+The shoreline extracted from optical imagery is the waterline at the time the image was recorded, not always the fixed morphological boundary of the coast.
 
-Perubahan posisi waterline dapat dipengaruhi oleh:
+Waterline position change can be influenced by:
 
-1. Pasang surut.
-2. Genangan rob.
-3. Sedimentasi.
-4. Kekeruhan air.
-5. Kemiringan permukaan pantai.
-6. Perbedaan waktu akuisisi citra.
+1. Tides.
+2. Rob inundation.
+3. Sedimentation.
+4. Turbid water.
+5. Coastal slope.
+6. Differences in image acquisition time.
 
-Oleh karena itu, hasil perubahan garis pantai perlu diinterpretasikan dengan mempertimbangkan kondisi pasang surut dan ketidakpastian posisi waterline.
+Therefore, shoreline change results must be interpreted by considering tidal conditions and waterline position uncertainty.
 
-Apabila informasi pasang surut dan kemiringan pantai tidak tersedia, hasil pengukuran harus dinyatakan sebagai perubahan posisi waterline yang belum terkoreksi pasang surut.
-
----
-
-# 7. Analisis Komparatif
-
-Analisis komparatif merupakan salah satu bagian utama tugas besar.
-
-Setiap teknik tidak hanya diimplementasikan, tetapi juga dibandingkan berdasarkan hasil visual, parameter, dan metrik evaluasi.
-
-### 7.1 Eksperimen 1: Perbandingan Peningkatan Kualitas Citra
-
-| Metode | Parameter yang Diamati |
-|---|---|
-| Citra asli | Kondisi awal dan histogram |
-| Histogram Stretching | Rentang intensitas dan kontras global |
-| CLAHE | Kontras lokal dan noise |
-
-Pertanyaan analisis:
-
-- Metode mana yang menghasilkan kontras visual lebih baik?
-- Apakah batas air dan daratan lebih mudah diamati?
-- Apakah peningkatan kontras menimbulkan noise?
-
-### 7.2 Eksperimen 2: Perbandingan Water Index
-
-| Metode | Parameter yang Diamati |
-|---|---|
-| NDWI | Pemisahan air dan non-air |
-| MNDWI | Pemisahan air, daratan, dan area terbangun |
-
-Pertanyaan analisis:
-
-- Indeks mana yang lebih baik memisahkan badan air dan daratan?
-- Bagaimana pengaruh sedimentasi dan air keruh?
-- Bagaimana hasil indeks pada wilayah vegetasi mangrove?
-
-### 7.3 Eksperimen 3: Perbandingan Thresholding
-
-| Metode | Parameter yang Diamati |
-|---|---|
-| Fixed Threshold | Pengaruh nilai ambang |
-| Otsu Threshold | Pengaruh distribusi histogram |
-| Adaptive Threshold (opsional) | Pengaruh kondisi lokal |
-
-Pertanyaan analisis:
-
-- Metode mana yang menghasilkan segmentasi terbaik?
-- Apakah threshold otomatis selalu lebih baik?
-- Bagaimana perubahan threshold memengaruhi luas area air?
-
-### 7.4 Eksperimen 4: Perbandingan Deteksi Batas
-
-| Metode | Parameter yang Diamati |
-|---|---|
-| Morphological Gradient | Kontinuitas batas hasil mask |
-| Canny Edge Detection | Ketajaman dan jumlah edge |
-| Contour Extraction | Kesesuaian kontur dengan batas air-daratan |
-
-Pertanyaan analisis:
-
-- Metode mana yang menghasilkan batas lebih kontinu?
-- Apakah masih ditemukan banyak edge yang tidak relevan?
-- Metode mana yang paling sesuai untuk ekstraksi garis pantai?
-
-### 7.5 Eksperimen 5: Perbandingan Ekstraksi Fitur
-
-| Metode | Parameter yang Diamati |
-|---|---|
-| Chain Code | Representasi arah dan urutan kontur |
-| Fourier Descriptor | Karakteristik bentuk dan komponen frekuensi |
-
-Pertanyaan analisis:
-
-- Bagaimana perbedaan representasi kedua deskriptor?
-- Apakah perubahan bentuk garis pantai dapat dibedakan?
-- Bagaimana kestabilan deskriptor terhadap transformasi geometris?
-
-### 7.6 Kontrol Eksperimen
-
-Agar perbandingan adil, gunakan:
-
-1. Area ROI yang sama.
-2. Citra dengan kualitas yang layak.
-3. Referensi spasial yang sama.
-4. Kondisi resolusi yang dikendalikan.
-5. Ground truth yang sama untuk setiap metode.
-6. Parameter yang didokumentasikan.
-7. Data uji yang tidak digunakan dalam pemilihan parameter.
+If tidal information and coastal slope are unavailable, measurement results must be stated as waterline position change that has not been tide-corrected.
 
 ---
 
-# 8. Evaluasi dan Pengukuran Akurasi
+# 7. Comparative Analysis
 
-Evaluasi dilakukan untuk mengetahui efektivitas setiap tahapan terhadap data referensi.
+Comparative analysis is one of the main parts of the final project.
 
-### 8.1 Evaluasi Preprocessing
+Each technique is not only implemented but also compared based on visual results, parameters, and evaluation metrics.
 
-| Tahapan | Evaluasi |
+### 7.1 Experiment 1: Comparison of Image Quality Enhancement
+
+| Method | Observed Parameters |
 |---|---|
-| Cloud Masking | Pemeriksaan sisa awan dan bayangan |
-| Geometric Registration | RMSE titik kontrol atau tie point |
-| Contrast Enhancement | Perubahan histogram, kontras lokal, dan visualisasi |
+| Original image | Initial condition and histogram |
+| Histogram Stretching | Intensity range and global contrast |
+| CLAHE | Local contrast and noise |
 
-### 8.2 Evaluasi Segmentasi
+Analysis questions:
 
-Ground truth berupa mask air dan daratan hasil anotasi manual.
+- Which method produces better visual contrast?
+- Is the water–land boundary easier to observe?
+- Does contrast enhancement introduce noise?
 
-Metrik yang digunakan:
+### 7.2 Experiment 2: Comparison of Water Indices
+
+| Method | Observed Parameters |
+|---|---|
+| NDWI | Separation of water and non-water |
+| MNDWI | Separation of water, land, and built-up areas |
+
+Analysis questions:
+
+- Which index better separates water bodies and land?
+- How do sedimentation and turbid water affect the result?
+- How do the indices perform in mangrove vegetation areas?
+
+### 7.3 Experiment 3: Comparison of Thresholding
+
+| Method | Observed Parameters |
+|---|---|
+| Fixed Threshold | Effect of the threshold value |
+| Otsu Threshold | Effect of histogram distribution |
+| Adaptive Threshold (optional) | Effect of local conditions |
+
+Analysis questions:
+
+- Which method produces the best segmentation?
+- Is automatic thresholding always better?
+- How does a threshold change affect the water area?
+
+### 7.4 Experiment 4: Comparison of Boundary Detection
+
+| Method | Observed Parameters |
+|---|---|
+| Morphological Gradient | Boundary continuity from the mask |
+| Canny Edge Detection | Edge sharpness and count |
+| Contour Extraction | Contour agreement with the water–land boundary |
+
+Analysis questions:
+
+- Which method produces a more continuous boundary?
+- Are there still many irrelevant edges?
+- Which method is most suitable for shoreline extraction?
+
+### 7.5 Experiment 5: Comparison of Feature Extraction
+
+| Method | Observed Parameters |
+|---|---|
+| Chain Code | Direction and sequence representation of the contour |
+| Fourier Descriptor | Shape characteristics and frequency components |
+
+Analysis questions:
+
+- How do the two descriptor representations differ?
+- Can changes in shoreline shape be distinguished?
+- How stable are the descriptors under geometric transformations?
+
+### 7.6 Experiment Controls
+
+To ensure a fair comparison, use:
+
+1. The same ROI.
+2. Imagery of adequate quality.
+3. The same spatial reference.
+4. Controlled resolution conditions.
+5. The same ground truth for every method.
+6. Documented parameters.
+7. Test data not used for parameter selection.
+
+---
+
+# 8. Evaluation and Accuracy Measurement
+
+Evaluation is performed to determine the effectiveness of each stage against reference data.
+
+### 8.1 Preprocessing Evaluation
+
+| Stage | Evaluation |
+|---|---|
+| Cloud Masking | Check for remaining clouds and shadows |
+| Geometric Registration | RMSE of control points or tie points |
+| Contrast Enhancement | Histogram change, local contrast, and visualization |
+
+### 8.2 Segmentation Evaluation
+
+Ground truth is a manually annotated water and land mask.
+
+Metrics used:
 
 **Intersection over Union (IoU)**
 
@@ -739,11 +739,11 @@ Recall = TP / (TP + FN)
 Accuracy = (TP + TN) / (TP + TN + FP + FN)
 ```
 
-### 8.3 Evaluasi Deteksi Batas
+### 8.3 Boundary Detection Evaluation
 
-Ground truth berupa garis pantai hasil digitasi manual.
+Ground truth is a manually digitized shoreline.
 
-Metrik:
+Metrics:
 
 - Precision.
 - Recall.
@@ -752,141 +752,141 @@ Metrik:
 - Mean Absolute Error (MAE).
 - Root Mean Square Error (RMSE).
 
-Untuk evaluasi berbasis piksel, tetapkan toleransi jarak pencocokan tepi, misalnya satu atau dua piksel, sesuai resolusi citra. Untuk analisis spasial, gunakan jarak dalam meter.
+For pixel-based evaluation, set an edge matching distance tolerance, for example one or two pixels, according to image resolution. For spatial analysis, use distance in meters.
 
-### 8.4 Evaluasi Ekstraksi Fitur
+### 8.4 Feature Extraction Evaluation
 
-Evaluasi dilakukan melalui:
+Evaluation is performed through:
 
-- Perbandingan bentuk kontur.
-- Visualisasi Chain Code.
-- Perbandingan Fourier Descriptor.
-- Galat rekonstruksi kontur.
-- Selisih deskriptor setelah uji invariansi.
+- Contour shape comparison.
+- Chain Code visualization.
+- Fourier Descriptor comparison.
+- Contour reconstruction error.
+- Descriptor difference after invariance tests.
 
-### 8.5 Evaluasi Perubahan Garis Pantai
+### 8.5 Shoreline Change Evaluation
 
-| Parameter | Fungsi |
+| Parameter | Function |
 |---|---|
-| MAE | Rata-rata kesalahan jarak posisi |
-| RMSE | Besarnya kesalahan posisi dengan penalti lebih besar pada error tinggi |
-| NSM | Perpindahan bersih garis pantai |
-| EPR | Laju perubahan antara dua periode |
-| LRR | Kecenderungan laju perubahan dari beberapa periode |
+| MAE | Mean position distance error |
+| RMSE | Position error magnitude with a larger penalty for high errors |
+| NSM | Net shoreline displacement |
+| EPR | Rate of change between two periods |
+| LRR | Rate-of-change trend from several periods |
 
-### 8.6 Evaluasi Klasifikasi
+### 8.6 Classification Evaluation
 
-Proyek utama menggunakan segmentasi biner air dan daratan, bukan model klasifikasi supervised.
+The main project uses binary water and land segmentation, not a supervised classification model.
 
-Oleh sebab itu, evaluasi klasifikasi menggunakan confusion matrix dan metrik turunannya dapat diterapkan pada hasil label piksel air-daratan sebagai evaluasi segmentasi.
+Therefore, classification evaluation using a confusion matrix and its derived metrics can be applied to the pixel water–land labels as segmentation evaluation.
 
-Klasifikasi multikelas, seperti air, daratan, dan mangrove, merupakan pengembangan tambahan apabila tersedia dataset anotasi yang memadai.
+Multiclass classification, such as water, land, and mangrove, is an additional development if an adequate annotation dataset is available.
 
 ---
 
-# 9. Sumber Data Latih dan Pengujian
+# 9. Training and Test Data Sources
 
-Metode utama dalam proyek menggunakan pengolahan berbasis indeks dan thresholding, sehingga tidak memerlukan data latih model machine learning.
+The main methods in the project use index-based processing and thresholding, so they do not require machine learning training data.
 
-Data referensi digunakan untuk validasi dan evaluasi.
+Reference data is used for validation and evaluation.
 
-### 9.1 Sumber Data
+### 9.1 Data Sources
 
-| Dataset | Kegunaan |
+| Dataset | Purpose |
 |---|---|
-| Citra Landsat 8/9 | Pengamatan multitemporal |
-| Citra Sentinel-2 | Pengamatan detail wilayah pesisir |
-| Mask air dan daratan manual | Evaluasi segmentasi |
-| Garis pantai digitasi manual | Evaluasi ekstraksi garis pantai |
-| Citra resolusi tinggi | Referensi interpretasi |
+| Landsat 8/9 imagery | Multitemporal observation |
+| Sentinel-2 imagery | Detailed observation of the coastal area |
+| Manual water and land mask | Segmentation evaluation |
+| Manually digitized shoreline | Shoreline extraction evaluation |
+| High-resolution imagery | Interpretation reference |
 
-### 9.2 Pembagian Dataset
+### 9.2 Dataset Split
 
-| Dataset | Kegunaan |
+| Dataset | Purpose |
 |---|---|
-| Data pengembangan | Penentuan parameter dan pengujian awal |
-| Data validasi | Membandingkan dan memilih konfigurasi metode |
-| Data uji | Evaluasi akhir |
+| Development data | Parameter selection and initial testing |
+| Validation data | Comparing and selecting method configurations |
+| Test data | Final evaluation |
 
-Pemisahan data dilakukan berdasarkan periode atau lokasi pengamatan untuk menghindari data leakage.
+Data separation is done by observation period or location to avoid data leakage.
 
-Jika tidak dilakukan pelatihan model, istilah data latih tidak digunakan secara keliru untuk menyebut seluruh citra yang diolah.
+If no model training is performed, the term training data is not used incorrectly to refer to all processed imagery.
 
 ---
 
-# 10. Kasus Gagal dan Penyebabnya
+# 10. Failure Cases and Their Causes
 
-### Kasus: Kesalahan Deteksi Garis Pantai di Wilayah Berlumpur Timbulsloko
+### Case: Shoreline Detection Error in the Muddy Timbulsloko Area
 
-Wilayah Timbulsloko memiliki karakteristik pesisir berlumpur, vegetasi mangrove, dan genangan air akibat rob.
+The Timbulsloko area has muddy coastal characteristics, mangrove vegetation, and water inundation due to rob.
 
-Kondisi tersebut dapat menyebabkan hasil segmentasi dan ekstraksi garis pantai tidak akurat.
+These conditions can cause segmentation and shoreline extraction results to be inaccurate.
 
-**Penyebab:**
+**Causes:**
 
-1. Perubahan pasang surut memengaruhi posisi waterline.
-2. Genangan rob menyebabkan badan air meluas ke daratan.
-3. Air keruh dapat memengaruhi nilai spektral.
-4. Vegetasi mangrove memiliki karakteristik spektral yang berbeda dari air terbuka.
-5. Piksel campuran di batas air dan daratan.
-6. Perbedaan waktu perekaman citra.
-7. Resolusi spasial citra yang terbatas.
+1. Tidal changes affect waterline position.
+2. Rob inundation causes water bodies to expand landward.
+3. Turbid water can affect spectral values.
+4. Mangrove vegetation has spectral characteristics different from open water.
+5. Mixed pixels at the water–land boundary.
+6. Differences in image recording time.
+7. Limited spatial resolution of the imagery.
 
-**Dampak:**
+**Impact:**
 
-- Garis pantai terdeteksi terlalu jauh ke arah daratan.
-- Vegetasi mangrove salah diklasifikasikan.
-- Area genangan dianggap sebagai badan air permanen.
-- Garis pantai terputus atau tidak kontinu.
-- Perubahan waterline salah diinterpretasikan sebagai abrasi.
+- The shoreline is detected too far landward.
+- Mangrove vegetation is misclassified.
+- Inundation areas are treated as permanent water bodies.
+- The shoreline is broken or discontinuous.
+- Waterline change is misinterpreted as erosion.
 
-**Solusi:**
+**Solutions:**
 
-1. Menggunakan citra dengan kondisi pasang surut yang relatif serupa.
-2. Membandingkan NDWI dan MNDWI.
-3. Membandingkan beberapa nilai threshold.
-4. Menggunakan operasi morfologi untuk membersihkan noise.
-5. Melakukan pemeriksaan visual terhadap kontur.
-6. Menggunakan ground truth dari citra resolusi tinggi.
-7. Mencatat ketidakpastian posisi garis pantai.
+1. Use imagery with relatively similar tidal conditions.
+2. Compare NDWI and MNDWI.
+3. Compare several threshold values.
+4. Use morphological operations to clean noise.
+5. Perform a visual check of the contour.
+6. Use ground truth from high-resolution imagery.
+7. Record shoreline position uncertainty.
 
 ---
 
-# 11. Struktur Google Colab Notebook
+# 11. Google Colab Notebook Structure
 
-Struktur notebook mengikuti urutan pengerjaan dan luaran yang diminta dosen.
+The notebook structure follows the order of work and outputs required by the lecturer.
 
-| Notebook | Nama | Isi |
+| Notebook | Name | Contents |
 |---|---|---|
-| 01 | Introduction & Dataset | Pendahuluan, problem statement, dan dataset |
+| 01 | Introduction & Dataset | Introduction, problem statement, and dataset |
 | 02 | Preprocessing | Cloud Masking, Registration, ROI Cropping |
-| 03 | Image Enhancement | Histogram Stretching dan CLAHE |
-| 04 | Water Index | Perhitungan NDWI dan MNDWI |
-| 05 | Segmentation | Fixed Threshold dan Otsu Threshold |
-| 06 | Edge Detection | Morphological Operation dan Canny |
-| 07 | Feature Extraction | Contour, Chain Code, dan Fourier Descriptor |
-| 08 | Invariance Testing | Pengujian translasi, rotasi, skala, dan starting point |
-| 09 | Shoreline Change | Overlay, transek, dan perhitungan perubahan |
-| 10 | Comparative Analysis | Perbandingan seluruh teknik, evaluasi, dan kesimpulan |
+| 03 | Image Enhancement | Histogram Stretching and CLAHE |
+| 04 | Water Index | NDWI and MNDWI computation |
+| 05 | Segmentation | Fixed Threshold and Otsu Threshold |
+| 06 | Edge Detection | Morphological Operations and Canny |
+| 07 | Feature Extraction | Contour, Chain Code, and Fourier Descriptor |
+| 08 | Invariance Testing | Translation, rotation, scale, and starting point tests |
+| 09 | Shoreline Change | Overlay, transects, and change calculation |
+| 10 | Comparative Analysis | Comparison of all techniques, evaluation, and conclusion |
 
-**Catatan pelaksanaan:** Notebook 04, 05, dan 06 dikerjakan sebagai tiga berkas terpisah sesuai tabel di atas: `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, dan `notebooks/06_edge_detection.ipynb`. Setiap notebook dapat dijalankan sendiri. Fungsi yang dipakai berada di `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, dan `src/evaluation.py`. Citra dibaca dari `data/raw/sentinel2/<tahun>/`, mask ground truth dari `data/ground_truth/masks/`, hasil olahan ditulis ke `data/processed/` (ndwi, mndwi, segmentation, edges, contours), serta gambar, peta, dan tabel ke `results/figures`, `results/maps`, dan `results/metrics`. Notebook 01–03 dikerjakan terpisah oleh Fauzan.
+**Implementation note:** Notebooks 04, 05, and 06 are worked on as three separate files according to the table above: `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, and `notebooks/06_edge_detection.ipynb`. Each notebook can be run independently. The functions used are in `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, and `src/evaluation.py`. Imagery is read from `data/raw/sentinel2/<year>/`, ground truth masks from `data/ground_truth/masks/`, processed outputs are written to `data/processed/` (ndwi, mndwi, segmentation, edges, contours), and figures, maps, and tables to `results/figures`, `results/maps`, and `results/metrics`. Notebooks 01–03 are handled separately by Fauzan.
 
-### Format Implementasi Setiap Teknik
+### Implementation Format for Each Technique
 
-Setiap teknik pengolahan citra wajib mempunyai struktur berikut:
+Each digital image processing technique must have the following structure:
 
-1. **Penjelasan Teknik:** Pengertian dan fungsi teknik.
-2. **Justifikasi:** Alasan pemilihan teknik.
-3. **Dasar Teori:** Rumus atau konsep algoritma.
-4. **Implementasi:** Kode Python.
-5. **Parameter:** Konfigurasi yang digunakan.
-6. **Visualisasi:** Before-after hasil pengolahan.
-7. **Evaluasi:** Pengukuran hasil terhadap data referensi jika relevan.
-8. **Analisis:** Interpretasi perubahan dan efektivitas metode.
+1. **Technique Explanation:** Definition and function of the technique.
+2. **Justification:** Reasons for choosing the technique.
+3. **Theoretical Basis:** Formulas or algorithm concepts.
+4. **Implementation:** Python code.
+5. **Parameters:** Configuration used.
+6. **Visualization:** Before–after processing results.
+7. **Evaluation:** Measurement of results against reference data where relevant.
+8. **Analysis:** Interpretation of changes and method effectiveness.
 
 ---
 
-# 12. Struktur Direktori Proyek
+# 12. Project Directory Structure
 
 ```text
 deteksi-abrasi-pesisir-demak/
@@ -950,27 +950,27 @@ deteksi-abrasi-pesisir-demak/
 
 ---
 
-# 13. Versi Pustaka, Random Seed, dan Repositori
+# 13. Library Versions, Random Seed, and Repository
 
-### 13.1 Lingkungan Pengembangan
+### 13.1 Development Environment
 
-| Komponen | Konfigurasi |
+| Component | Configuration |
 |---|---|
-| Bahasa | Python |
+| Language | Python |
 | Platform | Google Colab |
-| Pengolahan citra | OpenCV |
-| Komputasi numerik | NumPy |
-| Analisis citra | Scikit-image |
-| Pengolahan raster | Rasterio |
-| Pengolahan vektor | GeoPandas dan Shapely |
-| Visualisasi | Matplotlib |
-| Pengolahan satelit | Google Earth Engine Python API |
+| Image processing | OpenCV |
+| Numerical computing | NumPy |
+| Image analysis | Scikit-image |
+| Raster processing | Rasterio |
+| Vector processing | GeoPandas and Shapely |
+| Visualization | Matplotlib |
+| Satellite processing | Google Earth Engine Python API |
 
-Versi pustaka final akan dicatat setelah lingkungan pengembangan ditetapkan.
+Final library versions will be recorded once the development environment is fixed.
 
 ### 13.2 Random Seed
 
-Seed digunakan untuk menjaga reproduktibilitas eksperimen yang memiliki proses acak.
+The seed is used to keep experiments with random processes reproducible.
 
 ```python
 import random
@@ -982,121 +982,121 @@ random.seed(SEED)
 np.random.seed(SEED)
 ```
 
-Jika menggunakan model atau pustaka tambahan yang memiliki random generator tersendiri, seed juga harus disesuaikan.
+If a model or additional library has its own random generator, the seed must also be set accordingly.
 
-### 13.3 Pencatatan Versi
+### 13.3 Version Recording
 
-Gunakan perintah:
+Use the command:
 
 ```bash
 python --version
 pip freeze > requirements.txt
 ```
 
-Versi pustaka dan dependensi harus diperbarui berdasarkan lingkungan eksekusi aktual.
+Library and dependency versions must be updated based on the actual execution environment.
 
-### 13.4 Repositori
+### 13.4 Repository
 
 ```text
 https://github.com/[username]/deteksi-abrasi-pesisir-demak
 ```
 
-URL tersebut merupakan placeholder dan harus diganti dengan repositori aktual.
+This URL is a placeholder and must be replaced with the actual repository.
 
 ---
 
-# 14. Luaran yang Diharapkan
+# 14. Expected Outputs
 
-Proyek ditargetkan menghasilkan:
+The project is targeted to produce:
 
-1. Citra satelit hasil preprocessing.
-2. Citra hasil peningkatan kontras.
-3. Citra indeks NDWI dan MNDWI.
-4. Mask hasil segmentasi air dan daratan.
-5. Hasil deteksi tepi.
-6. Kontur garis pantai.
-7. Representasi Chain Code.
+1. Satellite imagery after preprocessing.
+2. Contrast-enhanced images.
+3. NDWI and MNDWI index images.
+4. Water and land segmentation masks.
+5. Edge detection results.
+6. Shoreline contours.
+7. Chain Code representation.
 8. Fourier Descriptor.
-9. Hasil pengujian invariansi.
-10. Peta garis pantai dari beberapa periode.
-11. Visualisasi perubahan posisi garis pantai.
-12. Tabel evaluasi dan perbandingan efektivitas teknik.
-13. Kesimpulan mengenai teknik yang paling sesuai untuk dataset pesisir Demak.
+9. Invariance test results.
+10. Shoreline maps from several periods.
+11. Visualization of shoreline position change.
+12. Evaluation and technique effectiveness comparison tables.
+13. Conclusions regarding the most suitable technique for the Demak coastal dataset.
 
 ---
 
-# 15. Format Laporan Tertulis
+# 15. Written Report Format
 
-Laporan akhir mengikuti ketentuan dosen, yaitu PDF sepanjang 4–6 halaman dengan font Nunito Normal ukuran 11 dan spasi tunggal.
+The final report follows the lecturer's requirements: a 4–6 page PDF with Nunito Normal font size 11 and single spacing.
 
-Susunan laporan:
+Report structure:
 
-1. **Abstrak**
-   - Permasalahan.
-   - Tujuan penelitian.
-   - Metode utama.
-   - Hasil utama.
+1. **Abstract**
+   - Problem.
+   - Research objectives.
+   - Main methods.
+   - Main results.
 
-2. **Pendahuluan**
-   - Latar belakang.
+2. **Introduction**
+   - Background.
    - Problem statement.
-   - Tujuan.
-   - Tinjauan pustaka.
+   - Objectives.
+   - Literature review.
 
-3. **Metodologi**
+3. **Methodology**
    - Dataset.
    - Preprocessing.
-   - Image Processing dan Transformation.
+   - Image Processing and Transformation.
    - Feature Extraction.
-   - Metrik evaluasi.
+   - Evaluation metrics.
 
-4. **Hasil dan Pembahasan**
-   - Visualisasi before-after.
-   - Perbandingan metode.
-   - Evaluasi hasil segmentasi.
-   - Analisis kontur dan deskriptor.
-   - Interpretasi perubahan garis pantai.
+4. **Results and Discussion**
+   - Before–after visualizations.
+   - Method comparison.
+   - Segmentation result evaluation.
+   - Contour and descriptor analysis.
+   - Interpretation of shoreline change.
 
-5. **Kesimpulan dan Saran**
-   - Metode terbaik.
-   - Keterbatasan.
-   - Pengembangan selanjutnya.
+5. **Conclusion and Recommendations**
+   - Best method.
+   - Limitations.
+   - Future development.
 
-6. **Referensi**
-   - 3–5 paper ilmiah terakreditasi nasional atau internasional yang relevan.
+6. **References**
+   - 3–5 accredited national or international scientific papers that are relevant.
 
 ---
 
-# 16. Referensi Ilmiah dan Dokumentasi
+# 16. Scientific References and Documentation
 
-## 16.1 Referensi Paper
+## 16.1 Paper References
 
 1. **Kelly, J. T., & Gontz, A. M. (2018).** Using GPS-surveyed intertidal zones to determine the validity of shorelines automatically mapped by Landsat water indices. *International Journal of Applied Earth Observation and Geoinformation.*
    https://doi.org/10.1016/j.jag.2017.10.007
 
-   Relevansi: Validasi garis pantai yang diperoleh menggunakan indeks air Landsat dan pengaruh kondisi pasang surut.
+   Relevance: Validation of shorelines obtained using Landsat water indices and the influence of tidal conditions.
 
 2. **Vos, K., Splinter, K. D., Harley, M. D., Simmons, J. A., & Turner, I. L. (2019).** CoastSat: A Google Earth Engine-enabled Python toolkit to extract shorelines from publicly available satellite imagery. *Environmental Modelling & Software, 122*, 104528.
    https://doi.org/10.1016/j.envsoft.2019.104528
 
-   Relevansi: Ekstraksi garis pantai menggunakan Landsat dan Sentinel-2 serta pengolahan citra multitemporal.
+   Relevance: Shoreline extraction using Landsat and Sentinel-2 and multitemporal image processing.
 
 3. **Kuhl, F. P., & Giardina, C. R. (1982).** Elliptic Fourier features of a closed contour. *Computer Graphics and Image Processing, 18*, 236–258.
    https://www.sci.utah.edu/~gerig/CS7960-S2010/handouts/Kuhl-Giardina-CGIP1982.pdf
 
-   Relevansi: Representasi kontur menggunakan Fourier Descriptor dan normalisasi bentuk.
+   Relevance: Contour representation using Fourier Descriptors and shape normalization.
 
 4. **Benchmarking satellite-derived shoreline mapping algorithms (2023).** *Communications Earth & Environment.*
    https://www.nature.com/articles/s43247-023-01001-2
 
-   Relevansi: Perbandingan algoritma ekstraksi garis pantai berbasis citra satelit dan sumber ketidakpastian.
+   Relevance: Comparison of satellite image-based shoreline extraction algorithms and sources of uncertainty.
 
 5. **Assessing Satellite-Derived Shoreline Detection on a Mesotidal Dissipative Beach (2024).** *Remote Sensing, 16(4), 617.*
    https://doi.org/10.3390/rs16040617
 
-   Relevansi: Pengaruh indeks air, thresholding, filter morfologi, dan kondisi lingkungan terhadap hasil ekstraksi garis pantai.
+   Relevance: Effect of water indices, thresholding, morphological filters, and environmental conditions on shoreline extraction results.
 
-## 16.2 Dokumentasi Pendukung
+## 16.2 Supporting Documentation
 
 - CoastSat: https://github.com/kvos/CoastSat
 - USGS DSAS: https://www.usgs.gov/software/digital-shoreline-analysis-system-version-6
@@ -1107,91 +1107,91 @@ Susunan laporan:
 
 ---
 
-# 17. Batasan Penelitian
+# 17. Research Limitations
 
-1. Hasil ekstraksi garis pantai merupakan waterline pada waktu akuisisi citra dan tidak selalu merepresentasikan batas morfologi pantai yang tetap.
-2. Perbedaan resolusi Landsat dan Sentinel-2 dapat memengaruhi detail hasil ekstraksi.
-3. Kondisi pasang surut, rob, sedimentasi, dan air keruh dapat memengaruhi hasil segmentasi.
-4. Vegetasi mangrove dapat menyebabkan kesalahan identifikasi batas air dan daratan.
-5. Fourier Descriptor memerlukan normalisasi dan penanganan kurva terbuka yang konsisten.
-6. Pengukuran abrasi memerlukan beberapa periode pengamatan dan validasi spasial.
-7. Deteksi genangan rob secara khusus memerlukan data tambahan selain citra optik.
-8. Hasil perubahan garis pantai perlu disertai informasi ketidakpastian pengukuran.
+1. Shoreline extraction results are the waterline at image acquisition time and do not always represent a fixed morphological coastal boundary.
+2. Resolution differences between Landsat and Sentinel-2 can affect extraction detail.
+3. Tidal conditions, rob, sedimentation, and turbid water can affect segmentation results.
+4. Mangrove vegetation can cause water–land boundary misidentification.
+5. Fourier Descriptors require normalization and consistent handling of open curves.
+6. Erosion measurement requires several observation periods and spatial validation.
+7. Detecting rob inundation specifically requires data beyond optical imagery.
+8. Shoreline change results must be accompanied by measurement uncertainty information.
 
 ---
 
-# 18. Status Implementasi dan Hasil Sementara (Notebook 04–06)
+# 18. Implementation Status and Preliminary Results (Notebooks 04–06)
 
-**Pelaksana:** Fikhar Riyazul Islam (11240131)
-**Berkas:** `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`
-**Data:** Sentinel-2 L2A, 12 Agu 2016 dan 26 Jun 2026 (lihat bagian 3.1.1)
-**Penting:** angka di bawah dihitung langsung dari citra tanpa ground truth. Angka ini menggambarkan distribusi indeks dan luas hasil segmentasi, **bukan akurasi**. Nilai IoU, Dice, Precision, Recall, F1, dan Mean Boundary Distance belum diisi karena menunggu mask ground truth yang benar (bagian 3.3).
+**Implementer:** Fikhar Riyazul Islam (11240131)
+**Files:** `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`
+**Data:** Sentinel-2 L2A, 12 Aug 2016 and 26 Jun 2026 (see Section 3.1.1)
+**Important:** the numbers below are computed directly from the imagery without ground truth. They describe index distributions and segmented area, **not accuracy**. IoU, Dice, Precision, Recall, F1, and Mean Boundary Distance are not filled in yet because they await correct ground truth masks (Section 3.3).
 
-## 18.1 Konfigurasi yang Dijalankan
+## 18.1 Configuration Used
 
-| Notebook | Teknik | Parameter |
+| Notebook | Technique | Parameters |
 |---|---|---|
-| 04 | NDWI dan MNDWI | NDWI = (B03 − B08)/(B03 + B08); MNDWI = (B03 − B11)/(B03 + B11); piksel nodata dikeluarkan |
-| 05 | Fixed Threshold | T = 0 sebagai baseline; sweep T dari −0,30 sampai 0,40 (langkah 0,02); T terbaik ditentukan pada 2016 setelah ground truth tersedia |
-| 05 | Otsu Threshold | dihitung pada piksel valid saja |
-| 06 | Morphological Operation | kernel elips: Opening 3×3, lalu Closing 5×5; Morphological Gradient 3×3 |
-| 06 | Canny | Gaussian σ = 1,0; ambang hysteresis 50 dan 150 pada mask; komponen tepi kurang dari 20 piksel dianggap noise |
-| 06 | Evaluasi batas | toleransi pencocokan 1 dan 2 piksel (sekitar 10 dan 20 m); tepi dalam jarak 3 piksel dari area nodata dibuang |
-| Semua | Random seed | 42 |
+| 04 | NDWI and MNDWI | NDWI = (B03 − B08)/(B03 + B08); MNDWI = (B03 − B11)/(B03 + B11); nodata pixels excluded |
+| 05 | Fixed Threshold | T = 0 as baseline; sweep T from −0.30 to 0.40 (step 0.02); best T determined on 2016 once ground truth is available |
+| 05 | Otsu Threshold | computed on valid pixels only |
+| 06 | Morphological Operations | elliptical kernel: Opening 3×3, then Closing 5×5; Morphological Gradient 3×3 |
+| 06 | Canny | Gaussian σ = 1.0; hysteresis thresholds 50 and 150 on the mask; edge components smaller than 20 pixels are treated as noise |
+| 06 | Boundary evaluation | matching tolerance of 1 and 2 pixels (about 10 and 20 m); edges within 3 pixels of nodata areas are removed |
+| All | Random seed | 42 |
 
-## 18.2 Hasil Sementara Notebook 04: Distribusi Indeks Air (piksel valid)
+## 18.2 Preliminary Results from Notebook 04: Water Index Distribution (valid pixels)
 
-| Tahun | Indeks | Median | % piksel > 0 | Threshold Otsu | Separabilitas |
+| Year | Index | Median | % pixels > 0 | Otsu Threshold | Separability |
 |---|---|---|---|---|---|
-| 2016 | NDWI | 0,287 | 72,1 | 0,163 | 0,720 |
-| 2016 | MNDWI | 0,472 | 79,4 | 0,339 | 0,744 |
-| 2026 | NDWI | 0,630 | 76,9 | 0,206 | 0,837 |
-| 2026 | MNDWI | 0,828 | 86,9 | 0,423 | 0,811 |
+| 2016 | NDWI | 0.287 | 72.1 | 0.163 | 0.720 |
+| 2016 | MNDWI | 0.472 | 79.4 | 0.339 | 0.744 |
+| 2026 | NDWI | 0.630 | 76.9 | 0.206 | 0.837 |
+| 2026 | MNDWI | 0.828 | 86.9 | 0.423 | 0.811 |
 
-Separabilitas adalah rasio varians antarkelas Otsu terhadap varians total (0–1). Nilainya hanya mengukur seberapa mudah histogram dipisah menjadi dua kelas, dan belum menunjukkan ketepatan terhadap kenyataan di lapangan. Pada 2016 MNDWI sedikit lebih tinggi, sedangkan pada 2026 NDWI sedikit lebih tinggi, sehingga selisihnya kecil dan belum cukup untuk menyatakan indeks yang lebih baik.
+Separability is the ratio of between-class variance from Otsu to total variance (0–1). It only measures how easily the histogram can be split into two classes and does not yet indicate field accuracy. In 2016, MNDWI was slightly higher, while in 2026 NDWI was slightly higher, so the difference is small and not yet sufficient to claim one index is better.
 
-## 18.3 Hasil Sementara Notebook 05: Luas Air Hasil Segmentasi
+## 18.3 Preliminary Results from Notebook 05: Water Area from Segmentation
 
-| Tahun | Indeks | Metode | Threshold | Persen piksel valid sebagai air | Luas air (km²) |
+| Year | Index | Method | Threshold | Percentage of valid pixels as water | Water area (km²) |
 |---|---|---|---|---|---|
-| 2016 | NDWI | Fixed | 0,000 | 72,1 | 12,62 |
-| 2016 | NDWI | Otsu | 0,163 | 60,2 | 10,55 |
-| 2016 | MNDWI | Fixed | 0,000 | 79,4 | 13,90 |
-| 2016 | MNDWI | Otsu | 0,339 | 59,4 | 10,41 |
-| 2026 | NDWI | Fixed | 0,000 | 76,9 | 13,48 |
-| 2026 | NDWI | Otsu | 0,206 | 71,2 | 12,48 |
-| 2026 | MNDWI | Fixed | 0,000 | 86,9 | 15,22 |
-| 2026 | MNDWI | Otsu | 0,423 | 72,6 | 12,72 |
+| 2016 | NDWI | Fixed | 0.000 | 72.1 | 12.62 |
+| 2016 | NDWI | Otsu | 0.163 | 60.2 | 10.55 |
+| 2016 | MNDWI | Fixed | 0.000 | 79.4 | 13.90 |
+| 2016 | MNDWI | Otsu | 0.339 | 59.4 | 10.41 |
+| 2026 | NDWI | Fixed | 0.000 | 76.9 | 13.48 |
+| 2026 | NDWI | Otsu | 0.206 | 71.2 | 12.48 |
+| 2026 | MNDWI | Fixed | 0.000 | 86.9 | 15.22 |
+| 2026 | MNDWI | Otsu | 0.423 | 72.6 | 12.72 |
 
-Pengamatan: luas air sangat bergantung pada threshold (MNDWI 2016 turun dari 79,4% ke 59,4% antara T = 0 dan Otsu). Baseline T = 0 belum tervalidasi dan kemungkinan melebihkan area air di zona lumpur, tambak, dan genangan. Selisih luas antara 2016 dan 2026 belum boleh ditafsirkan sebagai abrasi atau rob, karena kondisi pasang surut pada kedua tanggal belum diketahui.
+Observation: water area depends strongly on the threshold (MNDWI 2016 drops from 79.4% to 59.4% between T = 0 and Otsu). The baseline T = 0 is not yet validated and may overestimate water area in mud zones, aquaculture ponds, and inundation areas. The area difference between 2016 and 2026 must not yet be interpreted as erosion or rob, because the tidal conditions on the two dates are unknown.
 
-## 18.4 Hasil Sementara Notebook 06: Karakteristik Tepi (mask MNDWI Otsu setelah Opening dan Closing)
+## 18.4 Preliminary Results from Notebook 06: Edge Characteristics (MNDWI Otsu mask after Opening and Closing)
 
-| Tahun | Metode | Piksel tepi | Jumlah komponen | Komponen kecil (< 20 px) |
+| Year | Method | Edge pixels | Number of components | Small components (< 20 px) |
 |---|---|---|---|---|
-| 2016 | Morphological Gradient | 13.472 | 46 | 6 |
-| 2016 | Batas tipis 1 piksel dari mask | 6.741 | 53 | 22 |
-| 2016 | Canny pada mask | 9.017 | 61 | 16 |
-| 2016 | Canny langsung pada citra indeks | 24.352 | 742 | 421 |
-| 2026 | Morphological Gradient | 12.259 | 56 | 15 |
-| 2026 | Batas tipis 1 piksel dari mask | 6.132 | 57 | 23 |
-| 2026 | Canny pada mask | 8.067 | 70 | 22 |
-| 2026 | Canny langsung pada citra indeks | 15.584 | 507 | 331 |
+| 2016 | Morphological Gradient | 13,472 | 46 | 6 |
+| 2016 | 1-pixel thin boundary from mask | 6,741 | 53 | 22 |
+| 2016 | Canny on mask | 9,017 | 61 | 16 |
+| 2016 | Canny directly on the index image | 24,352 | 742 | 421 |
+| 2026 | Morphological Gradient | 12,259 | 56 | 15 |
+| 2026 | 1-pixel thin boundary from mask | 6,132 | 57 | 23 |
+| 2026 | Canny on mask | 8,067 | 70 | 22 |
+| 2026 | Canny directly on the index image | 15,584 | 507 | 331 |
 
-Pengamatan: Canny yang dijalankan langsung pada citra indeks menghasilkan ratusan fragmen tepi kecil (noise), sedangkan Canny pada mask hasil segmentasi jauh lebih bersih. Pada level ini kualitas tepi baru dinilai dari kontinuitas dan jumlah noise, belum dari kecocokan dengan garis pantai referensi.
+Observation: Canny run directly on the index image produces hundreds of small edge fragments (noise), whereas Canny on the segmentation mask is much cleaner. At this level, edge quality is assessed only from continuity and noise count, not from agreement with the reference shoreline.
 
-## 18.5 Yang Belum Diisi
+## 18.5 Not Yet Filled
 
-| Item | Syarat |
+| Item | Requirement |
 |---|---|
-| IoU, Dice, Precision, Recall, F1, Accuracy segmentasi (bagian 8.2) | Mask ground truth air-darat 2016 dan 2026 |
-| Threshold tetap terbaik hasil sweep pada 2016 | Mask ground truth 2016 |
-| Precision, Recall, F1, Mean Boundary Distance, MAE, RMSE batas (bagian 8.3) | Mask ground truth, atau garis pantai hasil digitasi |
-| Kesimpulan indeks dan metode terbaik (bagian 7) | Seluruh evaluasi di atas |
-| Interpretasi perubahan 2016–2026 sebagai abrasi atau rob | Data pasang surut pada tanggal akuisisi dan validasi spasial |
+| IoU, Dice, Precision, Recall, F1, Accuracy for segmentation (Section 8.2) | Water–land ground truth masks for 2016 and 2026 |
+| Best fixed threshold from the 2016 sweep | 2016 ground truth mask |
+| Precision, Recall, F1, Mean Boundary Distance, MAE, RMSE for boundaries (Section 8.3) | Ground truth mask, or digitized shoreline |
+| Conclusion on the best index and method (Section 7) | All evaluations above |
+| Interpretation of the 2016–2026 change as erosion or rob | Tidal data for the acquisition dates and spatial validation |
 
 ---
 
-**Status Proyek:** Implementasi berjalan. Notebook 04–06 sudah dijalankan pada data Sentinel-2 2016 dan 2026. Evaluasi akurasi menunggu ground truth.
+**Project Status:** Implementation in progress. Notebooks 04–06 have been run on the Sentinel-2 data for 2016 and 2026. Accuracy evaluation awaits ground truth.
 
-**Prinsip pelaksanaan:** Setiap teknik akan diimplementasikan, divisualisasikan, dievaluasi, dan dibandingkan. Nilai akurasi, hasil pengujian invariansi, laju abrasi, dan versi pustaka final hanya akan diisi setelah eksperimen benar-benar dilakukan.
+**Implementation principle:** Each technique will be implemented, visualized, evaluated, and compared. Accuracy values, invariance test results, erosion rates, and final library versions will only be filled in after the experiments are actually performed.
