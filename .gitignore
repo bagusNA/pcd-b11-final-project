@@ -1,2 +1,8 @@
 .idea/
 .venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Paket data mentah dan folder sementara ekstraksi (simpan zip di Google Drive grup)
+pcd.zip
+_pcd_tmp/
