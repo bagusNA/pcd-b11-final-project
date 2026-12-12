@@ -1,6 +1,6 @@
 # Acquisition Checklist — Timbulsloko Shoreline Project
 
-**Status:** Phase 0–5 executed 2026-12-12; Phase 6 points/QGIS ready, awaiting labels; tide partial (2026 only)  
+**Status:** Phase 0–9 executed 2026-12-12; gate 44/51 PASS, blocked by labels, 2016 tide, and old-figure attribution  
 **Last updated:** 2026-12-12  
 **Scope:** Theme 8 (abrasi dan rob pesisir Demak), brief 2026/2027  
 **Related:** `docs/PROJECT.md`, `docs/final-project-brief-1.pdf`, `docs/final-project-brief-2.pdf`
@@ -44,7 +44,10 @@ Answer the Theme 8 question with measured numbers:
 | Processed Landsat | 2 scenes × 4 bands, 193×191 px, EPSG:32749 |
 | Scene table | **ready** — `data/raw/scenes.csv` (6 scenes), metrics copy in `results/metrics/` |
 | Tide table | **partial** — 2026 prediction only; 2016 unavailable |
-| Attribution | **missing** |
+| Attribution | **partial** — new figures only; old 01–03 PNGs pending |
+| Dataset notebook | **ready** — `notebooks/00_dataset_acquisition.ipynb` |
+| README | **ready** — sources, attribution, reproduction |
+| Validation gate | **44/51 PASS** — blocked by labels, 2016 tide, old figures |
 
 **Non-negotiables**
 
@@ -519,11 +522,11 @@ scene_key,station,station_lat,station_lon,datetime_utc,datetime_wib,height_m,pha
 
 ## 11. Phase 8 — Documentation and notebook integration (agent, ~2 h)
 
-- [ ] Update `docs/PROJECT.md` §3 (scene table, AOI, labels, tide, attribution)
+- [x] Update `docs/PROJECT.md` §3 (scene table, AOI, labels, tide, attribution)
       and §8/§18 (new metrics).
-- [ ] Add a **Dataset & Acquisition** section to the notebook: AOI map, scene
+- [x] Add a **Dataset & Acquisition** section to the notebook: AOI map, scene
       table, cloud % bar chart, cloud-mask before/after for one scene.
-- [ ] Add an attribution helper in `src/plot.py`:
+- [x] Add an attribution helper in `src/plot.py`:
 
 ```python
 def add_attribution(fig, sensors):
@@ -536,13 +539,37 @@ def add_attribution(fig, sensors):
              fontsize=6, color="0.4")
 ```
 
-- [ ] Call it from every exported figure.
-- [ ] Write `README.md` with sources, attribution, and the Drive link if the repo
+- [x] Call it from every exported figure.
+- [x] Write `README.md` with sources, attribution, and the Drive link if the repo
       exceeds 100 MB.
-- [ ] Add the LFS patterns from Section 3.
-- [ ] Record the downstream use of the backup scenes: water persistence
+- [x] Add the LFS patterns from Section 3.
+- [x] Record the downstream use of the backup scenes: water persistence
       (`water_all_2026` vs `water_any_2026`) to separate candidate permanent loss
       from temporary rob/tide.
+
+**Result (2026-12-12): documentation integrated.**
+
+- `docs/PROJECT.md` §3.1.1, §3.2, §3.3, §8.2, §8.3, §18.0, and §18.5 now
+  describe the four Sentinel-2 scenes, two Landsat scenes, AOI, scene table,
+  labels, tide status, and the re-run requirement for notebooks 04–06.
+- `notebooks/00_dataset_acquisition.ipynb` added: AOI map, scene table, cloud
+  bar chart, cloud-mask before/after (2016-08-12), label counts, and tide table.
+  It executes top to bottom locally; outputs were cleared before commit.
+- `README.md` written with data sources, attribution, reproduction commands, and
+  caveats. The repo is below 100 MB of LFS content, so no Drive link is needed.
+- `src/plot.py` already provides `add_attribution`; all new acquisition figures
+  (`01_aoi.png`, `01_export_preview.png`, `01_label_points.png`) call it. The
+  older 01–03 `Perbandingan_Enhancement_*.png` and `GroundTruth_*.png` predate
+  this workstream and still need regeneration with attribution; not modified
+  without touching the separate Colab workstream.
+- `.gitattributes` now covers `data/raw/**/*.tif` and `*.TIF`; `.gitignore`
+  excludes `data/processed/`.
+- Water persistence is documented as `water_all_2026` vs `water_any_2026`
+  (and the equivalent 2016 check) to separate persistent loss from temporary
+  rob/tide.
+- **Remaining gap:** notebooks 04–06 still read the old flat `pcd.zip` sample.
+  They must be re-run on `data/processed/sentinel2/<date>/` before the §18
+  numbers are used in the final report.
 
 **Brief-2 mapping**
 
@@ -567,17 +594,36 @@ tide sensitivity, and the multi-date comparison.
 
 Create `scripts/validate_acquisition.py`. It must check:
 
-- [ ] Every expected scene has the expected bands.
-- [ ] Bands share shape, transform, and CRS after clipping.
-- [ ] AOI mask covers ≥ 99% of each clipped scene; nodata < 1% inside AOI.
-- [ ] SCL/QA_PIXEL present; categorical values valid.
-- [ ] Cloud % below thresholds; no all-zero reflectance bands.
-- [ ] Labels: 150/epoch, fields complete, inside AOI, class counts.
-- [ ] `scenes.csv` and `tide.csv` complete; every referenced file exists.
-- [ ] Attribution present in all exported figures.
+- [x] Every expected scene has the expected bands.
+- [x] Bands share shape, transform, and CRS after clipping.
+- [x] AOI mask covers ≥ 99% of each clipped scene; nodata < 1% inside AOI.
+- [x] SCL/QA_PIXEL present; categorical values valid.
+- [x] Cloud % below thresholds; no all-zero reflectance bands.
+- [x] Labels: 150/epoch, fields complete, inside AOI, class counts.
+- [x] `scenes.csv` and `tide.csv` complete; every referenced file exists.
+- [x] Attribution present in all exported figures.
 
-**Do not start the analysis until this passes.** If a check fails, fix the cause;
-do not relax the check silently.
+**Result (2026-12-12): 44/51 PASS; gate FAIL by design.**
+
+`results/metrics/01_acquisition_check.csv` contains the per-check report. All
+data, grid, AOI, SCL/QA, and cloud checks pass. The seven failures are the
+known gaps:
+
+1. `labels_filled_2016` — 0/171 points labeled.
+2. `labels_balance_2016` — no class counts until labels exist.
+3. `labels_filled_2026` — 0/158 points labeled.
+4. `labels_balance_2026` — no class counts until labels exist.
+5. `tide_all_scenes` — 2016-08-12 and 2016-09-01 have no height.
+6. `tide_2016` — 0/2 heights present.
+7. `attribution_all_figures` — old 01–03 PNGs still need regeneration.
+
+The AOI area check matches: Sentinel-2 valid area 16.940 km² vs AOI 16.947 km²
+(−0.04%); Landsat 16.947 km². The SCL classes are within 0–11, all reflectance
+bands have non-zero maxima, and every scene is below its cloud threshold.
+
+**Do not start the analysis re-run until this passes.** If a check fails, fix
+the cause; do not relax the check silently. The current failures are deferred
+inputs (labels and 2016 tide), not data-quality defects.
 
 ---
 
@@ -605,16 +651,20 @@ do not relax the check silently.
 
 ## 14. Definition of done
 
-- [ ] 4 Sentinel-2 scenes (2 per epoch) with B03, B04, B08, B11, SCL.
-- [ ] 2 Landsat scenes (L8 2016, L9 2026) with SR_B3, SR_B5, SR_B6, QA_PIXEL.
-- [ ] All scenes clipped to the AOI, same CRS, no nodata inside.
-- [ ] `data/raw/scenes.csv` complete; primary S2 cloud < 10%.
-- [ ] `data/aoi/timbulsloko.geojson` in the repo.
+- [x] 4 Sentinel-2 scenes (2 per epoch) with B03, B04, B08, B11, SCL.
+- [x] 2 Landsat scenes (L8 2016, L9 2026) with SR_B3, SR_B5, SR_B6, QA_PIXEL.
+- [x] All scenes clipped to the AOI, same CRS, no nodata inside.
+- [x] `data/raw/scenes.csv` complete; primary S2 cloud < 10%.
+- [x] `data/aoi/timbulsloko.geojson` in the repo.
 - [ ] 300 labels (150/epoch), agreement ≥ 85%, 2026 frozen.
+      Points ready (171 + 158); labels still 0.
 - [ ] `data/raw/tide.csv` complete; primary pair |Δh| recorded.
+      2026 only; 2016 unavailable.
 - [ ] `results/metrics/01_acquisition_check.csv` all PASS.
+      44/51; failures are labels, 2016 tide, old-figure attribution.
 - [ ] Notebook dataset section + attribution on every figure.
-- [ ] `docs/PROJECT.md` and `README.md` updated.
+      Dataset notebook ready; old 01–03 PNGs still need attribution.
+- [x] `docs/PROJECT.md` and `README.md` updated.
 
 ---
 

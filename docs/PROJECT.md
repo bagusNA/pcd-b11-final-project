@@ -4,7 +4,7 @@
 **Course:** Digital Image Processing
 **Project Category:** Remote Sensing Image Analysis
 **Study Area:** Timbulsloko Village, Demak Regency, Central Java, Indonesia
-**Status:** Implementation in progress. Notebook 01 (preprocessing) and Notebooks 04–06 (water index, segmentation, boundary detection) are available. Evaluation against ground truth is pending water–land masks (see Section 18).
+**Status:** Acquisition is complete: four Sentinel-2 scenes, two Landsat scenes, AOI, scene table, and point-label setup. Notebooks 04–06 still use the old `pcd.zip` sample and must be re-run on the processed scenes. Labels are prepared but not yet filled (see Section 18).
 
 ---
 
@@ -115,38 +115,67 @@ Spatial resolution differences must be considered. When comparing NDWI and MNDWI
 
 ### 3.1.1 Dataset Currently Used
 
-The dataset collected so far (the `pcd.zip` package) contains only Sentinel-2 L2A. Landsat 8/9 imagery has not been used.
+The approved dataset now has two Sentinel-2 L2A dates per epoch and one Landsat
+8/9 Collection 2 Level 2 cross-check per epoch. The original `pcd.zip` pair is
+kept only as a comparison sample.
 
 | Attribute | Year 2016 | Year 2026 |
 |---|---|---|
-| Sensor / level | Sentinel-2 L2A | Sentinel-2 L2A |
-| Acquisition date | 12 August 2016 | 26 June 2026 |
-| Bands | B03 (Green), B04 (Red), B08 (NIR), B11 (SWIR1) | B03, B04, B08, B11 |
-| Format | Per-band GeoTIFF, float32 reflectance ("Raw" variant) | same |
-| Grid size | 585 × 587 pixels | 585 × 587 pixels |
-| Coordinate system | EPSG:4326 (degrees) | EPSG:4326 (degrees) |
-| Pixel size | about 9.9 m (10 m grid) | about 9.9 m (10 m grid) |
-| Valid pixels | 178,916 (52.1%) | 178,916 (52.1%) |
-| Nodata pixels | 47.9% (value 0 at the tilted image edges) | 47.9% |
-| Water index bands | B03, B08, B11 | B03, B08, B11 |
+| Sentinel-2 primary | 2016-08-12 02:59 UTC | 2026-06-26 02:35 UTC |
+| Sentinel-2 backup | 2016-09-01 02:59 UTC | 2026-06-11 02:35 UTC |
+| Sensor / level | Sentinel-2A L2A | Sentinel-2B / 2C L2A |
+| Bands | B03, B04, B08, B11, SCL | same |
+| Processed grid | 569 × 576 px, EPSG:32749, 10 m | same |
+| AOI cloud (primary / backup) | 0.22% / 0.23% | 0.005% / 0.005% |
+| Landsat cross-check | L8 2016-08-19, 30 m | L9 2026-06-20, 30 m |
+| Tide at overpass | unavailable | 1.68 / 1.58 m prediction |
+
+The AOI is `data/aoi/timbulsloko.geojson`: one 4-vertex polygon, 16.947 km²,
+EPSG:4326, with a UTM 49S copy for analysis. The processed scenes contain
+**169,403 AOI pixels**; the rest of each rectangular raster is nodata outside
+the rotated AOI.
 
 Data usage notes:
 
-1. Band B11 (SWIR1, originally 20 m) is already on the same grid as B03 and B08, so NDWI and MNDWI are computed on a consistent 10 m grid.
-2. Nodata pixels must be excluded from histograms, Otsu threshold determination, edge extraction, and all evaluation metrics. Otherwise, the image border is read as shoreline and accuracy values become overly optimistic.
-3. Cloud data (SCL/QA) is not included in the package. Residual cloud checks are done visually in Notebook 01.
-4. There is only one image per year. The tidal conditions on the two dates are unknown, so the waterline position difference between 2016 and 2026 cannot be separated from tidal effects (see Section 6.3).
-5. Data split: 2016 as development data (parameter selection), 2026 as test data. With only two dates, there is no separate validation data, so this is recorded as a limitation.
+1. The approved exports are in `data/raw/sentinel2/<year>/<date>/`; the flat
+   files directly under `data/raw/sentinel2/<year>/` are the old `pcd.zip`
+   sample and must not be used as the primary analysis input.
+2. Processed scenes are in `data/processed/sentinel2/<date>/`; all five bands
+   share a 10 m EPSG:32749 grid. B11 and SCL are native 20 m and were resampled
+   to 10 m (B11 by the Browser export, SCL nearest-neighbour during clipping).
+3. Nodata pixels (0) must be excluded from histograms, Otsu threshold
+   determination, edge extraction, and all evaluation metrics. Image borders
+   are not shoreline.
+4. SCL is now available. Cloud is SCL classes 8/9/10; cloud shadow is class 3.
+   The Browser Analytical export only provided a colorized SCL map, so the raw
+   SCL was fetched from Planetary Computer (same ESA L2A product); the 2016 SCL
+   is baseline N0212 while the CDSE reflectance is N0500, with <0.25% AOI cloud
+   in both 2016 scenes.
+5. Two dates per epoch allow water persistence: `water_all_2026` (water in both
+   2026 dates) vs `water_any_2026` (water in either), to separate candidate
+   permanent loss from temporary rob/tide. The 2016 backup supports the same
+   check for the development epoch.
+6. The 2026 pair has |Δtide| ≈ 0.10 m at the overpass; the 2016 tide heights are
+   unavailable. The 2016–2026 difference is therefore a waterline displacement,
+   not tide-corrected erosion.
+7. Data split: 2016 is development data, 2026 is test data. Labels are still
+   pending, so no accuracy claim has been made.
+
+The scene table is `data/raw/scenes.csv` (copy in
+`results/metrics/01_scene_table.csv`). Landsat raw subsets are in
+`data/raw/landsat/<year>/<product-id>/` and processed 30 m bands in
+`data/processed/landsat/<date>/`; the C2 L2 scale/offset
+(`SR × 0.0000275 − 0.2`) has been applied.
 
 ### 3.2 Supporting Data
 
 | Data | Source | Purpose |
 |---|---|---|
-| Reference shoreline data | Manual digitization or BIG (Geospatial Information Agency) | Ground truth |
-| High-resolution imagery | Google Earth or other available sources | Visual interpretation |
-| Tidal data | BIG or oceanographic sources | Interpretation and waterline position correction |
+| Reference labels | Point labels in `data/ground_truth/labels_2016.geojson` and `labels_2026.geojson` (150 random + targeted land per epoch) | Accuracy evaluation; labels pending |
+| High-resolution imagery | Google Earth historical imagery (2016), Sentinel-2 false color | Visual interpretation during labeling |
+| Tidal data | BMKG SIMON-PASUT Tanjung Emas prediction | 2026 only; 2016 unavailable |
 | Digital Elevation Model (DEM) | Available elevation data | Topographic analysis and inundation indication |
-| Study area boundary | BIG or GIS digitization | Create a Region of Interest (ROI) |
+| Study area boundary | `data/aoi/timbulsloko.geojson` | AOI / ROI |
 
 ### 3.3 Ground Truth
 
@@ -161,13 +190,26 @@ Ground truth sources:
 
 Ground truth must be created independently of the algorithm results being tested. If visual digitization is used, the image source, date, scale, and interpretation uncertainty must be recorded.
 
-**Current ground truth status:** the files `GroundTruth_2016.png` and `GroundTruth_2026.png` inside `pcd.zip` are figure images (Original Image, Histogram Stretching, CLAHE) with red lines drawn over the CLAHE panel. These files cannot yet be used to compute IoU, Dice, or F1 because:
+**Current reference status:** the files `GroundTruth_2016.png` and
+`GroundTruth_2026.png` inside `pcd.zip` are three-panel figures, not binary
+masks; they remain unusable for IoU, Dice, or F1.
 
-1. their image sizes (4245 × 1349 and 5345 × 1833 pixels) differ from the raster (585 × 587 pixels) and they are not georeferenced;
-2. they are annotation lines or circles, not binary water–land masks;
-3. they cover a three-panel figure, so they are not pixel-aligned with the satellite image.
+The new reference is a **point-label set**:
 
-What is needed: a binary water–land mask per year (white = water, black = land) aligned with the 585 × 587 raster, named `GT_mask_2016.png` and `GT_mask_2026.png`, placed in the `pcd/2016/` and `pcd/2026/` folders. Notebooks 04–06 look for these files automatically.
+- 150 random points per epoch inside the AOI, plus targeted land points to keep
+  at least 30 land candidates per epoch (2016: 171 points; 2026: 158 points).
+- Stored in `data/ground_truth/labels_2016.geojson` and `labels_2026.geojson`
+  with fields `point_id, epoch, sample_type, label, confidence, source_image,
+  labeler, date_labeled, notes, scl_class, utm_e, utm_n`.
+- `label` must be `water`, `land`, or `uncertain`. **Labels are not filled yet.**
+- `qgis/timbulsloko_labels.qgs` opens the composites and point layers;
+  `data/ground_truth/README.md` holds the labeling rules.
+
+The point labels can be used directly for a confusion matrix and accuracy
+metrics, or rasterized if a binary mask is required. Notebooks 04–06 still look
+for `GT_mask_2016.png` / `GT_mask_2026.png`; point-label evaluation is not yet
+integrated into those notebooks. Labels must be created independently of the
+segmentation output.
 
 ---
 
@@ -705,7 +747,11 @@ Evaluation is performed to determine the effectiveness of each stage against ref
 
 ### 8.2 Segmentation Evaluation
 
-Ground truth is a manually annotated water and land mask.
+Ground truth is a manually annotated water and land reference. This project
+uses point labels (`data/ground_truth/labels_*.geojson`): 150 random points per
+epoch plus targeted land points. The labels are used directly in a confusion
+matrix; labels are pending. A binary mask can be rasterized from the points if
+needed.
 
 Metrics used:
 
@@ -741,7 +787,8 @@ Accuracy = (TP + TN) / (TP + TN + FP + FN)
 
 ### 8.3 Boundary Detection Evaluation
 
-Ground truth is a manually digitized shoreline.
+Ground truth is a manually digitized shoreline or a shoreline derived from the
+labeled points. This is not yet available; boundary evaluation is pending.
 
 Metrics:
 
@@ -1124,8 +1171,29 @@ Report structure:
 
 **Implementer:** Fikhar Riyazul Islam (11240131)
 **Files:** `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`
-**Data:** Sentinel-2 L2A, 12 Aug 2016 and 26 Jun 2026 (see Section 3.1.1)
+**Data:** Sentinel-2 L2A primary pair, 12 Aug 2016 and 26 Jun 2026. **The
+numbers below were computed on the old 585 × 587 `pcd.zip` sample
+(EPSG:4326), not on the new 569 × 576 processed scenes (EPSG:32749); they must
+be re-run before final reporting.** See Section 18.0.
 **Important:** the numbers below are computed directly from the imagery without ground truth. They describe index distributions and segmented area, **not accuracy**. IoU, Dice, Precision, Recall, F1, and Mean Boundary Distance are not filled in yet because they await correct ground truth masks (Section 3.3).
+
+## 18.0 Dataset and Acquisition Status (2026-12-12)
+
+- **AOI:** `data/aoi/timbulsloko.geojson`, one polygon, 16.947 km²; 169,403
+  pixels at 10 m after clipping.
+- **Sentinel-2:** four approved scenes (primary + backup per epoch), five bands
+  (B03/B04/B08/B11/SCL), 569 × 576 px, EPSG:32749. AOI cloud: 2016 primary
+  0.22%, 2016 backup 0.23%, 2026 primary and backup 0.005%.
+- **Landsat:** L8 2016-08-19 and L9 2026-06-20, C2 L2 Tier 1, 30 m, EPSG:32749;
+  AOI cloud 0.048% and 0.074%.
+- **Labels:** 150 random points per epoch plus targeted land points (2016: 171,
+  2026: 158); labels are **not filled yet**. QGIS project and rules are ready.
+- **Tide:** 2026 prediction (1.68 m vs 1.58 m, |Δh| ≈ 0.10 m); 2016 unavailable.
+  No tide-corrected erosion claim.
+- **Pipeline gap:** notebooks 04–06 still read the old flat `pcd.zip` sample
+  under `data/raw/sentinel2/<year>/`. They must be re-run on
+  `data/processed/sentinel2/<date>/` before the numbers in §18.2–18.4 are used
+  in the final report.
 
 ## 18.1 Configuration Used
 
@@ -1184,14 +1252,17 @@ Observation: Canny run directly on the index image produces hundreds of small ed
 
 | Item | Requirement |
 |---|---|
-| IoU, Dice, Precision, Recall, F1, Accuracy for segmentation (Section 8.2) | Water–land ground truth masks for 2016 and 2026 |
-| Best fixed threshold from the 2016 sweep | 2016 ground truth mask |
-| Precision, Recall, F1, Mean Boundary Distance, MAE, RMSE for boundaries (Section 8.3) | Ground truth mask, or digitized shoreline |
+| Re-run notebooks 04–06 on `data/processed/sentinel2/<date>/` | Current §18.2–18.4 numbers are from the old 585 × 587 `pcd.zip` sample |
+| IoU, Dice, Precision, Recall, F1, Accuracy for segmentation (Section 8.2) | Point labels in `data/ground_truth/labels_*.geojson`; labels pending |
+| Best fixed threshold from the 2016 sweep | 2016 point labels (or a rasterized mask); pending |
+| Precision, Recall, F1, Mean Boundary Distance, MAE, RMSE for boundaries (Section 8.3) | Point labels, or a manually digitized shoreline; pending |
 | Conclusion on the best index and method (Section 7) | All evaluations above |
-| Interpretation of the 2016–2026 change as erosion or rob | Tidal data for the acquisition dates and spatial validation |
+| Interpretation of the 2016–2026 change as erosion or rob | 2016 tide data (unavailable); 2026 prediction only |
 
 ---
 
-**Project Status:** Implementation in progress. Notebooks 04–06 have been run on the Sentinel-2 data for 2016 and 2026. Accuracy evaluation awaits ground truth.
+**Project Status:** Acquisition is complete for Sentinel-2 and Landsat.
+Notebooks 04–06 still need to be re-run on the new processed scenes, and
+accuracy evaluation awaits the point labels.
 
 **Implementation principle:** Each technique will be implemented, visualized, evaluated, and compared. Accuracy values, invariance test results, erosion rates, and final library versions will only be filled in after the experiments are actually performed.
