@@ -1,0 +1,3798 @@
+{
+  "type": "FeatureCollection",
+  "name": "labels_2026",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_001",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446401.0,
+        "utm_n": 9239495.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51485484686363,
+          -6.879944659376798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_002",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446871.1,
+        "utm_n": 9239145.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51910683668014,
+          -6.88311529881065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_003",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445570.8,
+        "utm_n": 9239095.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50733666311127,
+          -6.883555656303816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_004",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446621.1,
+        "utm_n": 9239075.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51684278941441,
+          -6.883746286798766
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_005",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445430.8,
+        "utm_n": 9239005.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50606831441752,
+          -6.884368550439477
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_006",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446521.0,
+        "utm_n": 9238885.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51593568383818,
+          -6.885464243308399
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_007",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447241.2,
+        "utm_n": 9238845.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52245396700219,
+          -6.885832665469691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_008",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447541.3,
+        "utm_n": 9238815.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52516980316823,
+          -6.886106771426458
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_009",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445510.8,
+        "utm_n": 9238745.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5067901763019,
+          -6.886721435033916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_010",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445540.8,
+        "utm_n": 9238725.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50706159995043,
+          -6.886902648763895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_011",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 446881.1,
+        "utm_n": 9238685.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51919318387334,
+          -6.887276871005804
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_012",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447351.3,
+        "utm_n": 9238665.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52344824735466,
+          -6.887462065614638
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_013",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447091.2,
+        "utm_n": 9238655.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52109419059069,
+          -6.887550180332844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_014",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447041.2,
+        "utm_n": 9238645.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52064141399993,
+          -6.8876401936290454
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_015",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447831.4,
+        "utm_n": 9238635.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52779376453032,
+          -6.887737779099176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_016",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447721.4,
+        "utm_n": 9238615.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52679767519754,
+          -6.887917728477032
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_017",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 446030.9,
+        "utm_n": 9238505.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51149587044746,
+          -6.888897473206805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_018",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447751.4,
+        "utm_n": 9238435.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52706767390049,
+          -6.889546404580149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_019",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447781.4,
+        "utm_n": 9238425.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52733919716425,
+          -6.889637140349432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_020",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445320.7,
+        "utm_n": 9238365.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5050664132873,
+          -6.8901573950521104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_021",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445420.8,
+        "utm_n": 9238365.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50597178768983,
+          -6.890158331864799
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_022",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446531.0,
+        "utm_n": 9238295.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51602080978633,
+          -6.89080188374751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_023",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447081.2,
+        "utm_n": 9238265.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52100011301813,
+          -6.891078302272113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_024",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 447691.4,
+        "utm_n": 9238245.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52652274303189,
+          -6.891264740859829
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_025",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448081.5,
+        "utm_n": 9238165.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53005301055428,
+          -6.891991963566922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_026",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 448681.6,
+        "utm_n": 9238135.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53548503548602,
+          -6.892268677610307
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_027",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445980.9,
+        "utm_n": 9238105.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51103947658879,
+          -6.8925156844077975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_028",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447281.2,
+        "utm_n": 9238085.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52280924125701,
+          -6.892708520142693
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_029",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 445850.9,
+        "utm_n": 9238075.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50986220436664,
+          -6.892785878772982
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_030",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 448531.6,
+        "utm_n": 9238025.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5341259903157,
+          -6.8932624938625695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_031",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448901.7,
+        "utm_n": 9237975.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53747547376241,
+          -6.893718085215365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_032",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445220.7,
+        "utm_n": 9237965.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5041572786748,
+          -6.893775126649984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_033",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448481.6,
+        "utm_n": 9237945.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53367259080244,
+          -6.89398578926756
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_034",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445200.7,
+        "utm_n": 9237915.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50397573210572,
+          -6.894227272353655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_035",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446711.1,
+        "utm_n": 9237895.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51764683029268,
+          -6.894422208921682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_036",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 446100.9,
+        "utm_n": 9237775.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5121228788767,
+          -6.8955022013613165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_037",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 446171.0,
+        "utm_n": 9237775.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51275664871835,
+          -6.895502848451387
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_038",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446991.2,
+        "utm_n": 9237775.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52018081423222,
+          -6.8955103660160795
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_039",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447431.3,
+        "utm_n": 9237735.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52416415513996,
+          -6.895876220285725
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_040",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445620.8,
+        "utm_n": 9237675.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50777609640943,
+          -6.896402409391747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_041",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445230.7,
+        "utm_n": 9237645.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5042448076081,
+          -6.896670156374798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_042",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448321.5,
+        "utm_n": 9237605.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53222095732289,
+          -6.89706025462998
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_043",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445810.9,
+        "utm_n": 9237585.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50949549354036,
+          -6.897218380981246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_044",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444930.6,
+        "utm_n": 9237525.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50152751346081,
+          -6.897752928683959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_045",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446191.0,
+        "utm_n": 9237505.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51293523079254,
+          -6.897945638259749
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_046",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446471.0,
+        "utm_n": 9237475.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51547004798253,
+          -6.898219618821773
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_047",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445890.9,
+        "utm_n": 9237465.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5102186889974,
+          -6.898304726382242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_048",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447091.2,
+        "utm_n": 9237455.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52108329312685,
+          -6.898406217715603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_049",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447491.3,
+        "utm_n": 9237455.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52470486274568,
+          -6.898409837606267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_050",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 449291.8,
+        "utm_n": 9237405.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.54100151426665,
+          -6.8988781231884975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_051",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447381.3,
+        "utm_n": 9237355.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52370802697386,
+          -6.899313514781851
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_052",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447431.3,
+        "utm_n": 9237335.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52416054347594,
+          -6.8994949003297235
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_053",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445660.8,
+        "utm_n": 9237325.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5081349842647,
+          -6.899569120076125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_054",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445250.7,
+        "utm_n": 9237255.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50442221708636,
+          -6.900198546923532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_055",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 449351.8,
+        "utm_n": 9237255.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.54154344641904,
+          -6.900235653580031
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_056",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446731.1,
+        "utm_n": 9237245.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51782196028643,
+          -6.900302741444719
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_057",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447211.2,
+        "utm_n": 9237245.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52216785927484,
+          -6.900307112904299
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_058",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444410.5,
+        "utm_n": 9237235.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.49681672671342,
+          -6.900371521449933
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_059",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446171.0,
+        "utm_n": 9237235.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51275165588883,
+          -6.900388058228963
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_060",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446821.1,
+        "utm_n": 9237225.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5186366333792,
+          -6.900484497942889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_061",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 445380.7,
+        "utm_n": 9237215.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50559885309464,
+          -6.900561634764055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_062",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447831.4,
+        "utm_n": 9237205.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52778095771833,
+          -6.900674568952805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_063",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 448001.4,
+        "utm_n": 9237205.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52932013339418,
+          -6.900676089664249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_064",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 446571.1,
+        "utm_n": 9237175.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5163726852554,
+          -6.900934543701599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_065",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447831.4,
+        "utm_n": 9237165.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.527780599132,
+          -6.901036437099578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_066",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448771.6,
+        "utm_n": 9237155.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5362912579763,
+          -6.901135251161424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_067",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 448271.5,
+        "utm_n": 9237145.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53176417388936,
+          -6.9012212972381
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_068",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445770.8,
+        "utm_n": 9237135.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5091291457821,
+          -6.901289014466909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_069",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446491.0,
+        "utm_n": 9237135.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51564800041419,
+          -6.9012956765097675
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_070",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 447971.4,
+        "utm_n": 9237125.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52904779886505,
+          -6.9013995580847824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_071",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447681.4,
+        "utm_n": 9237055.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52642151315735,
+          -6.902030228280846
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_072",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446481.0,
+        "utm_n": 9237045.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51555663291602,
+          -6.902109786432927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_073",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445120.7,
+        "utm_n": 9237025.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5032430367621,
+          -6.902278057371014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_074",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446791.1,
+        "utm_n": 9237005.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51836300291319,
+          -6.9024744958837205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_075",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447741.4,
+        "utm_n": 9236965.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5269639446287,
+          -6.902844970402345
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_076",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447761.4,
+        "utm_n": 9236905.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52714448612319,
+          -6.903387952052231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_077",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444490.5,
+        "utm_n": 9236895.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.49753779714806,
+          -6.903448149876666
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_078",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446070.9,
+        "utm_n": 9236875.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5118429243897,
+          -6.903643938417137
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_079",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447231.2,
+        "utm_n": 9236875.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52234558281958,
+          -6.9036545717411055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_080",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 449471.8,
+        "utm_n": 9236875.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.54262662446668,
+          -6.903674450647956
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_081",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 444900.6,
+        "utm_n": 9236855.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50124955332075,
+          -6.90381391252461
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_082",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 7,
+        "utm_e": 448201.5,
+        "utm_n": 9236845.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53112772367807,
+          -6.903934687077542
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_083",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444360.5,
+        "utm_n": 9236835.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.4963602052555,
+          -6.903989708140277
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_084",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444620.5,
+        "utm_n": 9236835.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.49871424412319,
+          -6.903992188112926
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_085",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444890.6,
+        "utm_n": 9236825.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50115872911721,
+          -6.90408521783888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_086",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444190.4,
+        "utm_n": 9236805.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.49482073861664,
+          -6.904259480070906
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_087",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444400.5,
+        "utm_n": 9236715.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.49672121789551,
+          -6.905075689661434
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_088",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448661.6,
+        "utm_n": 9236635.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53529072954844,
+          -6.90583857269041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_089",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446561.1,
+        "utm_n": 9236625.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51627709307992,
+          -6.905910130022498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_090",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447281.2,
+        "utm_n": 9236615.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52279592720551,
+          -6.90600716573219
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_091",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445550.8,
+        "utm_n": 9236605.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50713231377588,
+          -6.906081698810441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_092",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447171.2,
+        "utm_n": 9236585.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52179970720704,
+          -6.90627756873977
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_093",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445530.8,
+        "utm_n": 9236545.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50695067074864,
+          -6.906624312017522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_094",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446080.9,
+        "utm_n": 9236545.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51193040493823,
+          -6.906629435782279
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_095",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 449131.7,
+        "utm_n": 9236515.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53954509932952,
+          -6.906928307016736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_096",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445680.8,
+        "utm_n": 9236495.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50830831257247,
+          -6.907078048334006
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_097",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447791.4,
+        "utm_n": 9236495.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52741242613287,
+          -6.907097368868135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_098",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447101.2,
+        "utm_n": 9236465.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52116483040585,
+          -6.907362535786413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_099",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445810.9,
+        "utm_n": 9236445.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50948487563626,
+          -6.907531594666782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_100",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446491.0,
+        "utm_n": 9236445.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51564165252852,
+          -6.9075378900020175
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_101",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447751.4,
+        "utm_n": 9236435.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5270497231117,
+          -6.907639811735044
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_102",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447321.3,
+        "utm_n": 9236395.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52315609662176,
+          -6.90799780101146
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_103",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 448221.5,
+        "utm_n": 9236385.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53130470843543,
+          -6.90809634996224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_104",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448361.5,
+        "utm_n": 9236385.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53257228524376,
+          -6.908097594643689
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_105",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447651.3,
+        "utm_n": 9236365.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52614368231883,
+          -6.908272181508915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_106",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445570.8,
+        "utm_n": 9236315.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50731067972,
+          -6.908705421359339
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_107",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446191.0,
+        "utm_n": 9236245.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51292357533166,
+          -6.909344458655736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_108",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446761.1,
+        "utm_n": 9236215.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51808415012295,
+          -6.9096211057886014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_109",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 444940.6,
+        "utm_n": 9236205.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50160555794493,
+          -6.909694624125696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_110",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446731.1,
+        "utm_n": 9236155.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51781197624499,
+          -6.9101636322621625
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_111",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445790.9,
+        "utm_n": 9236145.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50930099613194,
+          -6.910245411091455
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_112",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447611.3,
+        "utm_n": 9236145.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52577953467971,
+          -6.910262094865459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_113",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446951.2,
+        "utm_n": 9236125.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51980361364397,
+          -6.910437044344142
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_114",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447471.3,
+        "utm_n": 9236115.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52451168217226,
+          -6.910532232600145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_115",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445250.7,
+        "utm_n": 9236085.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50441120203443,
+          -6.910783151471268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_116",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445300.7,
+        "utm_n": 9236065.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50486372049743,
+          -6.910964555492702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_117",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445220.7,
+        "utm_n": 9236055.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50413929519046,
+          -6.911054268925064
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_118",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445870.9,
+        "utm_n": 9236055.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5100244882803,
+          -6.911060357280298
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_119",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 446611.1,
+        "utm_n": 9236055.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51672456068115,
+          -6.911067200160747
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_120",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446461.0,
+        "utm_n": 9236035.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51536625306498,
+          -6.911246754368854
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_121",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 448621.6,
+        "utm_n": 9236035.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53492326292393,
+          -6.911266245618065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_122",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447211.2,
+        "utm_n": 9235995.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52215651165427,
+          -6.911615480820927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_123",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448001.4,
+        "utm_n": 9235995.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52930931301829,
+          -6.9116226011069415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_124",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446501.0,
+        "utm_n": 9235985.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51572795901033,
+          -6.911699456795521
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_125",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448711.6,
+        "utm_n": 9235955.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5357374333517,
+          -6.911990777128229
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_126",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445370.7,
+        "utm_n": 9235945.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50549638193898,
+          -6.912050814052987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_127",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445610.8,
+        "utm_n": 9235865.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50766863170904,
+          -6.912776798450037
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_128",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446461.0,
+        "utm_n": 9235865.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5153646864522,
+          -6.912784690473398
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_129",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447851.4,
+        "utm_n": 9235845.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52794983913128,
+          -6.912978262346193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_130",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445890.9,
+        "utm_n": 9235815.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51020333594505,
+          -6.913231745688087
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_131",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446551.1,
+        "utm_n": 9235815.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51617910330033,
+          -6.91323785300464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_132",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 446791.1,
+        "utm_n": 9235815.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51835211094718,
+          -6.913240055261243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_133",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447941.4,
+        "utm_n": 9235785.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52876418014294,
+          -6.9135218712031605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_134",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 448541.6,
+        "utm_n": 9235775.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53419662518864,
+          -6.913617682017999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_135",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446181.0,
+        "utm_n": 9235705.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51282803198572,
+          -6.914229573117422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_136",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 445690.8,
+        "utm_n": 9235695.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50839137637942,
+          -6.914315480929565
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_137",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447251.2,
+        "utm_n": 9235685.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52251586361015,
+          -6.914420318483253
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_138",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447501.3,
+        "utm_n": 9235685.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52477942099372,
+          -6.914422582558174
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_139",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447181.2,
+        "utm_n": 9235515.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52188052141217,
+          -6.915957619993739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_140",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447921.4,
+        "utm_n": 9235485.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52858040541803,
+          -6.916235701833671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_141",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446050.9,
+        "utm_n": 9235445.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.5116485690465,
+          -6.9165805035710415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_142",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448031.4,
+        "utm_n": 9235405.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52957565916121,
+          -6.916960422931102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_143",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447541.3,
+        "utm_n": 9235285.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52513797621519,
+          -6.918041621562734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_144",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447521.3,
+        "utm_n": 9235255.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52495661897511,
+          -6.918312841676865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_145",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447451.3,
+        "utm_n": 9235145.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52432182168536,
+          -6.919307344857418
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_146",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447481.3,
+        "utm_n": 9234885.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52459109810721,
+          -6.921659756206415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_147",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 446861.1,
+        "utm_n": 9234845.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51897702548943,
+          -6.922015980831792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_148",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448021.4,
+        "utm_n": 9234795.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52947965252936,
+          -6.9224788196905696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_149",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 448061.5,
+        "utm_n": 9234685.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52984084317892,
+          -6.923474314562507
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_150",
+        "epoch": 2026,
+        "sample_type": "random",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 6,
+        "utm_e": 447751.4,
+        "utm_n": 9234495.1
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52703226477473,
+          -6.9251904035396645
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_151",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 446211.0,
+        "utm_n": 9239585.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51313549933872,
+          -6.879128710219714
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_152",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 445980.9,
+        "utm_n": 9239305.6
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.51105059298914,
+          -6.881659660534286
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_153",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 445690.8,
+        "utm_n": 9238205.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50841480821832,
+          -6.891608321740422
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_154",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 445540.8,
+        "utm_n": 9237745.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50705244181408,
+          -6.895768394699544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_155",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 447701.4,
+        "utm_n": 9237395.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.52660564852631,
+          -6.898954529227257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_156",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 4,
+        "utm_e": 449681.9,
+        "utm_n": 9237175.4
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.54453056972966,
+          -6.900962252687018
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_157",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 449011.7,
+        "utm_n": 9236885.3
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.53846185049514,
+          -6.903579971564124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "point_id": "2026_158",
+        "epoch": 2026,
+        "sample_type": "targeted_land",
+        "label": "",
+        "confidence": "",
+        "source_image": "S2_2026-06-26",
+        "labeler": "",
+        "date_labeled": "",
+        "notes": "",
+        "scl_class": 5,
+        "utm_e": 445460.8,
+        "utm_n": 9236145.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.50631313365018,
+          -6.910242324989087
+        ]
+      }
+    }
+  ]
+}

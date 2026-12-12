@@ -1,0 +1,34 @@
+<VRTDataset rasterXSize="576" rasterYSize="569">
+  <SRS>EPSG:32749</SRS>
+  <GeoTransform>444135.414960958529, 10.002648343298, 0.000000000000, 9239830.656415512785, 0.000000000000, -10.001117352157</GeoTransform>
+  <VRTRasterBand dataType="Float32" band="1">
+    <NoDataValue>nan</NoDataValue>
+    <ColorInterp>Red</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">../data/processed/sentinel2/2016-08-12/2016-08-12_B08_10m.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+      <DstRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+    </SimpleSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="2">
+    <NoDataValue>nan</NoDataValue>
+    <ColorInterp>Green</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">../data/processed/sentinel2/2016-08-12/2016-08-12_B04_10m.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+      <DstRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+    </SimpleSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Float32" band="3">
+    <NoDataValue>nan</NoDataValue>
+    <ColorInterp>Blue</ColorInterp>
+    <SimpleSource>
+      <SourceFilename relativeToVRT="1">../data/processed/sentinel2/2016-08-12/2016-08-12_B03_10m.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+      <DstRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+    </SimpleSource>
+  </VRTRasterBand>
+</VRTDataset>

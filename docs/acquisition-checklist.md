@@ -1,6 +1,6 @@
 # Acquisition Checklist — Timbulsloko Shoreline Project
 
-**Status:** Phase 0–5 executed 2026-12-12; tide partial (2026 only); scene table ready; Phase 6 labels next  
+**Status:** Phase 0–5 executed 2026-12-12; Phase 6 points/QGIS ready, awaiting labels; tide partial (2026 only)  
 **Last updated:** 2026-12-12  
 **Scope:** Theme 8 (abrasi dan rob pesisir Demak), brief 2026/2027  
 **Related:** `docs/PROJECT.md`, `docs/final-project-brief-1.pdf`, `docs/final-project-brief-2.pdf`
@@ -38,7 +38,8 @@ Answer the Theme 8 question with measured numbers:
 | AOI GeoJSON | **ready** — `data/aoi/timbulsloko.geojson` (16.947 km²) |
 | Candidate scenes | 41 found (11 + 30); 4 exported and clipped |
 | Processed Sentinel-2 | 4 scenes × 5 bands, 569×576 px, EPSG:32749 |
-| Baseline labels | **0** (the `GroundTruth_*.png` figures are not usable) |
+| Baseline labels | points ready (171 + 158); labels **0** |
+| QGIS labeling | **ready** — `qgis/timbulsloko_labels.qgs` |
 | Landsat | **ready** — L8 2016-08-19, L9 2026-06-20 |
 | Processed Landsat | 2 scenes × 4 bands, 193×191 px, EPSG:32749 |
 | Scene table | **ready** — `data/raw/scenes.csv` (6 scenes), metrics copy in `results/metrics/` |
@@ -403,14 +404,14 @@ processed rasters and checks that every referenced file exists.
 **Output:** `data/ground_truth/labels_2016.geojson`,
 `data/ground_truth/labels_2026.geojson`, `label_agreement.csv`
 
-- [ ] `scripts/make_label_points.py`: 150 random points per epoch inside
+- [x] `scripts/make_label_points.py`: 150 random points per epoch inside
       `AOI ∩ valid ∩ cloud-free`.
-- [ ] Sample in EPSG:32749 (equal area), store in EPSG:4326, seed 42.
-- [ ] Build a QGIS project with the false-color composite (`B08/B04/B03`) and
+- [x] Sample in EPSG:32749 (equal area), store in EPSG:4326, seed 42.
+- [x] Build a QGIS project with the false-color composite (`B08/B04/B03`) and
       the point layer.
-- [ ] Properties:
+- [x] Properties:
       `point_id, epoch, label, confidence, source_image, labeler, date_labeled, notes`.
-- [ ] `label` ∈ `water`, `land`, `uncertain`.
+- [x] `label` ∈ `water`, `land`, `uncertain`.
 - [ ] 2016 labels: Google Earth historical imagery if available; otherwise S2
       false color. Record the source and the limitation.
 - [ ] Label **without looking at the segmentation output**.
@@ -422,10 +423,36 @@ processed rasters and checks that every referenced file exists.
 - [ ] 150 points/epoch; ≥ 135 labeled; ≤ 10% uncertain.
 - [ ] ≥ 30 points per class; if not, add targeted points in the weak class and
       document the supplement.
-- [ ] All points inside the AOI and on valid, cloud-free pixels.
+- [x] All points inside the AOI and on valid, cloud-free pixels.
 - [ ] Inter-labeler agreement ≥ 85%.
 - [ ] Report the 95% CI: at n = 150, a 50/50 accuracy has roughly ±8 percentage
       points.
+
+**Result (2026-12-12): machine part ready; human labels pending.**
+
+- `scripts/make_label_points.py` generated:
+  - 2016: **150 random + 21 targeted land = 171 points**
+  - 2026: **150 random + 8 targeted land = 158 points**
+- Sampling: 10 m grid EPSG:32749, seed 42, stored EPSG:4326. Eligible pixels are
+  `SCL > 0` and not classes 1/3/8/9/10; all points are inside the AOI, unique,
+  and cloud/shadow-free in the reference scene.
+- The random sample is water-heavy (2016: 9 land of 150; 2026: 22 land of 150),
+  so targeted land points were added to reach ≥30 land candidates per epoch.
+  `sample_type` records `random` vs `targeted_land`; use the random set for
+  overall accuracy and the supplement for land precision/recall, not mixed
+  without weighting.
+- `scripts/make_qgis_project.py` built:
+  - `qgis/2016_false_color.vrt`, `qgis/2026_false_color.vrt` (B08/B04/B03)
+  - `qgis/timbulsloko_labels.qgs` with 2016/2026 groups, relative paths
+  - `data/ground_truth/README.md` with labeling instructions
+- Files ready to edit:
+  - `data/ground_truth/labels_2016.geojson`
+  - `data/ground_truth/labels_2026.geojson`
+  - `data/ground_truth/label_points.csv`
+- The project loads in QGIS 4.4 (saved as 3.40; QGIS shows an older-version
+  warning, which is harmless). Labels are still empty; the human must fill
+  `label`, `confidence`, `labeler`, and `date_labeled`.
+- `label_agreement.csv` is not created yet; it follows the double-label step.
 
 **Split**
 
