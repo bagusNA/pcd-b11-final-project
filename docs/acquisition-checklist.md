@@ -1,6 +1,6 @@
 # Acquisition Checklist — Timbulsloko Shoreline Project
 
-**Status:** Phase 0–3 executed 2026-12-12; tide partial (2026 only); Sentinel-2 exports pending review; Phase 4 next  
+**Status:** Phase 0–4 executed 2026-12-12; tide partial (2026 only); Sentinel-2 approved; Landsat acquired; Phase 5 next  
 **Last updated:** 2026-12-12  
 **Scope:** Theme 8 (abrasi dan rob pesisir Demak), brief 2026/2027  
 **Related:** `docs/PROJECT.md`, `docs/final-project-brief-1.pdf`, `docs/final-project-brief-2.pdf`
@@ -31,7 +31,7 @@ Answer the Theme 8 question with measured numbers:
 
 | Item | Current |
 |---|---|
-| Sentinel-2 scenes | 4 exported (2016-08-12, 2016-09-01, 2026-06-26, 2026-06-11) |
+| Sentinel-2 scenes | 4 exported and approved (2016-08-12, 2016-09-01, 2026-06-26, 2026-06-11) |
 | Bands | B03, B04, B08, B11, SCL |
 | SCL / QA | **present** (2016 SCL baseline N0212 caveat) |
 | Product IDs, UTC times, cloud % in AOI | ready; AOI cloud ≤ 0.23% |
@@ -39,7 +39,8 @@ Answer the Theme 8 question with measured numbers:
 | Candidate scenes | 41 found (11 + 30); 4 exported and clipped |
 | Processed Sentinel-2 | 4 scenes × 5 bands, 569×576 px, EPSG:32749 |
 | Baseline labels | **0** (the `GroundTruth_*.png` figures are not usable) |
-| Landsat | **missing** |
+| Landsat | **ready** — L8 2016-08-19, L9 2026-06-20 |
+| Processed Landsat | 2 scenes × 4 bands, 193×191 px, EPSG:32749 |
 | Tide table | **partial** — 2026 prediction only; 2016 unavailable |
 | Attribution | **missing** |
 
@@ -284,7 +285,7 @@ all on tile **T49MDN**. No scene was downloaded.
 - **Not tide-matched yet.** 2026 pair |Δh| ≈ 0.10 m from the local station
   prediction (passes); 2016 pair heights are still missing, so the 2016–2026
   displacement remains a waterline displacement with the tide caveat.
-- Exports await user review/approval before Phase 4.
+- **Approved by the user on 2026-12-12.** Proceed to Phase 4.
 
 **Notes**
 
@@ -300,20 +301,47 @@ all on tile **T49MDN**. No scene was downloaded.
 **Output:** `data/raw/landsat/<year>/<product-id>/` and
 `data/processed/landsat/<date>/`
 
-- [ ] EarthExplorer → Landsat 8-9 OLI/TIRS **Collection 2 Level 2**.
-- [ ] Path/row covering the AOI; date within ±16 days of the primary; cloud < 20%.
-- [ ] Download `SR_B3` (green), `SR_B5` (NIR), `SR_B6` (SWIR1), `QA_PIXEL`.
-- [ ] Clip to AOI; resample to 30 m EPSG:32749.
-- [ ] Apply C2 L2 scale/offset: `SR * 0.0000275 - 0.2`; record it.
+- [x] EarthExplorer → Landsat 8-9 OLI/TIRS **Collection 2 Level 2**.
+      Acquired from the USGS `landsat-c2-l2` mirror on Planetary Computer;
+      EarthExplorer was not needed.
+- [x] Path/row covering the AOI; date within ±16 days of the primary; cloud < 20%.
+- [x] Download `SR_B3` (green), `SR_B5` (NIR), `SR_B6` (SWIR1), `QA_PIXEL`.
+- [x] Clip to AOI; resample to 30 m EPSG:32749.
+- [x] Apply C2 L2 scale/offset: `SR * 0.0000275 - 0.2`; record it.
 - [ ] Fallback: GEE `LANDSAT/LC08/C02/T1_L2` / `LC09` with the same bands.
 
 **Acceptance**
 
-- [ ] 4 bands present; same grid.
-- [ ] QA_PIXEL present and readable.
-- [ ] AOI fully inside the scene.
-- [ ] Landsat is P1; if it blocks the schedule, finish the S2 pipeline first and
+- [x] 4 bands present; same grid.
+- [x] QA_PIXEL present and readable.
+- [x] AOI fully inside the scene.
+- [x] Landsat is P1; if it blocks the schedule, finish the S2 pipeline first and
       document the gap.
+
+**Result (2026-12-12):** two Tier 1 scenes acquired and clipped.
+
+| Epoch | Product | Date (UTC) | Scene cloud | WRS | Role |
+|---|---|---|---|---|---|
+| 2016 | `LC08_L2SP_120065_20160819_02_T1` | 2016-08-19 02:48 | 16.2% | 120/065 | L8 |
+| 2026 | `LC09_L2SP_120065_20260620_02_T1` | 2026-06-20 02:47 | 4.3% | 120/065 | L9 |
+
+- 2016 L8 alternatives were worse: 2016-08-03 at 32.5% cloud; 2016-08-27 was
+  Landsat 7 (not requested). 2026 L8 2026-06-12 was 20.6%, just over; L9
+  2026-06-20 is 6 days before the S2 primary and clear over the AOI.
+- `scripts/fetch_landsat.py` reads only the AOI + ~500 m window from the COGs
+  into `data/raw/landsat/<year>/<product-id>/`: 223 × 225 px, native 30 m,
+  EPSG:32649 (USGS packaging with negative northings).
+- `scripts/clip_landsat.py` reprojects to **EPSG:32749**, applies
+  `SR * 0.0000275 - 0.2`, and clips to the AOI. Processed: **193 × 191 px**,
+  30 m, 4 bands, **18,830 AOI pixels**, 0 nodata inside the AOI.
+- SR ranges: 2016 B3 0.023–0.288, B5 −0.009–0.452, B6 0.001–0.436; 2026 B3
+  0.016–0.185, B5 −0.014–0.402, B6 −0.001–0.268. Negative water reflectance is
+  expected in C2 L2.
+- QA_PIXEL cloud/shadow inside the AOI: **0.05% (2016)**, **0.07% (2026)** —
+  both far below the 20% threshold.
+- Tier 1 (`_02_T1`) is the P1 equivalent. No GEE fallback used.
+- Landsat times are ~09:48 WIB, close to the S2 overpasses; no tide correction
+  (2016 tide still unavailable).
 
 ---
 
