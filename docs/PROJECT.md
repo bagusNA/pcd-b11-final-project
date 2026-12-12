@@ -4,7 +4,7 @@
 **Course:** Digital Image Processing
 **Project Category:** Remote Sensing Image Analysis
 **Study Area:** Timbulsloko Village, Demak Regency, Central Java, Indonesia
-**Status:** Acquisition is complete: four Sentinel-2 scenes, two Landsat scenes, AOI, scene table, and point-label setup. Notebooks 04–06 still use the old `pcd.zip` sample and must be re-run on the processed scenes. Labels are prepared but not yet filled (see Section 18).
+**Status:** Acquisition is complete: four Sentinel-2 scenes, two Landsat scenes, AOI, scene table, and point-label setup. Preprocessing is implemented (cloud/shadow masking, registration–crop check, contrast enhancement) and notebooks 04–06 now run on the cloud-masked 10 m scenes. Labels are prepared but not yet filled, so accuracy metrics are still pending (see Section 18).
 
 ---
 
@@ -254,6 +254,8 @@ Satellite imagery that has gone through the masking process.
 
 Compare images before and after masking and check whether cloud and shadow pixels remain.
 
+**Implementation (Notebook 02):** SCL classes 1, 3, 8, 9, 10 and 11 are masked to nodata. Class 2 (*dark area pixels*) is flagged and excluded from index statistics but kept for geometry, because it covers 17.885% of the 2016 AOI and 0% of both 2026 scenes; masking it would make the 2016 and 2026 footprints differ by 19.6% and punch holes in the 2016 water body. Result: 0.220% cloud + 1.459% shadow masked on 12 Aug 2016 (1.679%, 2,844 px) and 0.005% in both 2026 scenes, identical to `data/raw/scenes.csv`. Only 125 masked pixels fall within 3 px of the 2016 baseline shoreline, so the mask does not cut the coastline. Figures `results/figures/02_cloud_mask_2016.png` and `_2026.png`; table `02_cloud_stats.csv`.
+
 ### Technique 2 — Geometric Registration and Image Cropping
 
 **Purpose:**
@@ -281,6 +283,8 @@ Images with a consistent observation area and spatial reference.
 **Analysis:**
 
 Compare the positions of the same objects across several periods and calculate registration error using control points or tie points.
+
+**Implementation (Notebook 02):** All four scenes share one grid: 569 × 576 px, EPSG:32749, origin 444135.415 / 9239830.656 m, pixel 10.0026 × 10.0011 m (100.036 m²). The AOI crop takes the Browser export from 974 × 1037 to 569 × 576 px, 169,403 AOI pixels, 16.947 km² against the AOI's 16.947 km² (−0.002%). Residual sub-pixel offset from phase cross-correlation on stable land: below 0.01 px for 2016→2026, 0.31 px (3.10 m) within 2016, and 0.04 px (0.36 m) within 2026. No additional registration is needed. These are residual offsets, not a GCP RMSE, because no control points were measured by hand. Tables `02_grid_check.csv`, `02_registration.csv`, `02_aoi_area_check.csv`; figure `02_aoi_crop.png`.
 
 ### Technique 3 — Contrast Enhancement
 
@@ -312,6 +316,8 @@ Images with contrast enhancement using two different methods.
 - Differences in local and global contrast.
 - Visibility of the water–land boundary.
 - Potential noise introduced by contrast enhancement.
+
+**Implementation (Notebook 03):** B03 with percentile stretch 2–98 and CLAHE (`clipLimit = 2.0`, `tileGridSize = (8, 8)`). Global entropy rises from 4.62 bit to 7.74 (stretch) and 7.89 (CLAHE) in 2016, and from 4.73 to 7.83 and 7.89 in 2026. Shoreline edge contrast gains 8.97× (stretch) and 11.22× (CLAHE) in 2016, 8.74× and 10.17× in 2026, so CLAHE makes the water–land boundary easiest to observe. CLAHE also amplifies pond-bank texture, which is why it stays on the visualization path. Table `03_enhancement_metrics.csv`; figures `03_enhancement_2016.png`, `03_enhancement_2026.png`, `03_histogram.png`, `03_false_color.png`.
 
 **Note:**
 
@@ -739,11 +745,11 @@ Evaluation is performed to determine the effectiveness of each stage against ref
 
 ### 8.1 Preprocessing Evaluation
 
-| Stage | Evaluation |
-|---|---|
-| Cloud Masking | Check for remaining clouds and shadows |
-| Geometric Registration | RMSE of control points or tie points |
-| Contrast Enhancement | Histogram change, local contrast, and visualization |
+| Stage | Evaluation | Result |
+|---|---|---|
+| Cloud Masking | Check for remaining clouds and shadows | The SCL mask reproduces `data/raw/scenes.csv` exactly (2016-08-12: 0.220% cloud, 1.679% cloud+shadow; 2016-09-01: 0.231% / 1.105%; both 2026 scenes: 0.005%). No cloud class remains outside the mask. |
+| Geometric Registration | RMSE of control points or tie points | No manually measured GCPs. Grid identity is exact (4/4 scenes, 569 × 576, EPSG:32749) and the residual phase-correlation offset is ≤ 0.31 px (≤ 3.10 m), below the ~10 m Sentinel-2 geolocation uncertainty. Reported as a residual offset, not a GCP RMSE. |
+| Contrast Enhancement | Histogram change, local contrast, and visualization | Entropy 4.62 → 7.89 bit, std 0.025 → 0.260, shoreline edge contrast 11.2× (2016) and 10.2× (2026) with CLAHE; see `results/metrics/03_enhancement_metrics.csv`. |
 
 ### 8.2 Segmentation Evaluation
 
@@ -916,7 +922,7 @@ The notebook structure follows the order of work and outputs required by the lec
 | 09 | Shoreline Change | Overlay, transects, and change calculation |
 | 10 | Comparative Analysis | Comparison of all techniques, evaluation, and conclusion |
 
-**Implementation note:** Notebooks 04, 05, and 06 are worked on as three separate files according to the table above: `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, and `notebooks/06_edge_detection.ipynb`. Each notebook can be run independently. The functions used are in `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, and `src/evaluation.py`. Imagery is read from `data/raw/sentinel2/<year>/`, ground truth masks from `data/ground_truth/masks/`, processed outputs are written to `data/processed/` (ndwi, mndwi, segmentation, edges, contours), and figures, maps, and tables to `results/figures`, `results/maps`, and `results/metrics`. Notebooks 01–03 are handled separately by Fauzan.
+**Implementation note:** Notebooks 02–06 are the current pipeline and are run in order: `notebooks/02_preprocessing.ipynb` (cloud/shadow masking from SCL, registration and AOI crop check) → `notebooks/03_image_enhancement.ipynb` (histogram stretching and CLAHE, visualization only) → `notebooks/04_water_index.ipynb` → `notebooks/05_segmentation.ipynb` → `notebooks/06_edge_detection.ipynb`. Notebook 02 writes the cloud-masked bands, so 03–06 can then run independently. The functions used are in `src/preprocessing.py`, `src/enhancement.py`, `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, and `src/evaluation.py`. Imagery is read from `data/processed/sentinel2/<date>/<date>_<band>_masked_10m.tif`, ground truth masks from `data/ground_truth/masks/`, processed outputs are written to `data/processed/` (cloud_mask, enhanced, ndwi, mndwi, segmentation, edges, contours), and figures, maps, and tables to `results/figures`, `results/maps`, and `results/metrics`. Notebook 00 documents acquisition; notebook 01 is handled separately by Fauzan.
 
 ### Implementation Format for Each Technique
 
@@ -1167,14 +1173,11 @@ Report structure:
 
 ---
 
-# 18. Implementation Status and Preliminary Results (Notebooks 04–06)
+# 18. Implementation Status and Preliminary Results (Notebooks 02–06)
 
 **Implementer:** Fikhar Riyazul Islam (11240131)
-**Files:** `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`
-**Data:** Sentinel-2 L2A primary pair, 12 Aug 2016 and 26 Jun 2026. **The
-numbers below were computed on the old 585 × 587 `pcd.zip` sample
-(EPSG:4326), not on the new 569 × 576 processed scenes (EPSG:32749); they must
-be re-run before final reporting.** See Section 18.0.
+**Files:** `notebooks/02_preprocessing.ipynb`, `notebooks/03_image_enhancement.ipynb`, `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`
+**Data:** Sentinel-2 L2A primary pair, 12 Aug 2016 and 26 Jun 2026, cloud-masked, 569 × 576 px, EPSG:32749. **All numbers below were recomputed on these scenes (2026-12-12); the old 585 × 587 `pcd.zip` sample is no longer used.**
 **Important:** the numbers below are computed directly from the imagery without ground truth. They describe index distributions and segmented area, **not accuracy**. IoU, Dice, Precision, Recall, F1, and Mean Boundary Distance are not filled in yet because they await correct ground truth masks (Section 3.3).
 
 ## 18.0 Dataset and Acquisition Status (2026-12-12)
@@ -1190,61 +1193,75 @@ be re-run before final reporting.** See Section 18.0.
   2026: 158); labels are **not filled yet**. QGIS project and rules are ready.
 - **Tide:** 2026 prediction (1.68 m vs 1.58 m, |Δh| ≈ 0.10 m); 2016 unavailable.
   No tide-corrected erosion claim.
-- **Pipeline gap:** notebooks 04–06 still read the old flat `pcd.zip` sample
-  under `data/raw/sentinel2/<year>/`. They must be re-run on
-  `data/processed/sentinel2/<date>/` before the numbers in §18.2–18.4 are used
-  in the final report.
+- **Preprocessing (2026-12-12):** `02_preprocessing.ipynb` masks SCL classes
+  1/3/8/9/10/11 to nodata and flags class 2 as *uncertain* (17.885% of the 2016
+  AOI, 0% in 2026). Masked bands are in
+  `data/processed/sentinel2/<date>/<date>_<band>_masked_10m.tif`, the three-state
+  mask in `data/processed/cloud_mask/<date>_cloudmask_10m.tif`, and the
+  cross-epoch footprint in `common_valid_2016_2026.tif`. Notebooks 04–06 read these files.
+- **Valid pixels after masking:** 2016-08-12 166,559 (certain 136,262);
+  2026-06-26 169,395 (certain 169,395). `certain` (no class 2) drives histograms,
+  Otsu, and threshold sweeps; the full valid mask drives geometry and area.
+- **Grid and registration:** all four scenes share one grid (569 × 576,
+  EPSG:32749, origin 444135.415 / 9239830.656 m, pixel 10.0026 × 10.0011 m).
+  Residual offset ≤ 0.31 px (≤ 3.10 m); AOI crop 974 × 1037 → 569 × 576 px
+  (16.947 km² vs 16.947 km², −0.002%).
+- **Enhancement:** CLAHE (`clipLimit 2.0`, tile 8×8) raises shoreline edge
+  contrast 11.22× (2016) and 10.17× (2026) versus raw; used for visualization only.
 
 ## 18.1 Configuration Used
 
 | Notebook | Technique | Parameters |
 |---|---|---|
-| 04 | NDWI and MNDWI | NDWI = (B03 − B08)/(B03 + B08); MNDWI = (B03 − B11)/(B03 + B11); nodata pixels excluded |
+| 02 | Cloud and shadow masking | SCL 1/3/8/9/10/11 → nodata; SCL 2 flagged, excluded from index statistics but kept for geometry |
+| 02 | Registration and crop | phase cross-correlation, 100× upsampling, stable-land zone, interior margin 5 px |
+| 03 | Contrast enhancement | percentile stretch 2–98; CLAHE `clipLimit = 2.0`, `tileGridSize = (8, 8)`; visualization only |
+| 04 | NDWI and MNDWI | NDWI = (B03 − B08)/(B03 + B08); MNDWI = (B03 − B11)/(B03 + B11); raw reflectance on cloud-masked bands; nodata excluded |
 | 05 | Fixed Threshold | T = 0 as baseline; sweep T from −0.30 to 0.40 (step 0.02); best T determined on 2016 once ground truth is available |
-| 05 | Otsu Threshold | computed on valid pixels only |
+| 05 | Otsu Threshold | computed on `certain` pixels only (class 2 excluded); mask applied to all valid pixels |
 | 06 | Morphological Operations | elliptical kernel: Opening 3×3, then Closing 5×5; Morphological Gradient 3×3 |
 | 06 | Canny | Gaussian σ = 1.0; hysteresis thresholds 50 and 150 on the mask; edge components smaller than 20 pixels are treated as noise |
 | 06 | Boundary evaluation | matching tolerance of 1 and 2 pixels (about 10 and 20 m); edges within 3 pixels of nodata areas are removed |
 | All | Random seed | 42 |
 
-## 18.2 Preliminary Results from Notebook 04: Water Index Distribution (valid pixels)
+## 18.2 Preliminary Results from Notebook 04: Water Index Distribution (`certain` pixels)
 
 | Year | Index | Median | % pixels > 0 | Otsu Threshold | Separability |
 |---|---|---|---|---|---|
-| 2016 | NDWI | 0.287 | 72.1 | 0.163 | 0.720 |
-| 2016 | MNDWI | 0.472 | 79.4 | 0.339 | 0.744 |
-| 2026 | NDWI | 0.630 | 76.9 | 0.206 | 0.837 |
-| 2026 | MNDWI | 0.828 | 86.9 | 0.423 | 0.811 |
+| 2016 | NDWI | 0.414 | 75.0 | 0.126 | 0.759 |
+| 2016 | MNDWI | 0.601 | 83.2 | 0.304 | 0.754 |
+| 2026 | NDWI | 0.630 | 77.3 | 0.193 | 0.837 |
+| 2026 | MNDWI | 0.826 | 86.8 | 0.421 | 0.809 |
 
-Separability is the ratio of between-class variance from Otsu to total variance (0–1). It only measures how easily the histogram can be split into two classes and does not yet indicate field accuracy. In 2016, MNDWI was slightly higher, while in 2026 NDWI was slightly higher, so the difference is small and not yet sufficient to claim one index is better.
+Separability is the ratio of between-class variance from Otsu to total variance (0–1). It only measures how easily the histogram can be split into two classes and does not yet indicate field accuracy. In 2016 the two indices are effectively tied (0.759 vs 0.754); in 2026 NDWI is slightly higher (0.837 vs 0.809), so the difference is small and not yet sufficient to claim one index is better. The 2016 medians are higher than in the old sample (NDWI 0.287 → 0.414) because SCL class 2 is now excluded from the statistics, not because the imagery changed.
 
 ## 18.3 Preliminary Results from Notebook 05: Water Area from Segmentation
 
 | Year | Index | Method | Threshold | Percentage of valid pixels as water | Water area (km²) |
 |---|---|---|---|---|---|
-| 2016 | NDWI | Fixed | 0.000 | 72.1 | 12.62 |
-| 2016 | NDWI | Otsu | 0.163 | 60.2 | 10.55 |
-| 2016 | MNDWI | Fixed | 0.000 | 79.4 | 13.90 |
-| 2016 | MNDWI | Otsu | 0.339 | 59.4 | 10.41 |
-| 2026 | NDWI | Fixed | 0.000 | 76.9 | 13.48 |
-| 2026 | NDWI | Otsu | 0.206 | 71.2 | 12.48 |
-| 2026 | MNDWI | Fixed | 0.000 | 86.9 | 15.22 |
-| 2026 | MNDWI | Otsu | 0.423 | 72.6 | 12.72 |
+| 2016 | NDWI | Fixed | 0.000 | 72.1 | 12.006 |
+| 2016 | NDWI | Otsu | 0.126 | 64.2 | 10.699 |
+| 2016 | MNDWI | Fixed | 0.000 | 79.4 | 13.229 |
+| 2016 | MNDWI | Otsu | 0.304 | 62.7 | 10.450 |
+| 2026 | NDWI | Fixed | 0.000 | 77.3 | 13.101 |
+| 2026 | NDWI | Otsu | 0.193 | 72.2 | 12.239 |
+| 2026 | MNDWI | Fixed | 0.000 | 86.8 | 14.701 |
+| 2026 | MNDWI | Otsu | 0.421 | 72.6 | 12.307 |
 
-Observation: water area depends strongly on the threshold (MNDWI 2016 drops from 79.4% to 59.4% between T = 0 and Otsu). The baseline T = 0 is not yet validated and may overestimate water area in mud zones, aquaculture ponds, and inundation areas. The area difference between 2016 and 2026 must not yet be interpreted as erosion or rob, because the tidal conditions on the two dates are unknown.
+Observation: water area depends strongly on the threshold (MNDWI 2016 drops from 79.4% to 62.7% between T = 0 and Otsu). Percentages are relative to the valid footprint (166,559 px in 2016, 169,395 px in 2026); the Otsu threshold itself is computed on `certain` pixels only. The baseline T = 0 is not yet validated and may overestimate water area in mud zones, aquaculture ponds, and inundation areas. The area difference between 2016 and 2026 must not yet be interpreted as erosion or rob, because the tidal conditions on the two dates are unknown.
 
 ## 18.4 Preliminary Results from Notebook 06: Edge Characteristics (MNDWI Otsu mask after Opening and Closing)
 
 | Year | Method | Edge pixels | Number of components | Small components (< 20 px) |
 |---|---|---|---|---|
-| 2016 | Morphological Gradient | 13,472 | 46 | 6 |
-| 2016 | 1-pixel thin boundary from mask | 6,741 | 53 | 22 |
-| 2016 | Canny on mask | 9,017 | 61 | 16 |
-| 2016 | Canny directly on the index image | 24,352 | 742 | 421 |
-| 2026 | Morphological Gradient | 12,259 | 56 | 15 |
-| 2026 | 1-pixel thin boundary from mask | 6,132 | 57 | 23 |
-| 2026 | Canny on mask | 8,067 | 70 | 22 |
-| 2026 | Canny directly on the index image | 15,584 | 507 | 331 |
+| 2016 | Morphological Gradient | 11,605 | 70 | 17 |
+| 2016 | 1-pixel thin boundary from mask | 5,860 | 71 | 33 |
+| 2016 | Canny on mask | 7,745 | 82 | 28 |
+| 2016 | Canny directly on the index image | 22,429 | 805 | 483 |
+| 2026 | Morphological Gradient | 11,855 | 49 | 7 |
+| 2026 | 1-pixel thin boundary from mask | 5,946 | 51 | 18 |
+| 2026 | Canny on mask | 7,719 | 64 | 16 |
+| 2026 | Canny directly on the index image | 15,234 | 519 | 328 |
 
 Observation: Canny run directly on the index image produces hundreds of small edge fragments (noise), whereas Canny on the segmentation mask is much cleaner. At this level, edge quality is assessed only from continuity and noise count, not from agreement with the reference shoreline.
 
@@ -1252,7 +1269,6 @@ Observation: Canny run directly on the index image produces hundreds of small ed
 
 | Item | Requirement |
 |---|---|
-| Re-run notebooks 04–06 on `data/processed/sentinel2/<date>/` | Current §18.2–18.4 numbers are from the old 585 × 587 `pcd.zip` sample |
 | IoU, Dice, Precision, Recall, F1, Accuracy for segmentation (Section 8.2) | Point labels in `data/ground_truth/labels_*.geojson`; labels pending |
 | Best fixed threshold from the 2016 sweep | 2016 point labels (or a rasterized mask); pending |
 | Precision, Recall, F1, Mean Boundary Distance, MAE, RMSE for boundaries (Section 8.3) | Point labels, or a manually digitized shoreline; pending |
@@ -1262,7 +1278,7 @@ Observation: Canny run directly on the index image produces hundreds of small ed
 ---
 
 **Project Status:** Acquisition is complete for Sentinel-2 and Landsat.
-Notebooks 04–06 still need to be re-run on the new processed scenes, and
+Preprocessing and the 04–06 re-run on the cloud-masked 10 m scenes are complete;
 accuracy evaluation awaits the point labels.
 
 **Implementation principle:** Each technique will be implemented, visualized, evaluated, and compared. Accuracy values, invariance test results, erosion rates, and final library versions will only be filled in after the experiments are actually performed.

@@ -8,14 +8,16 @@ def otsu_threshold(index_img, valid):
     return float(filters.threshold_otsu(index_img[valid]))
 
 
-def segment(index_img, valid, method="fixed", fixed_t=0.0):
+def segment(index_img, valid, method="fixed", fixed_t=0.0, stat_valid=None):
     """Segmentasi air/darat. method: 'fixed' atau 'otsu'.
 
-    Return (mask air boolean, threshold dipakai). Piksel nodata = False dan harus
-    dikeluarkan dari evaluasi dengan `valid`.
+    `valid` = piksel yang dinilai (geometri). `stat_valid` = piksel yang dipakai
+    menghitung Otsu; default sama dengan `valid`. Pakai `certain` (tanpa kelas SCL
+    gelap) agar ambang tidak bias, sementara mask tetap mencakup seluruh `valid`.
+    Piksel nodata = False dan harus dikeluarkan dari evaluasi dengan `valid`.
     """
     if method == "otsu":
-        t = otsu_threshold(index_img, valid)
+        t = otsu_threshold(index_img, valid if stat_valid is None else stat_valid)
     elif method == "fixed":
         t = float(fixed_t)
     else:

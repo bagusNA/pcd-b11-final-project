@@ -27,9 +27,9 @@ Theme 8 brief on coastal abrasion and tidal flooding (*rob*).
   `data/ground_truth/README.md`.
 - Tide is partial: 2026 prediction only, 2016 unavailable. The 2016–2026
   difference is a **waterline displacement, not tide-corrected erosion**.
-- Notebooks 04–06 still read the old `pcd.zip` sample; they must be re-run on
-  `data/processed/sentinel2/<date>/` before their numbers are used in the final
-  report.
+- Preprocessing (Notebook 02) and enhancement (Notebook 03) are implemented.
+  Notebooks 03–06 read the cloud-masked `data/processed/sentinel2/<date>/`
+  bands, so run Notebook 02 first.
 
 ## Repository layout
 
@@ -41,9 +41,9 @@ data/
   ground_truth/   label points, CSV, QGIS instructions
 qgis/             QGIS project + false-color VRTs
 scripts/          acquisition, clipping, tables, labels, previews
-notebooks/        pipeline notebooks + dataset/acquisition notebook
+notebooks/        pipeline notebooks (02–06) + dataset/acquisition notebook
 results/          figures/ and metrics/ (PNG via Git LFS)
-src/              reusable functions (indices, segmentation, edges, evaluation)
+src/              reusable functions (preprocessing, enhancement, indices, segmentation, edges, evaluation)
 docs/             PROJECT.md, acquisition checklist, briefs
 ```
 
@@ -71,6 +71,16 @@ uv run python scripts/make_qgis_project.py
 
 Previews: `scripts/plot_export_preview.py`, `scripts/plot_label_points.py`.
 The dataset notebook is `notebooks/00_dataset_acquisition.ipynb`.
+
+Analysis pipeline, in order:
+
+1. `notebooks/02_preprocessing.ipynb` — SCL cloud/shadow masking, registration
+   and AOI crop check → writes masked bands and the three-state mask. **Run first.**
+2. `notebooks/03_image_enhancement.ipynb` — histogram stretching and CLAHE
+   (visualization only).
+3. `notebooks/04_water_index.ipynb` — NDWI and MNDWI.
+4. `notebooks/05_segmentation.ipynb` — fixed and Otsu thresholds.
+5. `notebooks/06_edge_detection.ipynb` — morphology, Canny, candidate contours.
 
 Raw imagery and exported PNGs use Git LFS. Do not commit `data/processed/`.
 

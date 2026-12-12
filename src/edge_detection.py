@@ -9,9 +9,14 @@ def ellipse(k):
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 
 
-def make_mask(index_img, valid, method="otsu", fixed_t=0.0):
-    """Mask air dari indeks (Otsu atau fixed threshold), piksel nodata = False."""
-    t = filters.threshold_otsu(index_img[valid]) if method == "otsu" else fixed_t
+def make_mask(index_img, valid, method="otsu", fixed_t=0.0, stat_valid=None):
+    """Mask air dari indeks (Otsu atau fixed threshold), piksel nodata = False.
+
+    `stat_valid` = piksel untuk menghitung Otsu (default `valid`); pakai `certain`
+    agar ambang tidak bias oleh kelas SCL gelap, tanpa mengecilkan mask.
+    """
+    ref = valid if stat_valid is None else stat_valid
+    t = filters.threshold_otsu(index_img[ref]) if method == "otsu" else fixed_t
     m = np.zeros(index_img.shape, bool)
     m[valid] = index_img[valid] > t
     return m

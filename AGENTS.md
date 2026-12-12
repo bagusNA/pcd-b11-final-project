@@ -18,17 +18,14 @@ labels remain Indonesian. Code identifiers are English.
 
 - Python 3.14; dependencies via `uv` (`pyproject.toml` + `uv.lock`).
   Add dependencies with `uv add`; never edit `.venv/` by hand.
-- `rasterio`, `opencv-python-headless`, `scikit-image`, and `scipy` are
-  imported by `src/` but are not declared in `pyproject.toml` yet. Notebooks
-  install them automatically on Colab; locally `.venv` has no `pip`, so
-  install them first.
+- `numpy`, `rasterio`, `opencv-python-headless`, `scikit-image`, `scipy`, and
+  `pandas` are declared in `pyproject.toml` and installed by `uv sync`.
 - No automated tests. Verify changes by running the affected notebook top to
   bottom, checking that CSV/PNG outputs regenerate and the numbers make sense.
   Do not claim something was tested without running it.
 
 ```bash
 uv sync
-uv pip install rasterio opencv-python-headless scikit-image scipy  # until declared in pyproject
 uv run jupyter lab
 ```
 
@@ -41,11 +38,12 @@ matching folder and avoid new top-level folders unless there is a clear need.
   detection, metrics. Algorithm logic belongs here; notebooks only orchestrate
   it. A new technique means a reusable module plus a notebook section, not a
   stand-alone root script.
-- `notebooks/` — numbered, self-contained notebooks. Notebooks 04–06 are the
+- `notebooks/` — numbered, self-contained notebooks. Notebooks 02–06 are the
   current pipeline and share the bootstrap cell (auto-install, repo-root
-  discovery, `sys.path`, `pcd.zip` extraction); preserve that pattern. The
-  01–03 series is a separate Colab workstream (upload-based); do not refactor
-  it without being asked.
+  discovery, `sys.path`); preserve that pattern. Notebook 02 runs first and
+  writes the cloud-masked bands and three-state mask that 03–06 read; never
+  reintroduce the old `pcd.zip` sample as a silent fallback. Notebook 00
+  documents acquisition; notebook 01 is a separate workstream.
 - `data/` — `raw/` is immutable source imagery (Git LFS, organized by
   sensor/year); `ground_truth/` holds reference masks; `processed/` holds
   regenerable intermediate rasters and is not committed. Never overwrite
@@ -60,10 +58,12 @@ matching folder and avoid new top-level folders unless there is a clear need.
 
 ## Data and analysis rules (mandatory)
 
-1. **Nodata:** 0 at the tilted image edges (~48% of pixels) is not data. Use
-   `valid` from `load_bands` for histograms, Otsu, threshold sweeps, edges,
-   and every metric. Never pass NaN-containing arrays to statistics functions;
-   index with `valid` first. Image borders are not shoreline: exclude them with
+1. **Nodata:** 0 at the tilted image edges (~48% of pixels) and at cloud/shadow
+   pixels is not data. Notebook 02 writes a three-state SCL mask: use `certain`
+   (no class 2) for histograms, Otsu, threshold sweeps, and index statistics,
+   and `valid` for masks, morphology, edges, contours, and every geometric
+   metric. Never pass NaN-containing arrays to statistics functions; index with
+   the mask first. Image borders are not shoreline: exclude them with
    `interior_zone(valid, margin=3)`.
 2. **Indices from raw reflectance:** histogram stretching/CLAHE are
    visualization-only. Never compute NDWI/MNDWI on enhanced imagery.
@@ -72,7 +72,7 @@ matching folder and avoid new top-level folders unless there is a clear need.
 4. **No fabricated numbers:** without ground truth, evaluation cells must skip
    with a clear message and leave metrics empty. The numbers in PROJECT.md §18
    are preliminary, not accuracy.
-5. **Ground truth:** only a binary `GT_mask_<year>.png` aligned to the 585×587
+5. **Ground truth:** only a binary `GT_mask_<year>.png` aligned to the 569×576
    raster. `results/figures/GroundTruth_*.png` are three-panel figures, not
    masks; never use them for IoU/Dice/F1.
 6. **Waterline, not morphological shoreline:** do not infer erosion or rob
@@ -93,9 +93,9 @@ matching folder and avoid new top-level folders unless there is a clear need.
 - Raster outputs: single-band GeoTIFF via `save_tif` (LZW, profile/CRS
   inherited from the input).
 - Paths are relative to the repo root and set in the notebook config cell
-  (`RAW_DIR`, `GT_DIR`, `PROC`, `FIG_DIR`, `MAP_DIR`, `MET_DIR`). Never
-  hardcode absolute paths.
-- Notebooks 04–06 keep the 8-part structure: technique explanation,
+  (`PROC_S2`, `CLOUD_DIR`, `GT_DIR`, `PROC`, `FIG_DIR`, `MAP_DIR`, `MET_DIR`).
+  Never hardcode absolute paths.
+- Notebooks 02–06 keep the 8-part structure: technique explanation,
   justification, theory, implementation, parameters, visualization,
   evaluation, analysis.
 - Name result files with the notebook number first (`05_luas_air.csv`,

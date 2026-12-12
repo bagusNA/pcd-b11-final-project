@@ -567,9 +567,20 @@ def add_attribution(fig, sensors):
 - Water persistence is documented as `water_all_2026` vs `water_any_2026`
   (and the equivalent 2016 check) to separate persistent loss from temporary
   rob/tide.
-- **Remaining gap:** notebooks 04–06 still read the old flat `pcd.zip` sample.
-  They must be re-run on `data/processed/sentinel2/<date>/` before the §18
-  numbers are used in the final report.
+- **Remaining gap (resolved 2026-12-12):** notebooks 04–06 still read the old
+  flat `pcd.zip` sample. They must be re-run on
+  `data/processed/sentinel2/<date>/` before the §18 numbers are used in the
+  final report.
+- **Closed:** `notebooks/02_preprocessing.ipynb` now masks SCL classes
+  1/3/8/9/10/11 and writes `data/processed/sentinel2/<date>/*_masked_10m.tif`;
+  03–06 read those files and §18 was recomputed. Cloud-mask figures are
+  `results/figures/02_cloud_mask_<year>.png`; the `01_cloud_mask_*.png` names
+  planned in Section 3 are not used because result files carry the notebook
+  number that produces them.
+- **Still open:** `results/figures/GroundTruth_*.png` predate the attribution
+  rule, so `attribution_all_figures` remains FAIL until those figures are
+  regenerated or retired. The old `Perbandingan_Enhancement_*.png` were replaced
+  by Notebook 03's `03_*.png`.
 
 **Brief-2 mapping**
 
