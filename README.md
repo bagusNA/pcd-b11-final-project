@@ -27,9 +27,13 @@ Theme 8 brief on coastal abrasion and tidal flooding (*rob*).
   `data/ground_truth/README.md`.
 - Tide is partial: 2026 prediction only, 2016 unavailable. The 2016–2026
   difference is a **waterline displacement, not tide-corrected erosion**.
-- Preprocessing (Notebook 02) and enhancement (Notebook 03) are implemented.
-  Notebooks 03–06 read the cloud-masked `data/processed/sentinel2/<date>/`
-  bands, so run Notebook 02 first.
+- Preprocessing (Notebook 02), enhancement (Notebook 03), water indices
+  (04), segmentation (05), and edge detection (06) are implemented.
+  Notebooks 03–08 read the cloud-masked
+  `data/processed/sentinel2/<date>/` bands, so run Notebook 02 first.
+- Feature extraction (07: contour, chain code, Fourier descriptor) and
+  invariance testing (08) are implemented. Notebooks 09–10 (shoreline change
+  and comparative analysis) are next.
 
 ## Repository layout
 
@@ -41,9 +45,9 @@ data/
   ground_truth/   label points, CSV, QGIS instructions
 qgis/             QGIS project + false-color VRTs
 scripts/          acquisition, clipping, tables, labels, previews
-notebooks/        pipeline notebooks (02–06) + dataset/acquisition notebook
+notebooks/        pipeline notebooks (02–08) + dataset/acquisition notebook
 results/          figures/ and metrics/ (PNG via Git LFS)
-src/              reusable functions (preprocessing, enhancement, indices, segmentation, edges, evaluation)
+src/              reusable functions (preprocessing, enhancement, indices, segmentation, edges, contours, descriptors, evaluation)
 docs/             PROJECT.md, acquisition checklist, briefs
 ```
 
@@ -81,6 +85,11 @@ Analysis pipeline, in order:
 3. `notebooks/04_water_index.ipynb` — NDWI and MNDWI.
 4. `notebooks/05_segmentation.ipynb` — fixed and Otsu thresholds.
 5. `notebooks/06_edge_detection.ipynb` — morphology, Canny, candidate contours.
+6. `notebooks/07_feature_extraction.ipynb` — all water–land boundary arcs,
+   Freeman chain code, and Fourier descriptor → writes
+   `data/processed/contours/shoreline_arcs_<year>.csv`.
+7. `notebooks/08_invariance_testing.ipynb` — translation, rotation, scale,
+   endpoint, and start-point tests for both descriptors.
 
 Raw imagery and exported PNGs use Git LFS. Do not commit `data/processed/`.
 
