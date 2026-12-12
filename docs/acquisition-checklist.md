@@ -1,6 +1,6 @@
 # Acquisition Checklist — Timbulsloko Shoreline Project
 
-**Status:** Phase 0–4 executed 2026-12-12; tide partial (2026 only); Sentinel-2 approved; Landsat acquired; Phase 5 next  
+**Status:** Phase 0–5 executed 2026-12-12; tide partial (2026 only); scene table ready; Phase 6 labels next  
 **Last updated:** 2026-12-12  
 **Scope:** Theme 8 (abrasi dan rob pesisir Demak), brief 2026/2027  
 **Related:** `docs/PROJECT.md`, `docs/final-project-brief-1.pdf`, `docs/final-project-brief-2.pdf`
@@ -41,6 +41,7 @@ Answer the Theme 8 question with measured numbers:
 | Baseline labels | **0** (the `GroundTruth_*.png` figures are not usable) |
 | Landsat | **ready** — L8 2016-08-19, L9 2026-06-20 |
 | Processed Landsat | 2 scenes × 4 bands, 193×191 px, EPSG:32749 |
+| Scene table | **ready** — `data/raw/scenes.csv` (6 scenes), metrics copy in `results/metrics/` |
 | Tide table | **partial** — 2026 prediction only; 2016 unavailable |
 | Attribution | **missing** |
 
@@ -355,20 +356,45 @@ Schema:
 scene_key,mission,product_id,datetime_utc,level,tile_path_row,cloud_pct_aoi,cloud_shadow_pct_aoi,bands,native_res_m,crs,source,download_date,role,notes
 ```
 
-- [ ] `product_id` from the Browser scene page or the Landsat filename.
-- [ ] `datetime_utc` from the product metadata or product ID, **not** from the
+- [x] `product_id` from the Browser scene page or the Landsat filename.
+- [x] `datetime_utc` from the product metadata or product ID, **not** from the
       filename range `00:00–23:59`.
-- [ ] S2 cloud %: `(SCL in {8,9,10}) / valid` inside the AOI.
-- [ ] S2 cloud + shadow %: add SCL class `3`.
-- [ ] Landsat cloud %: QA_PIXEL bits `1,2,3,4`; valid = not fill (bit 0).
-- [ ] `role` ∈ `primary`, `backup`, `landsat`.
-- [ ] `notes` records scale, resampling, or exceptions.
+- [x] S2 cloud %: `(SCL in {8,9,10}) / valid` inside the AOI.
+- [x] S2 cloud + shadow %: add SCL class `3`.
+- [x] Landsat cloud %: QA_PIXEL bits `1,2,3,4`; valid = not fill (bit 0).
+      Bits 1–3 reported as cloud, bit 4 added for cloud+shadow.
+- [x] `role` ∈ `primary`, `backup`, `landsat`.
+- [x] `notes` records scale, resampling, or exceptions.
 
 **Acceptance**
 
-- [ ] No blank fields; every row matches a file on disk.
-- [ ] Primary S2 cloud < 10%; backups < 20%; Landsat < 20%.
+- [x] No blank fields; every row matches a file on disk.
+- [x] Primary S2 cloud < 10%; backups < 20%; Landsat < 20%.
 - [ ] The table is copied into the notebook dataset section.
+
+**Result (2026-12-12):** `data/raw/scenes.csv` and
+`results/metrics/01_scene_table.csv` are identical, 6 rows, 15 columns, no
+blank fields. `scripts/make_scene_table.py` recomputes the statistics from the
+processed rasters and checks that every referenced file exists.
+
+| Scene | Role | Cloud AOI | Cloud + shadow AOI |
+|---|---|---|---|
+| S2_2016-08-12 | primary | 0.220% | 1.679% |
+| S2_2016-09-01 | backup | 0.231% | 1.105% |
+| S2_2026-06-26 | primary | 0.005% | 0.005% |
+| S2_2026-06-11 | backup | 0.005% | 0.005% |
+| L8_2016-08-19 | landsat | 0.048% | 0.048% |
+| L9_2026-06-20 | landsat | 0.074% | 0.074% |
+
+- S2: SCL 8/9/10 for cloud, SCL 3 added for cloud+shadow, over AOI-valid pixels.
+  The 2016 shadow contribution is visible (1.46% and 0.87%).
+- Landsat: QA_PIXEL bits 1–3 for cloud, bit 4 added for cloud+shadow; no shadow
+  pixels inside the AOI.
+- All AOI cloud values are far below the thresholds. The 2016 backup’s
+  scene-level 20.1% remains a documented exception; its AOI cloud is 0.231%.
+- Native resolution is 10 m for S2 (B11/SCL native 20 m, resampled) and 30 m for
+  Landsat; CRS in the table is the analysis grid, EPSG:32749.
+- Notebook integration is still pending Phase 8.
 
 ---
 
