@@ -1,34 +1,58 @@
 <VRTDataset rasterXSize="576" rasterYSize="569">
-  <SRS>EPSG:32749</SRS>
-  <GeoTransform>444135.414960958529, 10.002648343298, 0.000000000000, 9239830.656415512785, 0.000000000000, -10.001117352157</GeoTransform>
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["WGS 84 / UTM zone 49S",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",111],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",10000000],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32749"]]</SRS>
+  <GeoTransform>  4.4413541496095853e+05,  1.0002648343298000e+01,  0.0000000000000000e+00,  9.2398306564155128e+06,  0.0000000000000000e+00, -1.0001117352156999e+01</GeoTransform>
   <VRTRasterBand dataType="Float32" band="1">
+    <Metadata>
+      <MDI key="STATISTICS_MINIMUM">0</MDI>
+      <MDI key="STATISTICS_MAXIMUM">0.56400001049042</MDI>
+      <MDI key="STATISTICS_MEAN">0.037249237682262</MDI>
+      <MDI key="STATISTICS_STDDEV">0.066464423218771</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
     <NoDataValue>nan</NoDataValue>
     <ColorInterp>Red</ColorInterp>
     <SimpleSource>
       <SourceFilename relativeToVRT="1">../data/processed/sentinel2/2016-08-12/2016-08-12_B08_10m.tif</SourceFilename>
       <SourceBand>1</SourceBand>
-      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569"/>
-      <DstRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+      <SourceProperties RasterXSize="576" RasterYSize="569" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569" />
+      <DstRect xOff="0" yOff="0" xSize="576" ySize="569" />
     </SimpleSource>
   </VRTRasterBand>
   <VRTRasterBand dataType="Float32" band="2">
+    <Metadata>
+      <MDI key="STATISTICS_MINIMUM">0</MDI>
+      <MDI key="STATISTICS_MAXIMUM">0.61000001430511</MDI>
+      <MDI key="STATISTICS_MEAN">0.036090948341225</MDI>
+      <MDI key="STATISTICS_STDDEV">0.040251526454992</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
     <NoDataValue>nan</NoDataValue>
     <ColorInterp>Green</ColorInterp>
     <SimpleSource>
       <SourceFilename relativeToVRT="1">../data/processed/sentinel2/2016-08-12/2016-08-12_B04_10m.tif</SourceFilename>
       <SourceBand>1</SourceBand>
-      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569"/>
-      <DstRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+      <SourceProperties RasterXSize="576" RasterYSize="569" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569" />
+      <DstRect xOff="0" yOff="0" xSize="576" ySize="569" />
     </SimpleSource>
   </VRTRasterBand>
   <VRTRasterBand dataType="Float32" band="3">
+    <Metadata>
+      <MDI key="STATISTICS_MINIMUM">0</MDI>
+      <MDI key="STATISTICS_MAXIMUM">0.65240001678467</MDI>
+      <MDI key="STATISTICS_MEAN">0.044156761077584</MDI>
+      <MDI key="STATISTICS_STDDEV">0.046703196682106</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">100</MDI>
+    </Metadata>
     <NoDataValue>nan</NoDataValue>
     <ColorInterp>Blue</ColorInterp>
     <SimpleSource>
       <SourceFilename relativeToVRT="1">../data/processed/sentinel2/2016-08-12/2016-08-12_B03_10m.tif</SourceFilename>
       <SourceBand>1</SourceBand>
-      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569"/>
-      <DstRect xOff="0" yOff="0" xSize="576" ySize="569"/>
+      <SourceProperties RasterXSize="576" RasterYSize="569" DataType="Float32" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="576" ySize="569" />
+      <DstRect xOff="0" yOff="0" xSize="576" ySize="569" />
     </SimpleSource>
   </VRTRasterBand>
 </VRTDataset>

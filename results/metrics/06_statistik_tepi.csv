@@ -1,0 +1,9 @@
+Tahun,Metode,Piksel_tepi,Komponen,Komponen_kecil,Rata2_panjang_komponen,Persen_piksel_di_komponen_terpanjang
+2016,Morph. Gradient,13472,46,6,292.9,36.5
+2016,Batas tipis dari mask,6741,53,22,127.2,35.6
+2016,Canny pada mask,9017,61,16,147.8,26.0
+2016,Canny pada citra indeks,24352,742,421,32.8,3.2
+2026,Morph. Gradient,12259,56,15,218.9,15.0
+2026,Batas tipis dari mask,6132,57,23,107.6,15.0
+2026,Canny pada mask,8067,70,22,115.2,12.1
+2026,Canny pada citra indeks,15584,507,331,30.7,3.1
