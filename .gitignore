@@ -6,3 +6,6 @@ __pycache__/
 # Paket data mentah dan folder sementara ekstraksi (simpan zip di Google Drive grup)
 pcd.zip
 _pcd_tmp/
+
+# Raster turunan (regenerable, jangan di-commit)
+data/processed/

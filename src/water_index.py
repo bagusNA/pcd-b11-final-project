@@ -11,21 +11,22 @@ import rasterio
 BANDS = ("B03", "B08", "B11")  # Green, NIR, SWIR1
 
 
-def load_bands(raw_dir, year):
-    """Baca B03 (Green), B08 (NIR), B11 (SWIR1) dari <raw_dir>/<year>/.
+def load_bands(raw_dir, year, bands=BANDS):
+    """Baca band dari <raw_dir>/<year>/ (default B03, B08, B11).
 
-    Return (bands, valid, profile). valid=False pada piksel nodata (tepi citra miring).
+    Return (data, valid, profile). valid=False pada piksel nodata (tepi citra
+    miring), dihitung dari semua band yang dibaca.
     """
-    bands, profile = {}, None
-    for b in BANDS:
+    data, profile = {}, None
+    for b in bands:
         files = glob.glob(os.path.join(raw_dir, str(year), f"*_{b}_(Raw).tiff"))
         if not files:
             raise FileNotFoundError(f"Band {b} tahun {year} tidak ditemukan di {raw_dir}/{year}")
         with rasterio.open(files[0]) as src:
-            bands[b] = src.read(1).astype("float32")
+            data[b] = src.read(1).astype("float32")
             profile = src.profile
-    valid = (bands["B03"] > 0) & (bands["B08"] > 0) & (bands["B11"] > 0)
-    return bands, valid, profile
+    valid = np.all([arr > 0 for arr in data.values()], axis=0)
+    return data, valid, profile
 
 
 def pixel_size_m(profile):

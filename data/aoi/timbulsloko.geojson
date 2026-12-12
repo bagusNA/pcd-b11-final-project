@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Timbulsloko AOI",
+        "method": "intersection of valid masks (all bands > 0) of both dates, interior_zone margin 3 px, largest contour, cv2.approxPolyDP epsilon 2 px",
+        "source_scenes": [
+          "2016-08-12",
+          "2026-06-26"
+        ],
+        "inset_px": 3,
+        "area_km2": 16.947,
+        "created_by": "opencode agent",
+        "created_at": "2026-12-12T01:00:07Z"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.51019295826235,
+              -6.876957924786325
+            ],
+            [
+              110.49437064821124,
+              -6.904496427350427
+            ],
+            [
+              110.52745366013629,
+              -6.928380953846154
+            ],
+            [
+              110.54642245229982,
+              -6.89879265982906
+            ],
+            [
+              110.51019295826235,
+              -6.876957924786325
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

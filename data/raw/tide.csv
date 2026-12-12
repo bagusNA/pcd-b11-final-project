@@ -1,0 +1,5 @@
+scene_key,station,station_lat,station_lon,datetime_utc,datetime_wib,height_m,phase,datum,source,notes
+S2_2016-08-12,Tanjung Emas Semarang,-6.9447,110.4235,2016-08-12T02:59:42Z,2016-08-12T09:59:42+07:00,NA,NA,station datum,BMKG SIMON-PASUT,"2016 archive unavailable; user confirmed no 2016 tidal data"
+S2_2016-09-01,Tanjung Emas Semarang,-6.9447,110.4235,2016-09-01T02:59:42Z,2016-09-01T09:59:42+07:00,NA,NA,station datum,BMKG SIMON-PASUT,"2016 archive unavailable; user confirmed no 2016 tidal data"
+S2_2026-06-26,Tanjung Emas Semarang,-6.9447,110.4235,2026-06-26T02:35:29Z,2026-06-26T09:35:29+07:00,1.68,falling,station datum (Prediksi Stamar),BMKG SIMON-PASUT,"prediction interpolated between 09:00 and 10:00 WIB; |dh| vs 2026-06-11 = 0.10 m"
+S2_2026-06-11,Tanjung Emas Semarang,-6.9447,110.4235,2026-06-11T02:35:31Z,2026-06-11T09:35:31+07:00,1.58,rising,station datum (Prediksi Stamar),BMKG SIMON-PASUT,"prediction interpolated between 09:00 and 10:00 WIB; |dh| vs 2026-06-26 = 0.10 m"
