@@ -1,0 +1,5 @@
+Tanggal,Indeks,Median_valid,Median_certain,Selisih_piksel,Selisih_median
+2016-08-12,NDWI,0.308,0.414,30297,0.106
+2016-08-12,MNDWI,0.483,0.601,30297,0.118
+2026-06-26,NDWI,0.63,0.63,0,0.0
+2026-06-26,MNDWI,0.826,0.826,0,0.0

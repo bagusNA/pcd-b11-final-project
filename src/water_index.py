@@ -30,8 +30,15 @@ def load_bands(raw_dir, year, bands=BANDS):
 
 
 def pixel_size_m(profile):
-    """Ukuran piksel (m). Raster ber-CRS EPSG:4326 (derajat), dikonversi dengan lintang tengah citra."""
+    """Ukuran piksel (m), akar dari luas satu piksel.
+
+    CRS terproyeksi (mis. EPSG:32749): langsung dari transform. CRS geografis
+    (EPSG:4326): derajat dikonversi dengan lintang tengah citra.
+    """
     t = profile["transform"]
+    crs = rasterio.crs.CRS.from_user_input(profile["crs"]) if profile.get("crs") else None
+    if crs is not None and crs.is_projected:
+        return float(np.sqrt(abs(t.a * t.e)))
     lat = t.f + t.e * profile["height"] / 2
     dx = abs(t.a) * 111320 * np.cos(np.radians(lat))
     dy = abs(t.e) * 110574
