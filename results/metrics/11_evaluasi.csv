@@ -1,14 +1,14 @@
 Tahap,Metrik,Status,Nilai
-Praproses,Cloud dan bayangan,terhitung,"0,220% awan + 1,459% bayangan (2016); 0,005% (2026)"
+Praproses,Cloud dan bayangan,terhitung,"0,231% awan + 0,874% bayangan (2016); 0,005% (2026)"
 Praproses,Registrasi,terhitung,"residual ≤ 0,31 px (≤ 3,10 m)"
-Praproses,Entropi dan gain tepi,terhitung,"CLAHE 7,89 bit; gain 11,22× / 10,17×"
-Indeks,Separabilitas Otsu,terhitung,"0,754–0,837"
-Ambang,Luas air fixed vs Otsu,terhitung,"fixed lebih tinggi 5,1–16,7 poin persen"
+Praproses,Entropi dan gain tepi,terhitung,"CLAHE 7,88 bit; gain 13,17× / 10,17×"
+Indeks,Separabilitas Otsu,terhitung,"0,799–0,837"
+Ambang,Luas air fixed vs Otsu,terhitung,"fixed lebih tinggi 5,1–14,2 poin persen"
 Segmentasi,"IoU, Dice, Precision, Recall, F1, Accuracy",menunggu label,—
 Ambang,Threshold fixed terbaik (2016),menunggu label,—
 Batas,"MBD, MAE, RMSE posisi",menunggu label,—
-Kontur dan deskriptor,"Error rekonstruksi, entropi, invariansi",terhitung,"RMSE K=32 3,16–3,89 m (terbuka); FD relatif 3e-15–3e-13"
-Perubahan,NSM dan EPR,terhitung,"median −7,1 sampai −8,9 m; −0,72 sampai −0,91 m/tahun"
+Kontur dan deskriptor,"Error rekonstruksi, entropi, invariansi",terhitung,"RMSE K=32 3,16–3,86 m (terbuka); FD relatif 4e-15–2e-13"
+Perubahan,NSM dan EPR,terhitung,"median 0,0 sampai −7,1 m; 0,00 sampai −0,72 m/tahun"
 Perubahan,LRR,tidak dapat dihitung,hanya 2 epoch; LRR ≡ EPR
 Perubahan,Koreksi pasang surut,tidak tersedia,pasang 2016 tidak ada
 Klasifikasi,Konfusion matriks multiclass,tidak dilakukan,di luar lingkup segmentasi biner
