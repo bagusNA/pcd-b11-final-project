@@ -8,6 +8,8 @@ import os
 import numpy as np
 import rasterio
 
+from src.segmentation import otsu_threshold
+
 BANDS = ("B03", "B08", "B11")  # Green, NIR, SWIR1
 
 
@@ -61,6 +63,36 @@ def compute_indices(bands, valid):
     ndwi[~valid] = np.nan
     mndwi[~valid] = np.nan
     return ndwi, mndwi
+
+
+def index_stats(index_img, valid, name="indeks"):
+    """Statistik satu indeks air pada piksel `valid` + ambang Otsu per scene.
+
+    `valid` di sini adalah piksel *pasti* (`certain`, tanpa kelas SCL gelap),
+    bukan seluruh `valid` geometri: kelas 2 tidak pasti sehingga tidak boleh
+    menggeser histogram atau ambang.
+
+    `Separabilitas` = rasio varians antar-kelas Otsu terhadap varians total
+    (0-1); makin dekat 1, makin mudah kelas air/darat dipisahkan.
+
+    Returns
+    -------
+    dict
+        `Indeks`, `Piksel`, `Median`, `Otsu`, `Persen_gt0` (%), `Separabilitas`.
+    """
+    v = np.asarray(index_img, dtype=float)[np.asarray(valid, dtype=bool)]
+    t = otsu_threshold(index_img, valid)
+    lo, hi = v[v <= t], v[v > t]
+    w0, w1 = len(lo) / len(v), len(hi) / len(v)
+    between = w0 * w1 * (lo.mean() - hi.mean()) ** 2
+    return dict(
+        Indeks=name.upper(),
+        Piksel=int(len(v)),
+        Median=round(float(np.median(v)), 3),
+        Otsu=round(t, 3),
+        Persen_gt0=round(float((v > 0).mean() * 100), 1),
+        Separabilitas=round(float(between / v.var()), 3),
+    )
 
 
 def stretch(band, valid, p=(2, 98)):

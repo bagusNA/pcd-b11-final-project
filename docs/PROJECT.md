@@ -4,7 +4,7 @@
 **Course:** Digital Image Processing
 **Project Category:** Remote Sensing Image Analysis
 **Study Area:** Timbulsloko Village, Demak Regency, Central Java, Indonesia
-**Status:** Acquisition is complete: four Sentinel-2 scenes, two Landsat scenes, AOI, scene table, and point-label setup. Preprocessing is implemented (cloud/shadow masking, registration–crop check, contrast enhancement) and notebooks 04–06 now run on the cloud-masked 10 m scenes. Labels are prepared but not yet filled, so accuracy metrics are still pending (see Section 18).
+**Status:** Acquisition is complete: four Sentinel-2 scenes, two Landsat scenes, AOI, scene table, and point-label setup. Preprocessing is implemented (cloud/shadow masking, registration–crop check, contrast enhancement); notebooks 04–06 run on the cloud-masked 10 m scenes; notebooks 07–08 implement contour extraction, chain code, Fourier descriptor, and invariance testing; notebooks 09–10 implement waterline change (transects, NSM, EPR) and the comparative analysis with a provisional conclusion, and notebook 11 reruns the whole pipeline end-to-end with a 99/99 parity check against the staged metrics. Labels are prepared but not yet filled, so accuracy metrics are still pending (see Section 18). The remaining work is annotation (point labels or GT masks), not new processing stages.
 
 ---
 
@@ -922,7 +922,7 @@ The notebook structure follows the order of work and outputs required by the lec
 | 09 | Shoreline Change | Overlay, transects, and change calculation |
 | 10 | Comparative Analysis | Comparison of all techniques, evaluation, and conclusion |
 
-**Implementation note:** Notebooks 02–06 are the current pipeline and are run in order: `notebooks/02_preprocessing.ipynb` (cloud/shadow masking from SCL, registration and AOI crop check) → `notebooks/03_image_enhancement.ipynb` (histogram stretching and CLAHE, visualization only) → `notebooks/04_water_index.ipynb` → `notebooks/05_segmentation.ipynb` → `notebooks/06_edge_detection.ipynb`. Notebook 02 writes the cloud-masked bands, so 03–06 can then run independently. The functions used are in `src/preprocessing.py`, `src/enhancement.py`, `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, and `src/evaluation.py`. Imagery is read from `data/processed/sentinel2/<date>/<date>_<band>_masked_10m.tif`, ground truth masks from `data/ground_truth/masks/`, processed outputs are written to `data/processed/` (cloud_mask, enhanced, ndwi, mndwi, segmentation, edges, contours), and figures, maps, and tables to `results/figures`, `results/maps`, and `results/metrics`. Notebook 00 documents acquisition; notebook 01 is handled separately by Fauzan.
+**Implementation note:** Notebooks 02–11 are the current pipeline and are run in order: `notebooks/02_preprocessing.ipynb` (cloud/shadow masking from SCL, registration and AOI crop check) → `notebooks/03_image_enhancement.ipynb` (histogram stretching and CLAHE, visualization only) → `notebooks/04_water_index.ipynb` → `notebooks/05_segmentation.ipynb` → `notebooks/06_edge_detection.ipynb` → `notebooks/07_feature_extraction.ipynb` → `notebooks/08_invariance_testing.ipynb` → `notebooks/09_shoreline_change.ipynb` → `notebooks/10_comparative_analysis.ipynb`. Notebook 11 (`11_full_pipeline.ipynb`) is the end-to-end rerun: it starts from the clipped 10 m bands (`*_10m.tif`) + SCL, repeats 02–10 in one file, and writes only `11_*` outputs with a parity table against 02–09. Notebook 02 writes the cloud-masked bands, so 03–06 can then run independently; Notebook 07 re-extracts ordered shoreline arcs from the clean mask and writes the arc CSV; Notebook 08 reads that CSV; Notebook 09 reads the arc CSV and the masks to build sea/pond components, 50 m transects, NSM/EPR, area change, and sensitivity; Notebook 10 reads the metric CSVs from 02–09 and writes the comparison and evaluation tables. The functions used are in `src/preprocessing.py`, `src/enhancement.py`, `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, `src/contour_extraction.py`, `src/shape_descriptor.py`, `src/shoreline_analysis.py`, and `src/evaluation.py`. Imagery is read from `data/processed/sentinel2/<date>/<date>_<band>_masked_10m.tif`, ground truth masks from `data/ground_truth/masks/`, processed outputs are written to `data/processed/` (cloud_mask, enhanced, ndwi, mndwi, segmentation, edges, contours), and figures, maps, and tables to `results/figures`, `results/maps`, and `results/metrics`. Notebook 00 documents acquisition; notebook 01 is handled separately by Fauzan.
 
 ### Implementation Format for Each Technique
 
@@ -977,7 +977,8 @@ deteksi-abrasi-pesisir-demak/
 │   ├── 07_feature_extraction.ipynb
 │   ├── 08_invariance_testing.ipynb
 │   ├── 09_shoreline_change.ipynb
-│   └── 10_comparative_analysis.ipynb
+│   ├── 10_comparative_analysis.ipynb
+│   └── 11_full_pipeline.ipynb
 │
 ├── src/
 │   ├── preprocessing.py
@@ -1173,12 +1174,12 @@ Report structure:
 
 ---
 
-# 18. Implementation Status and Preliminary Results (Notebooks 02–06)
+# 18. Implementation Status and Preliminary Results (Notebooks 02–11)
 
 **Implementer:** Fikhar Riyazul Islam (11240131)
-**Files:** `notebooks/02_preprocessing.ipynb`, `notebooks/03_image_enhancement.ipynb`, `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`
+**Files:** `notebooks/02_preprocessing.ipynb`, `notebooks/03_image_enhancement.ipynb`, `notebooks/04_water_index.ipynb`, `notebooks/05_segmentation.ipynb`, `notebooks/06_edge_detection.ipynb`, `notebooks/07_feature_extraction.ipynb`, `notebooks/08_invariance_testing.ipynb`, `notebooks/09_shoreline_change.ipynb`, `notebooks/10_comparative_analysis.ipynb`, `notebooks/11_full_pipeline.ipynb`
 **Data:** Sentinel-2 L2A primary pair, 12 Aug 2016 and 26 Jun 2026, cloud-masked, 569 × 576 px, EPSG:32749. **All numbers below were recomputed on these scenes (2026-12-12); the old 585 × 587 `pcd.zip` sample is no longer used.**
-**Important:** the numbers below are computed directly from the imagery without ground truth. They describe index distributions and segmented area, **not accuracy**. IoU, Dice, Precision, Recall, F1, and Mean Boundary Distance are not filled in yet because they await correct ground truth masks (Section 3.3).
+**Important:** the numbers below are computed directly from the imagery without ground truth. They describe index distributions, segmented area, descriptors, and waterline change, **not accuracy**. IoU, Dice, Precision, Recall, F1, and Mean Boundary Distance are not filled in yet because they await correct ground truth masks (Section 3.3).
 
 ## 18.0 Dataset and Acquisition Status (2026-12-12)
 
@@ -1198,7 +1199,7 @@ Report structure:
   AOI, 0% in 2026). Masked bands are in
   `data/processed/sentinel2/<date>/<date>_<band>_masked_10m.tif`, the three-state
   mask in `data/processed/cloud_mask/<date>_cloudmask_10m.tif`, and the
-  cross-epoch footprint in `common_valid_2016_2026.tif`. Notebooks 04–06 read these files.
+  cross-epoch footprint in `common_valid_2016_2026.tif`. Notebooks 04–09 read these files.
 - **Valid pixels after masking:** 2016-08-12 166,559 (certain 136,262);
   2026-06-26 169,395 (certain 169,395). `certain` (no class 2) drives histograms,
   Otsu, and threshold sweeps; the full valid mask drives geometry and area.
@@ -1222,6 +1223,16 @@ Report structure:
 | 06 | Morphological Operations | elliptical kernel: Opening 3×3, then Closing 5×5; Morphological Gradient 3×3 |
 | 06 | Canny | Gaussian σ = 1.0; hysteresis thresholds 50 and 150 on the mask; edge components smaller than 20 pixels are treated as noise |
 | 06 | Boundary evaluation | matching tolerance of 1 and 2 pixels (about 10 and 20 m); edges within 3 pixels of nodata areas are removed |
+| 07 | Shoreline arcs | all water–land boundary arcs from the MNDWI Otsu mask (opening 3×3, closing 5×5); interior margin 3 px; minimum arc 60 px (≈600 m); north-end start when compatible with water-on-right, otherwise the other endpoint |
+| 07 | Chain code | Freeman 8-direction on the raw pixel path; direction histogram, entropy, diagonal share, runs, turn angle, straightness |
+| 07 | Fourier Descriptor | open arcs: mirror extension without artificial straight closure; closed arcs: centroid DFT; N = 1024 samples, K = 32 harmonics, smoothing window 9; magnitudes normalized by N × arc length |
+| 08 | Invariance tests | translation (+50, +30) px; rotation 90° and 30°; scale 2× and 0.5×; endpoint reversal (open arcs); cyclic start shift 25% (closed arcs); numerical threshold 1e-9 |
+| 09 | Sea/pond components | largest water component touching the northern valid edge = sea; other components = ponds (8-connectivity); class of each transect from the water body on the normal side (2.5 px) |
+| 09 | Transects | anchors every 5 px (≈50 m) along the 2016 arcs; shore-normal pointing into the water body; nearest 2026 boundary of the same class (KD-tree); `tan ≤ 50 m` quality filter and `dist ≤ 100 m` conservative filter |
+| 09 | NSM and EPR | signed offset along the normal; + = water body shrinks (sea: seaward/accretion); EPR = NSM / 9.87 yr (2016-08-12 → 2026-06-26); stable threshold ±10 m (1 px) |
+| 09 | LRR | not reported: with two epochs LRR ≡ EPR; requires ≥3 periods |
+| 10 | Comparison criteria | entropy and edge gain; Otsu separability; water fraction fixed vs Otsu; edge components and small fragments; FD reconstruction RMSE; invariance distance; NSM sensitivity across three segmentation configs |
+| 11 | End-to-end rerun | starts from `*_10m.tif` + SCL, repeats 02–10; parity against 02–09 CSVs at reported precision; writes only `11_*` |
 | All | Random seed | 42 |
 
 ## 18.2 Preliminary Results from Notebook 04: Water Index Distribution (`certain` pixels)
@@ -1265,20 +1276,150 @@ Observation: water area depends strongly on the threshold (MNDWI 2016 drops from
 
 Observation: Canny run directly on the index image produces hundreds of small edge fragments (noise), whereas Canny on the segmentation mask is much cleaner. At this level, edge quality is assessed only from continuity and noise count, not from agreement with the reference shoreline.
 
-## 18.5 Not Yet Filled
+## 18.5 Preliminary Results from Notebook 07: Feature Extraction
+
+Notebook 07 works on the clean MNDWI Otsu mask (opening 3×3, closing 5×5, Otsu from `certain` pixels) and extracts **all** water–land boundary arcs in the interior zone, not just the longest contour. All arcs are needed because the mask is fragmented by ponds, dikes, and channels; the longest arc in 2016 and the longest arc in 2026 are not the same coastal reach. Arcs start at the northern endpoint when that direction keeps water on the right; otherwise they start at the other endpoint so water stays on the right. Open arcs (shoreline) and closed arcs (ponds fully inside the zone) are reported separately.
+
+**Arc inventory at `MIN_ARC = 60 px` (≈600 m):**
+
+| Year | Arcs | Open | Closed | Total boundary (km) | Median entropy, open (bit) | Median entropy, closed (bit) | Median FD RMSE, K = 32, open (m) |
+|---|---|---|---|---|---|---|---|
+| 2016 | 26 | 21 | 5 | 59.70 | 2.55 | 2.80 | 3.89 |
+| 2026 | 21 | 10 | 11 | 61.48 | 2.72 | 2.86 | 3.16 |
+
+The total boundary length is nearly equal, but the open/closed split changes (2016: 21/5; 2026: 10/11). This reflects a difference in mask connectivity—more isolated ponds in 2026—not proof that the physical shoreline became ponds. Descriptors are therefore reported by arc type and are not paired one-to-one in this notebook.
+
+**Sensitivity to the minimum arc length:**
+
+| `MIN_ARC` | 2016 arcs / total km | 2026 arcs / total km |
+|---|---|---|
+| 30 px | 33 / 62.88 | 29 / 65.04 |
+| 60 px | 26 / 59.70 | 21 / 61.48 |
+| 120 px | 14 / 47.37 | 14 / 54.70 |
+
+At 60 px, about 95% of the total boundary length found at 30 px is retained, while fragments shorter than 600 m are removed. The 60 px value is fixed on the 2016 development data and applied unchanged to 2026.
+
+**Chain code.** The direction distribution is stable between years: Tenggara (17.6% in 2016 vs 18.2% in 2026), Barat laut (15.9% vs 16.0%), and Selatan (14.7% vs 15.1%). The L1 histogram distance is 0.130. Median turning angle is 29–31° and the median diagonal-step share is 47–55%, consistent with a northwest–southeast coast cut by ponds and dikes.
+
+**Fourier reconstruction (median RMSE over arcs, metres):**
+
+| Arc type | Year | K = 8 | K = 16 | K = 32 | K = 32, p90 |
+|---|---|---|---|---|---|
+| Open | 2016 | 23.17 | 9.73 | 3.89 | 12.35 |
+| Open | 2026 | 21.19 | 9.40 | 3.16 | 16.21 |
+| Closed | 2016 | 5.51 | 2.63 | 0.92 | 1.26 |
+| Closed | 2026 | 9.93 | 4.02 | 1.23 | 2.45 |
+
+The longest open arc reaches 12.3 m (2016) and 11.3 m (2026) at K = 32. K = 16 already gives a median below 10 m, but the 90th percentile remains 30–41 m; K = 32 is the better compromise for a 10 m grid.
+
+**Descriptive 2016–2026 comparison (arcs are not matched one-to-one):**
+
+| Arc type | Median-spectrum cosine | Relative spectrum distance | L1 direction histogram |
+|---|---|---|---|
+| Open | 0.9954 | 0.1928 | 0.1297 |
+| Closed | 0.9959 | 0.4131 | 0.2460 |
+
+The overall shape is similar, while differences sit in higher harmonics and in which arcs are present. These numbers are **not** a shoreline-change measurement; spatial matching and displacement are left to Notebook 09.
+
+**Outputs:** `results/metrics/07_busur.csv`, `07_chain_code.csv`, `07_fd.csv`, `07_rekonstruksi.csv`, `07_sensitivitas_panjang.csv`, `07_histogram_arah.csv`, `07_ringkasan.csv`, `07_perbandingan_2016_2026.csv`; figures `results/maps/07_busur_pantai.png` and `results/figures/07_chain_code_arah.png`, `07_histogram_arah.png`, `07_spektrum_fd.png`, `07_rekonstruksi.png`, `07_error_rekonstruksi.png`; arc point CSV `data/processed/contours/shoreline_arcs_<year>.csv`.
+
+## 18.6 Preliminary Results from Notebook 08: Invariance Testing
+
+Notebook 08 tests all 47 arcs from Notebook 07 (31 open, 16 closed; 282 test rows) under translation, rotation, scale, endpoint reversal, and cyclic start shift.
+
+| Test | Chain code result | Fourier descriptor, relative magnitude distance |
+|---|---|---|
+| Translation (+50, +30) px | 100% identical codes | median 3.1e-15 (open), 4.8e-15 (closed) |
+| Rotation 90° | 100% after a −2 code shift | median 6.1e-15 (open), 1.5e-14 (closed) |
+| Rotation 30° | 15° angular error on all 47 arcs | median 1.4e-14 (open), 2.0e-14 (closed) |
+| Scale 2× and 0.5× | 100% identical codes | 7e-15 to 2.5e-14 |
+| Endpoint reversal (open) | 100% after reversing and adding 4 (mod 8) | median 6.2e-15 |
+| Cyclic start shift, 25% (closed) | 100% identical after the cyclic shift | median 2.83e-5, maximum 1.82e-4 |
+
+The Fourier magnitudes are invariant to translation, rotation, scale, and endpoint reversal at the 1e-15–1e-13 level, well below the 1e-9 numerical threshold; the median cosine is 1.000. The small residual for a cyclic start shift of a closed arc (2.8e-5 median) comes from the 1024-point resampling grid starting at a different vertex, not from a shape change. Chain code is exact only when the rotation falls on the 45° direction grid; a 30° rotation loses direction detail, which is the expected quantization limit of an 8-direction code.
+
+These tests verify mathematical properties on the same shape; they are not an accuracy assessment. Invariance to position and scale must not be used to discard the original UTM coordinates needed for erosion measurement.
+
+**Outputs:** `results/metrics/08_invariansi.csv`, `08_ringkasan_invariansi.csv`; figures `results/figures/08_contoh_transformasi.png`, `08_invariansi_chain.png`, `08_invariansi_fd.png`, `08_spektrum_sebelum_sesudah.png`.
+
+## 18.7 Preliminary Results from Notebook 09: Shoreline Change
+
+Notebook 09 measures the waterline change between the 2016 (development) and 2026 (test) scenes. The shoreline is split into the **sea-connected component** and **isolated ponds**; each transect is classified by the water body on its normal side, not by the open/closed flag. Anchors are placed every 5 px (≈50 m) on the 26 arcs of Notebook 07; each anchor is matched to the nearest 2026 boundary of the same class. NSM is the signed offset along the shore normal (+ = water body shrinks; on the sea that means seaward/accretion); EPR = NSM / 9.87 yr. The stable band is ±10 m (1 px).
+
+**Transect inventory and quality at `STEP_PX = 5`:** 985 anchors (700 sea, 285 pond). 22.4% have a tangential offset above 50 m, 21.8% a nearest-boundary distance above 100 m, and 17.3% have NSM exactly 0 (coincident boundaries).
+
+**NSM by class (all anchors → `tan ≤ 50 m` → `tan ≤ 50 m & dist ≤ 100 m`):**
+
+| Class | Filter | n | Median NSM (m) | P10 (m) | P90 (m) | Stable (%) | Water loss (%) | Water gain (%) | Median EPR (m/yr) |
+|---|---|---|---|---|---|---|---|---|---|
+| Sea | all | 700 | −8.9 | −130.1 | 36.8 | 36.7 | 15.9 | 47.4 | −0.91 |
+| Sea | tan | 526 | −7.1 | −83.7 | 17.2 | 46.8 | 12.0 | 41.3 | −0.72 |
+| Sea | tan + dist | 470 | −7.1 | −44.7 | 12.1 | 52.3 | 11.1 | 36.6 | −0.72 |
+| Pond | all | 285 | 0.0 | −43.2 | 35.9 | 37.2 | 30.2 | 32.6 | 0.00 |
+| Pond | tan | 238 | 0.0 | −36.7 | 29.4 | 42.9 | 27.7 | 29.4 | 0.00 |
+
+Sign convention: negative NSM = water gained area (waterline moved landward on the coast); positive = water lost (seaward). The 132 sea anchors with |NSM| > 100 m all have a nearest-boundary distance above 100 m; they cluster in the east and south-west where 2026 ponds join the main water body. The conservative filter therefore isolates the local displacement: median −7.1 m, P10 −44.7 m, P90 +12.1 m, 52.3% stable. The median is below the ±10 m stable band, so the core result is a waterline shift at the grid noise floor, not a detected erosion rate.
+
+**Alongshore split (sea, `tan ≤ 50 m`):** west 366 anchors (median −4.5 m, P10 −76.4 m, P90 +18.4 m, 49.2% stable, 37.7% water gain); east 160 anchors (median −9.7 m, P10 −91.0 m, P90 +0.5 m, 41.2% stable, 49.4% water gain). The east has almost no seaward transects and more water gain.
+
+**Area vs position.** On the 166,551 px common footprint: water 2016 → land 2026 0.971 km² (5.83%); land 2016 → water 2026 2.578 km² (15.47%); net +1.607 km². Total water 10.71 → 12.43 km², the sea-connected component 8.93 → 10.51 km², isolated ponds 1.78 → 1.91 km² (23 → 24 components). The area gain is concentrated in newly connected ponds and cannot be converted into a uniform shoreline rate; the median displacement stays around 7 m.
+
+**Sensitivity (sea, `tan ≤ 50 m`):** MNDWI Otsu n = 526, median −7.1 m, EPR −0.72 m/yr, 46.8% stable, 41.3% water gain; NDWI Otsu n = 579, −8.3 m, −0.84 m/yr, 37.0%, 45.6%; MNDWI T = 0 n = 396, −8.9 m, −0.91 m/yr, 40.7%, 45.5%. The direction is consistent; the median changes by about 2 m, well below the 10 m band. The pond class is not comparable across configurations (the T = 0 mask merges ponds into the sea, leaving 10 anchors after the tan filter).
+
+**Caveats.** The result is a waterline displacement at acquisition time, not a tide-corrected erosion rate: 2016 tide heights are unavailable and 2026 is a prediction (1.68 m vs 1.58 m). LRR is not reported because two epochs make it identical to EPR. Offsets are quantized by the 10 m grid, which produces the comb-like histogram. No accuracy metric is claimed.
+
+**Outputs:** `results/metrics/09_transect.csv`, `09_ringkasan.csv`, `09_sensitivitas.csv`, `09_sektor.csv`, `09_komponen_air.csv`, `09_perubahan_luas.csv`; maps `results/maps/09_overlay_garis_pantai.png`, `09_perubahan_kelas_air.png`; figures `results/figures/09_profil_nsm.png`.
+
+## 18.8 Preliminary Results from Notebook 10: Comparative Analysis
+
+Notebook 10 reads the metric CSVs from Notebooks 02–09 (135 comparison rows) and writes the evaluation status table. No segmentation is recomputed.
+
+| Stage | Comparison | Result |
+|---|---|---|
+| Enhancement | entropy and edge contrast | CLAHE 7.89 bit, 11.22× (2016) / 10.17× (2026); stretch 7.74/7.83 bit, 8.97×/8.74×; visualization only |
+| Water index | Otsu separability | 2016 NDWI 0.759 vs MNDWI 0.754; 2026 NDWI 0.837 vs MNDWI 0.809; difference ≤ 0.028, no decisive winner |
+| Threshold | water fraction, fixed T = 0 vs Otsu | fixed exceeds Otsu by 5.1–16.7 percentage points; Otsu thresholds 0.126–0.421; T = 0 not validated |
+| Edge detection | components / small fragments | Morph. Gradient 70/49 components, 17/7 fragments; Canny on mask 82/64, 28/16; thin boundary 71/51, 33/18; Canny on index 805/519, 483/328 |
+| Contours | arc inventory | 26 → 21 arcs; open 51.51 → 33.82 km; closed 8.19 → 27.67 km |
+| Fourier descriptor | reconstruction and invariance | median RMSE K = 32: 3.89/3.16 m open, 0.92/1.23 m closed; K = 16 is 9.4–9.7 m open; FD distance 1e-15–1e-13, 2.8e-5 for closed start shift |
+| Chain code | invariance | 100% identical for grid-aligned transforms; 15° error for 30° rotation |
+| Shoreline change | NSM sensitivity | median −7.1 to −8.9 m across three segmentation configs; water gain 41–46%; stable 37–47% |
+
+**Evaluation status (13 rows in `10_evaluasi.csv`):** 7 metrics computed, 3 pending labels (segmentation IoU/Dice/P/R/F1/Accuracy; best fixed threshold; boundary MBD/MAE/RMSE), 1 not computable (LRR), 1 unavailable (tide correction), 1 out of scope (multiclass classification).
+
+**Provisional conclusion.** The defensible pipeline is raw reflectance → MNDWI (tied with NDWI on separability, kept for continuity with 05–09) → Otsu → morphological cleanup → mask contour → FD with K = 32, with NSM/EPR measured on the sea class. This ranking is based on proxy metrics only; it is not an accuracy result. The 2016–2026 change is a waterline displacement (median ≈ 7 m landward, tail 45–90 m in the east and south-west), not a tide-corrected erosion rate or proof of repeated rob.
+
+**Outputs:** `results/metrics/10_komparasi.csv`, `10_evaluasi.csv`; figures `results/figures/10_perbandingan_praproses.png`, `10_perbandingan_indeks.png`, `10_perbandingan_tepi.png`, `10_perbandingan_deskriptor.png`, `10_sensitivitas_nsm.png`.
+
+## 18.9 Full Pipeline Rerun (Notebook 11)
+
+`11_full_pipeline.ipynb` starts from the clipped, **unmasked** 10 m bands plus SCL, rebuilds the three-state mask, and reruns preprocessing, enhancement, indices, segmentation, edges, contours/descriptors, invariance, shoreline change, and the comparative summary in one file. It is a reproducibility check and a compact demonstration, not a replacement for 02–10; it writes only `11_*` outputs.
+
+**Parity:** 99/99 checks pass at the precision of the reference CSVs — 02 valid/certain/cloud counts and AOI area; 03 entropy and edge gain; 04 separability and Otsu thresholds; 05 water fraction and area; 06 edge pixels and small components; 07 arc counts, lengths, and K = 32 RMSE; 08 FD relative distances; 09 NSM medians, net area, sea-component area, and sensitivity medians. The parity table is `results/metrics/11_paritas.csv`; any future mismatch is reported as `BEDA` instead of being hidden.
+
+**Outputs:** `results/metrics/11_ringkasan_pipeline.csv` (71 rows), `11_paritas.csv` (99 rows), `11_evaluasi.csv` (13 status rows). Each implementation step now ends with its own figure: `11_praproses_mask.png` (§4.1, three-state mask and the `valid`/`certain` masks), `11_enhancement.png` (§4.2), `11_indeks.png` (§4.3, indices with the Otsu level drawn on the histogram), `11_segmentasi.png` (§4.4, the four index × method combinations), `11_tepi.png` (§4.5, clean mask plus four edge maps), `11_kontur_deskriptor.png` (§4.6, arcs, FD magnitude spectrum, K = 8/16/32 reconstruction), `11_invariansi.png` (§4.7, FD and chain-code invariance per transform), `11_perubahan_pantai.png` (§4.8), and `11_komparasi.png` (§4.9). The accuracy cells still skip: labels remain unfilled, and the result is still an uncorrected waterline displacement, not an erosion rate.
+
+## 18.10 Not Yet Filled
 
 | Item | Requirement |
 |---|---|
 | IoU, Dice, Precision, Recall, F1, Accuracy for segmentation (Section 8.2) | Point labels in `data/ground_truth/labels_*.geojson`; labels pending |
 | Best fixed threshold from the 2016 sweep | 2016 point labels (or a rasterized mask); pending |
 | Precision, Recall, F1, Mean Boundary Distance, MAE, RMSE for boundaries (Section 8.3) | Point labels, or a manually digitized shoreline; pending |
-| Conclusion on the best index and method (Section 7) | All evaluations above |
-| Interpretation of the 2016–2026 change as erosion or rob | 2016 tide data (unavailable); 2026 prediction only |
+| Final conclusion on the best index and method (Section 7) | The provisional ranking in §18.8 is based on proxy metrics; final ranking requires the accuracy metrics above |
+| LRR | Requires at least three observation periods; with two epochs LRR ≡ EPR and is not reported |
+| Tide correction of the 2016–2026 change | 2016 tide heights unavailable; 2026 prediction only |
+| Interpretation of the change as erosion or rob | Needs tide data and labels; currently reported as waterline displacement only |
+| Multiclass classification (water/land/mangrove) | Out of scope; requires an annotated dataset |
 
 ---
 
 **Project Status:** Acquisition is complete for Sentinel-2 and Landsat.
-Preprocessing and the 04–06 re-run on the cloud-masked 10 m scenes are complete;
-accuracy evaluation awaits the point labels.
+Preprocessing, the 04–06 re-run on the cloud-masked 10 m scenes, the 07–08
+feature-extraction/invariance work, and the 09–10 shoreline-change/comparative
+analysis and the Notebook 11 end-to-end rerun are complete. Accuracy evaluation awaits the point labels; no method
+is claimed superior on accuracy. The remaining work is annotation, then IoU,
+Dice, F1, the best fixed threshold, boundary MBD/MAE/RMSE, and the final
+conclusion.
 
 **Implementation principle:** Each technique will be implemented, visualized, evaluated, and compared. Accuracy values, invariance test results, erosion rates, and final library versions will only be filled in after the experiments are actually performed.

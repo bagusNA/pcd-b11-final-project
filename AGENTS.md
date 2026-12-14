@@ -38,12 +38,15 @@ matching folder and avoid new top-level folders unless there is a clear need.
   detection, metrics. Algorithm logic belongs here; notebooks only orchestrate
   it. A new technique means a reusable module plus a notebook section, not a
   stand-alone root script.
-- `notebooks/` — numbered, self-contained notebooks. Notebooks 02–06 are the
+- `notebooks/` — numbered, self-contained notebooks. Notebooks 02–11 are the
   current pipeline and share the bootstrap cell (auto-install, repo-root
   discovery, `sys.path`); preserve that pattern. Notebook 02 runs first and
-  writes the cloud-masked bands and three-state mask that 03–06 read; never
-  reintroduce the old `pcd.zip` sample as a silent fallback. Notebook 00
-  documents acquisition; notebook 01 is a separate workstream.
+  writes the cloud-masked bands and three-state mask that 03–09 read; Notebook
+  07 writes the arc CSV that 08–09 read; Notebook 10 reads the metric CSVs from
+  02–09; Notebook 11 reruns 02–10 end-to-end and writes only `11_*` (never let
+  it overwrite the staged `02_*`–`10_*` artifacts); never reintroduce the old
+  `pcd.zip` sample as a silent fallback. Notebook 00 documents acquisition;
+  notebook 01 is a separate workstream.
 - `data/` — `raw/` is immutable source imagery (Git LFS, organized by
   sensor/year); `ground_truth/` holds reference masks; `processed/` holds
   regenerable intermediate rasters and is not committed. Never overwrite

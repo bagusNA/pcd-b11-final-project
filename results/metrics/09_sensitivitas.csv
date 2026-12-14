@@ -1,0 +1,28 @@
+Konfigurasi,Saringan,Kelas,Jumlah,Median_nsm_m,P10_nsm_m,P90_nsm_m,Rata2_nsm_m,Median_epr_m_per_tahun,Persen_stabil,Persen_menyusut,Persen_bertambah
+MNDWI Otsu,semua,laut,700,-8.9,-130.1,36.8,-22.7,-0.91,36.7,15.9,47.4
+MNDWI Otsu,semua,kolam,285,0.0,-43.2,35.9,-6.3,0.0,37.2,30.2,32.6
+MNDWI Otsu,semua,semua kelas,985,-7.1,-104.8,36.4,-18.0,-0.72,36.9,20.0,43.1
+MNDWI Otsu,tan <= 50 m,laut,526,-7.1,-83.7,17.2,-18.5,-0.72,46.8,12.0,41.3
+MNDWI Otsu,tan <= 50 m,kolam,238,0.0,-36.7,29.4,-2.0,0.0,42.9,27.7,29.4
+MNDWI Otsu,tan <= 50 m,semua kelas,764,-4.5,-59.5,20.8,-13.4,-0.45,45.5,16.9,37.6
+MNDWI Otsu,tan <= 50 m & dist <= 100 m,laut,470,-7.1,-44.7,12.1,-9.6,-0.72,52.3,11.1,36.6
+MNDWI Otsu,tan <= 50 m & dist <= 100 m,kolam,238,0.0,-36.7,29.4,-2.0,0.0,42.9,27.7,29.4
+MNDWI Otsu,tan <= 50 m & dist <= 100 m,semua kelas,708,-2.4,-41.3,19.4,-7.0,-0.25,49.2,16.7,34.2
+NDWI Otsu,semua,laut,766,-9.7,-110.5,40.6,-20.6,-0.98,30.0,20.5,49.5
+NDWI Otsu,semua,kolam,301,0.0,-30.5,44.7,3.4,0.0,41.2,32.2,26.6
+NDWI Otsu,semua,semua kelas,1067,-6.0,-89.8,42.4,-13.8,-0.61,33.2,23.8,43.0
+NDWI Otsu,tan <= 50 m,laut,579,-8.3,-78.2,24.1,-18.5,-0.84,37.0,17.4,45.6
+NDWI Otsu,tan <= 50 m,kolam,254,0.0,-28.9,38.8,1.9,0.0,46.1,28.7,25.2
+NDWI Otsu,tan <= 50 m,semua kelas,833,-4.0,-62.5,28.3,-12.3,-0.41,39.7,20.9,39.4
+NDWI Otsu,tan <= 50 m & dist <= 100 m,laut,529,-7.1,-50.0,21.4,-10.4,-0.72,40.5,17.4,42.2
+NDWI Otsu,tan <= 50 m & dist <= 100 m,kolam,252,0.0,-29.0,35.3,1.0,0.0,46.4,28.2,25.4
+NDWI Otsu,tan <= 50 m & dist <= 100 m,semua kelas,781,0.0,-47.2,28.0,-6.7,0.0,42.4,20.9,36.7
+MNDWI T=0,semua,laut,497,-13.4,-92.7,20.5,-24.8,-1.36,33.6,14.7,51.7
+MNDWI T=0,semua,kolam,198,-154.2,-1394.3,1007.8,-138.4,-15.62,1.5,44.4,54.0
+MNDWI T=0,semua,semua kelas,695,-13.4,-450.0,176.8,-57.1,-1.36,24.5,23.2,52.4
+MNDWI T=0,tan <= 50 m,laut,396,-8.9,-58.1,15.1,-17.1,-0.91,40.7,13.9,45.5
+MNDWI T=0,tan <= 50 m,kolam,10,-96.2,-806.8,636.0,-1.2,-9.75,0.0,40.0,60.0
+MNDWI T=0,tan <= 50 m,semua kelas,406,-8.9,-66.6,20.0,-16.7,-0.91,39.7,14.5,45.8
+MNDWI T=0,tan <= 50 m & dist <= 100 m,laut,368,-8.3,-40.0,14.1,-10.6,-0.84,43.8,13.6,42.7
+MNDWI T=0,tan <= 50 m & dist <= 100 m,kolam,1,-93.9,-93.9,-93.9,-93.9,-9.52,0.0,0.0,100.0
+MNDWI T=0,tan <= 50 m & dist <= 100 m,semua kelas,369,-8.3,-40.1,14.1,-10.8,-0.84,43.6,13.6,42.8

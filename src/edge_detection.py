@@ -2,7 +2,8 @@
 import cv2
 import numpy as np
 from scipy import ndimage as ndi
-from skimage import filters
+
+from src.segmentation import segment
 
 
 def ellipse(k):
@@ -15,11 +16,8 @@ def make_mask(index_img, valid, method="otsu", fixed_t=0.0, stat_valid=None):
     `stat_valid` = piksel untuk menghitung Otsu (default `valid`); pakai `certain`
     agar ambang tidak bias oleh kelas SCL gelap, tanpa mengecilkan mask.
     """
-    ref = valid if stat_valid is None else stat_valid
-    t = filters.threshold_otsu(index_img[ref]) if method == "otsu" else fixed_t
-    m = np.zeros(index_img.shape, bool)
-    m[valid] = index_img[valid] > t
-    return m
+    mask, _ = segment(index_img, valid, method, fixed_t, stat_valid=stat_valid)
+    return mask
 
 
 def clean_mask(mask, k_open=3, k_close=5):
@@ -28,6 +26,23 @@ def clean_mask(mask, k_open=3, k_close=5):
     opened = cv2.morphologyEx(u, cv2.MORPH_OPEN, ellipse(k_open))
     closed = cv2.morphologyEx(opened, cv2.MORPH_CLOSE, ellipse(k_close))
     return opened.astype(bool), closed.astype(bool)
+
+
+def water_masks(index_img, valid, method="otsu", fixed_t=0.0, stat_valid=None,
+                k_open=3, k_close=5):
+    """Mask air yang siap dipakai untuk geometri: threshold lalu Opening+Closing.
+
+    `stat_valid` hanya dipakai untuk menghitung ambang (pakai `certain`); mask
+    tetap mencakup seluruh `valid` agar badan air tidak berlubang.
+
+    Returns
+    -------
+    tuple
+        `(mask_bersih, threshold)`.
+    """
+    raw, t = segment(index_img, valid, method, fixed_t, stat_valid=stat_valid)
+    _, cleaned = clean_mask(raw, k_open, k_close)
+    return cleaned, t
 
 
 def thin_boundary(mask):

@@ -1,0 +1,72 @@
+Tahap,Aspek,Konfigurasi,Tahun,Nilai,Satuan
+02 Praproses,Valid,SCL 3 status,2016,166559.0,piksel
+02 Praproses,Pasti,tanpa kelas gelap,2016,136262.0,piksel
+02 Praproses,Awan + bayangan,SCL,2016,1.679,%
+02 Praproses,Valid,SCL 3 status,2026,169395.0,piksel
+02 Praproses,Pasti,tanpa kelas gelap,2026,169395.0,piksel
+02 Praproses,Awan + bayangan,SCL,2026,0.005,%
+03 Enhancement,Entropi,Asli,2016,4.6179,bit
+03 Enhancement,Gain tepi,Asli,2016,1.0,×
+03 Enhancement,Entropi,Stretch,2016,7.7354,bit
+03 Enhancement,Gain tepi,Stretch,2016,8.97,×
+03 Enhancement,Entropi,CLAHE,2016,7.8884,bit
+03 Enhancement,Gain tepi,CLAHE,2016,11.22,×
+03 Enhancement,Entropi,Asli,2026,4.7312,bit
+03 Enhancement,Gain tepi,Asli,2026,1.0,×
+03 Enhancement,Entropi,Stretch,2026,7.8275,bit
+03 Enhancement,Gain tepi,Stretch,2026,8.74,×
+03 Enhancement,Entropi,CLAHE,2026,7.8895,bit
+03 Enhancement,Gain tepi,CLAHE,2026,10.17,×
+04 Indeks,Separabilitas,NDWI,2016,0.759,0–1
+04 Indeks,Ambang Otsu,NDWI,2016,0.126,indeks
+04 Indeks,Separabilitas,MNDWI,2016,0.754,0–1
+04 Indeks,Ambang Otsu,MNDWI,2016,0.304,indeks
+04 Indeks,Separabilitas,NDWI,2026,0.837,0–1
+04 Indeks,Ambang Otsu,NDWI,2026,0.193,indeks
+04 Indeks,Separabilitas,MNDWI,2026,0.809,0–1
+04 Indeks,Ambang Otsu,MNDWI,2026,0.421,indeks
+05 Segmentasi,Air fixed,NDWI,2016,72.1,%
+05 Segmentasi,Air otsu,NDWI,2016,64.2,%
+05 Segmentasi,Air fixed,MNDWI,2016,79.4,%
+05 Segmentasi,Air otsu,MNDWI,2016,62.7,%
+05 Segmentasi,Air fixed,NDWI,2026,77.3,%
+05 Segmentasi,Air otsu,NDWI,2026,72.2,%
+05 Segmentasi,Air fixed,MNDWI,2026,86.8,%
+05 Segmentasi,Air otsu,MNDWI,2026,72.6,%
+06 Tepi,Komponen kecil,Morph. Gradient,2016,17.0,komponen
+06 Tepi,Komponen kecil,Batas tipis dari mask,2016,33.0,komponen
+06 Tepi,Komponen kecil,Canny pada mask,2016,28.0,komponen
+06 Tepi,Komponen kecil,Canny pada citra indeks,2016,483.0,komponen
+06 Tepi,Komponen kecil,Morph. Gradient,2026,7.0,komponen
+06 Tepi,Komponen kecil,Batas tipis dari mask,2026,18.0,komponen
+06 Tepi,Komponen kecil,Canny pada mask,2026,16.0,komponen
+06 Tepi,Komponen kecil,Canny pada citra indeks,2026,328.0,komponen
+07 Kontur,Jumlah busur,terbuka,2016,21.0,busur
+07 Kontur,Total panjang,terbuka,2016,51.51,km
+07 Descriptor,Median RMSE K=32,terbuka,2016,3.89,m
+07 Kontur,Jumlah busur,tertutup,2016,5.0,busur
+07 Kontur,Total panjang,tertutup,2016,8.19,km
+07 Descriptor,Median RMSE K=32,tertutup,2016,0.92,m
+07 Kontur,Jumlah busur,terbuka,2026,10.0,busur
+07 Kontur,Total panjang,terbuka,2026,33.82,km
+07 Descriptor,Median RMSE K=32,terbuka,2026,3.16,m
+07 Kontur,Jumlah busur,tertutup,2026,11.0,busur
+07 Kontur,Total panjang,tertutup,2026,27.67,km
+07 Descriptor,Median RMSE K=32,tertutup,2026,1.23,m
+08 Invariansi,Median FD relatif,Balik arah,2016+2026,6.176e-15,relatif
+08 Invariansi,Median FD relatif,Geser titik awal 25%,2016+2026,2.831e-05,relatif
+08 Invariansi,Median FD relatif,Rotasi 30°,2016+2026,1.731e-14,relatif
+08 Invariansi,Median FD relatif,Rotasi 90°,2016+2026,9.421e-15,relatif
+08 Invariansi,Median FD relatif,Skala 0.5×,2016+2026,1.797e-14,relatif
+08 Invariansi,Median FD relatif,Skala 2×,2016+2026,8.99e-15,relatif
+08 Invariansi,Median FD relatif,"Translasi (+50,+30)",2016+2026,4.073e-15,relatif
+09 Perubahan,Median NSM,semua | laut,2016→2026,-8.9,m
+09 Perubahan,Median NSM,semua | kolam,2016→2026,0.0,m
+09 Perubahan,Median NSM,semua | semua kelas,2016→2026,-7.1,m
+09 Perubahan,Median NSM,tan <= 50 m | laut,2016→2026,-7.1,m
+09 Perubahan,Median NSM,tan <= 50 m | kolam,2016→2026,0.0,m
+09 Perubahan,Median NSM,tan <= 50 m | semua kelas,2016→2026,-4.5,m
+09 Perubahan,Median NSM,tan <= 50 m & dist <= 100 m | laut,2016→2026,-7.1,m
+09 Perubahan,Median NSM,tan <= 50 m & dist <= 100 m | kolam,2016→2026,0.0,m
+09 Perubahan,Median NSM,tan <= 50 m & dist <= 100 m | semua kelas,2016→2026,-2.4,m
+09 Perubahan,Net luas,air 2016 → 2026,2016→2026,1.607,km²

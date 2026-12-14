@@ -1,0 +1,100 @@
+Tahap,Metrik,Pipeline,Acuan,Selisih,Status
+02,Valid 2016-08-12,166559.0,166559.0,0.0,OK
+02,Valid 2026-06-26,169395.0,169395.0,0.0,OK
+02,Pasti 2016-08-12,136262.0,136262.0,0.0,OK
+02,Pasti 2026-06-26,169395.0,169395.0,0.0,OK
+02,Awan % 2016-08-12,0.22,0.22,0.0,OK
+02,Awan % 2026-06-26,0.005,0.005,0.0,OK
+02,Luas raster km2 2016-08-12,16.946679702357805,16.947,-0.0003202976421938786,OK
+02,Luas raster km2 2026-06-26,16.946679702357805,16.947,-0.0003202976421938786,OK
+03,Entropi 2016 Asli,4.6179,4.6179,0.0,OK
+03,Entropi 2016 Stretch,7.7354,7.7354,0.0,OK
+03,Entropi 2016 CLAHE,7.8884,7.8884,0.0,OK
+03,Entropi 2026 Asli,4.7312,4.7312,0.0,OK
+03,Entropi 2026 Stretch,7.8275,7.8275,0.0,OK
+03,Entropi 2026 CLAHE,7.8895,7.8895,0.0,OK
+03,Gain 2016 Asli,1.0,1.0,0.0,OK
+03,Gain 2016 Stretch,8.97,8.97,0.0,OK
+03,Gain 2016 CLAHE,11.22,11.22,0.0,OK
+03,Gain 2026 Asli,1.0,1.0,0.0,OK
+03,Gain 2026 Stretch,8.74,8.74,0.0,OK
+03,Gain 2026 CLAHE,10.17,10.17,0.0,OK
+04,Separabilitas 2016 NDWI,0.759,0.759,0.0,OK
+04,Separabilitas 2016 MNDWI,0.754,0.754,0.0,OK
+04,Separabilitas 2026 NDWI,0.837,0.837,0.0,OK
+04,Separabilitas 2026 MNDWI,0.809,0.809,0.0,OK
+04,Otsu 2016 NDWI,0.126,0.126,0.0,OK
+04,Otsu 2016 MNDWI,0.304,0.304,0.0,OK
+04,Otsu 2026 NDWI,0.193,0.193,0.0,OK
+04,Otsu 2026 MNDWI,0.421,0.421,0.0,OK
+05,Air % 2016 NDWI fixed,72.1,72.1,0.0,OK
+05,Air % 2016 NDWI otsu,64.2,64.2,0.0,OK
+05,Air % 2016 MNDWI fixed,79.4,79.4,0.0,OK
+05,Air % 2016 MNDWI otsu,62.7,62.7,0.0,OK
+05,Air % 2026 NDWI fixed,77.3,77.3,0.0,OK
+05,Air % 2026 NDWI otsu,72.2,72.2,0.0,OK
+05,Air % 2026 MNDWI fixed,86.8,86.8,0.0,OK
+05,Air % 2026 MNDWI otsu,72.6,72.6,0.0,OK
+05,Luas 2016 NDWI fixed,12.006,12.006,0.0,OK
+05,Luas 2016 NDWI otsu,10.699,10.699,0.0,OK
+05,Luas 2016 MNDWI fixed,13.229,13.229,0.0,OK
+05,Luas 2016 MNDWI otsu,10.45,10.45,0.0,OK
+05,Luas 2026 NDWI fixed,13.101,13.101,0.0,OK
+05,Luas 2026 NDWI otsu,12.239,12.239,0.0,OK
+05,Luas 2026 MNDWI fixed,14.701,14.701,0.0,OK
+05,Luas 2026 MNDWI otsu,12.307,12.307,0.0,OK
+06,Komponen kecil 2016 Morph. Gradient,17.0,17.0,0.0,OK
+06,Komponen kecil 2016 Batas tipis dari mask,33.0,33.0,0.0,OK
+06,Komponen kecil 2016 Canny pada mask,28.0,28.0,0.0,OK
+06,Komponen kecil 2016 Canny pada citra indeks,483.0,483.0,0.0,OK
+06,Komponen kecil 2026 Morph. Gradient,7.0,7.0,0.0,OK
+06,Komponen kecil 2026 Batas tipis dari mask,18.0,18.0,0.0,OK
+06,Komponen kecil 2026 Canny pada mask,16.0,16.0,0.0,OK
+06,Komponen kecil 2026 Canny pada citra indeks,328.0,328.0,0.0,OK
+06,Piksel tepi 2016 Morph. Gradient,11605.0,11605.0,0.0,OK
+06,Piksel tepi 2016 Batas tipis dari mask,5860.0,5860.0,0.0,OK
+06,Piksel tepi 2016 Canny pada mask,7745.0,7745.0,0.0,OK
+06,Piksel tepi 2016 Canny pada citra indeks,22429.0,22429.0,0.0,OK
+06,Piksel tepi 2026 Morph. Gradient,11855.0,11855.0,0.0,OK
+06,Piksel tepi 2026 Batas tipis dari mask,5946.0,5946.0,0.0,OK
+06,Piksel tepi 2026 Canny pada mask,7719.0,7719.0,0.0,OK
+06,Piksel tepi 2026 Canny pada citra indeks,15234.0,15234.0,0.0,OK
+07,Busur 2016 False,21.0,21.0,0.0,OK
+07,Busur 2016 True,5.0,5.0,0.0,OK
+07,Busur 2026 False,10.0,10.0,0.0,OK
+07,Busur 2026 True,11.0,11.0,0.0,OK
+07,Panjang 2016 False,51.51,51.51,0.0,OK
+07,Panjang 2016 True,8.19,8.19,0.0,OK
+07,Panjang 2026 False,33.82,33.82,0.0,OK
+07,Panjang 2026 True,27.67,27.67,0.0,OK
+07,RMSE32 2016 False,3.89,3.89,0.0,OK
+07,RMSE32 2016 True,0.92,0.92,0.0,OK
+07,RMSE32 2026 False,3.16,3.16,0.0,OK
+07,RMSE32 2026 True,1.23,1.23,0.0,OK
+08,FD Balik arah False,6.1761998314205765e-15,6.1761998314205765e-15,0.0,OK
+08,FD Geser titik awal 25% True,2.8307872406797975e-05,2.8307872406797975e-05,0.0,OK
+08,FD Rotasi 30° False,1.3777893935422418e-14,1.3777893935422418e-14,0.0,OK
+08,FD Rotasi 30° True,2.015417991881922e-14,2.015417991881922e-14,0.0,OK
+08,FD Rotasi 90° False,6.143785985155481e-15,6.143785985155481e-15,0.0,OK
+08,FD Rotasi 90° True,1.5047398347839896e-14,1.5047398347839896e-14,0.0,OK
+08,FD Skala 0.5× False,1.7034847513736096e-14,1.7034847513736096e-14,0.0,OK
+08,FD Skala 0.5× True,2.4950211537781136e-14,2.4950211537781136e-14,0.0,OK
+08,FD Skala 2× False,7.370849997607026e-15,7.370849997607026e-15,0.0,OK
+08,FD Skala 2× True,1.224425953079775e-14,1.224425953079775e-14,0.0,OK
+08,"FD Translasi (+50,+30) False",3.1449112690336184e-15,3.1449112690336184e-15,0.0,OK
+08,"FD Translasi (+50,+30) True",4.817747963554751e-15,4.817747963554751e-15,0.0,OK
+09,NSM semua laut,-8.9,-8.9,0.0,OK
+09,NSM semua kolam,0.0,0.0,0.0,OK
+09,NSM semua semua kelas,-7.1,-7.1,0.0,OK
+09,NSM tan <= 50 m laut,-7.1,-7.1,0.0,OK
+09,NSM tan <= 50 m kolam,0.0,0.0,0.0,OK
+09,NSM tan <= 50 m semua kelas,-4.5,-4.5,0.0,OK
+09,NSM tan <= 50 m & dist <= 100 m laut,-7.1,-7.1,0.0,OK
+09,NSM tan <= 50 m & dist <= 100 m kolam,0.0,0.0,0.0,OK
+09,NSM tan <= 50 m & dist <= 100 m semua kelas,-2.4,-2.4,0.0,OK
+09,Net luas km2,1.607,1.607,0.0,OK
+09,Laut km2 2016,8.93,8.93,0.0,OK
+09,Laut km2 2026,10.51,10.51,0.0,OK
+09,NSM sensitivitas MNDWI Otsu laut tan <= 50 m,-7.1,-7.1,0.0,OK
+09,NSM sensitivitas NDWI Otsu laut tan <= 50 m,-8.3,-8.3,0.0,OK
+09,NSM sensitivitas MNDWI T=0 laut tan <= 50 m,-8.9,-8.9,0.0,OK

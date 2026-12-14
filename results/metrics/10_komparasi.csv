@@ -1,0 +1,136 @@
+Tahap,Aspek,Konfigurasi,Tahun,Nilai,Satuan
+Praproses,Entropi,Asli,2016,4.6179,bit
+Praproses,Gain tepi,Asli,2016,1.0,×
+Praproses,Entropi,Stretch,2016,7.7354,bit
+Praproses,Gain tepi,Stretch,2016,8.97,×
+Praproses,Entropi,CLAHE,2016,7.8884,bit
+Praproses,Gain tepi,CLAHE,2016,11.22,×
+Praproses,Entropi,Asli,2026,4.7312,bit
+Praproses,Gain tepi,Asli,2026,1.0,×
+Praproses,Entropi,Stretch,2026,7.8275,bit
+Praproses,Gain tepi,Stretch,2026,8.74,×
+Praproses,Entropi,CLAHE,2026,7.8895,bit
+Praproses,Gain tepi,CLAHE,2026,10.17,×
+Indeks,Separabilitas,NDWI,2016,0.759,0–1
+Indeks,Ambang Otsu,NDWI,2016,0.126,indeks
+Indeks,Separabilitas,MNDWI,2016,0.754,0–1
+Indeks,Ambang Otsu,MNDWI,2016,0.304,indeks
+Indeks,Separabilitas,NDWI,2026,0.837,0–1
+Indeks,Ambang Otsu,NDWI,2026,0.193,indeks
+Indeks,Separabilitas,MNDWI,2026,0.809,0–1
+Indeks,Ambang Otsu,MNDWI,2026,0.421,indeks
+Ambang,Persen air (fixed),NDWI,2016,72.1,%
+Ambang,Luas air (fixed),NDWI,2016,12.006,km²
+Ambang,Persen air (otsu),NDWI,2016,64.2,%
+Ambang,Luas air (otsu),NDWI,2016,10.699,km²
+Ambang,Persen air (fixed),MNDWI,2016,79.4,%
+Ambang,Luas air (fixed),MNDWI,2016,13.229,km²
+Ambang,Persen air (otsu),MNDWI,2016,62.7,%
+Ambang,Luas air (otsu),MNDWI,2016,10.45,km²
+Ambang,Persen air (fixed),NDWI,2026,77.3,%
+Ambang,Luas air (fixed),NDWI,2026,13.101,km²
+Ambang,Persen air (otsu),NDWI,2026,72.2,%
+Ambang,Luas air (otsu),NDWI,2026,12.239,km²
+Ambang,Persen air (fixed),MNDWI,2026,86.8,%
+Ambang,Luas air (fixed),MNDWI,2026,14.701,km²
+Ambang,Persen air (otsu),MNDWI,2026,72.6,%
+Ambang,Luas air (otsu),MNDWI,2026,12.307,km²
+Tepi,Piksel tepi,Morph. Gradient,2016,11605.0,px
+Tepi,Komponen kecil,Morph. Gradient,2016,17.0,komponen
+Tepi,Piksel tepi,Batas tipis dari mask,2016,5860.0,px
+Tepi,Komponen kecil,Batas tipis dari mask,2016,33.0,komponen
+Tepi,Piksel tepi,Canny pada mask,2016,7745.0,px
+Tepi,Komponen kecil,Canny pada mask,2016,28.0,komponen
+Tepi,Piksel tepi,Canny pada citra indeks,2016,22429.0,px
+Tepi,Komponen kecil,Canny pada citra indeks,2016,483.0,komponen
+Tepi,Piksel tepi,Morph. Gradient,2026,11855.0,px
+Tepi,Komponen kecil,Morph. Gradient,2026,7.0,komponen
+Tepi,Piksel tepi,Batas tipis dari mask,2026,5946.0,px
+Tepi,Komponen kecil,Batas tipis dari mask,2026,18.0,komponen
+Tepi,Piksel tepi,Canny pada mask,2026,7719.0,px
+Tepi,Komponen kecil,Canny pada mask,2026,16.0,komponen
+Tepi,Piksel tepi,Canny pada citra indeks,2026,15234.0,px
+Tepi,Komponen kecil,Canny pada citra indeks,2026,328.0,komponen
+Deskriptor,Median entropi,terbuka,2016,2.55,bit
+Deskriptor,Total panjang busur,terbuka,2016,51.51,km
+Deskriptor,Median entropi,tertutup,2016,2.8,bit
+Deskriptor,Total panjang busur,tertutup,2016,8.19,km
+Deskriptor,Median entropi,terbuka,2026,2.72,bit
+Deskriptor,Total panjang busur,terbuka,2026,33.82,km
+Deskriptor,Median entropi,tertutup,2026,2.86,bit
+Deskriptor,Total panjang busur,tertutup,2026,27.67,km
+Deskriptor,Median RMSE K=32,terbuka,2016,12.35,m
+Deskriptor,Median RMSE K=32,terbuka,2016,15.81,m
+Deskriptor,Median RMSE K=32,terbuka,2016,16.47,m
+Deskriptor,Median RMSE K=32,terbuka,2016,4.92,m
+Deskriptor,Median RMSE K=32,terbuka,2016,8.61,m
+Deskriptor,Median RMSE K=32,terbuka,2016,9.2,m
+Deskriptor,Median RMSE K=32,terbuka,2016,6.26,m
+Deskriptor,Median RMSE K=32,terbuka,2016,5.08,m
+Deskriptor,Median RMSE K=32,tertutup,2016,1.3,m
+Deskriptor,Median RMSE K=32,terbuka,2016,4.45,m
+Deskriptor,Median RMSE K=32,terbuka,2016,4.14,m
+Deskriptor,Median RMSE K=32,tertutup,2016,1.2,m
+Deskriptor,Median RMSE K=32,terbuka,2016,3.89,m
+Deskriptor,Median RMSE K=32,tertutup,2016,0.92,m
+Deskriptor,Median RMSE K=32,terbuka,2016,2.02,m
+Deskriptor,Median RMSE K=32,tertutup,2016,0.83,m
+Deskriptor,Median RMSE K=32,terbuka,2016,2.04,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.8,m
+Deskriptor,Median RMSE K=32,tertutup,2016,0.64,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.64,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.93,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.73,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.62,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.59,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.3,m
+Deskriptor,Median RMSE K=32,terbuka,2016,1.16,m
+Deskriptor,Median RMSE K=32,tertutup,2026,8.74,m
+Deskriptor,Median RMSE K=32,terbuka,2026,11.31,m
+Deskriptor,Median RMSE K=32,terbuka,2026,14.53,m
+Deskriptor,Median RMSE K=32,terbuka,2026,16.27,m
+Deskriptor,Median RMSE K=32,terbuka,2026,16.2,m
+Deskriptor,Median RMSE K=32,tertutup,2026,2.45,m
+Deskriptor,Median RMSE K=32,tertutup,2026,1.78,m
+Deskriptor,Median RMSE K=32,tertutup,2026,1.49,m
+Deskriptor,Median RMSE K=32,tertutup,2026,1.23,m
+Deskriptor,Median RMSE K=32,tertutup,2026,1.33,m
+Deskriptor,Median RMSE K=32,terbuka,2026,3.94,m
+Deskriptor,Median RMSE K=32,tertutup,2026,1.01,m
+Deskriptor,Median RMSE K=32,terbuka,2026,1.86,m
+Deskriptor,Median RMSE K=32,tertutup,2026,0.95,m
+Deskriptor,Median RMSE K=32,terbuka,2026,2.37,m
+Deskriptor,Median RMSE K=32,tertutup,2026,0.87,m
+Deskriptor,Median RMSE K=32,tertutup,2026,0.65,m
+Deskriptor,Median RMSE K=32,terbuka,2026,1.4,m
+Deskriptor,Median RMSE K=32,terbuka,2026,1.83,m
+Deskriptor,Median RMSE K=32,tertutup,2026,0.55,m
+Deskriptor,Median RMSE K=32,terbuka,2026,1.2,m
+Invariansi,FD relatif,Balik arah (terbuka),2016+2026,6.176e-15,relatif
+Invariansi,Chain identik,Balik arah (terbuka),2016+2026,100.0,%
+Invariansi,FD relatif,Geser titik awal 25% (tertutup),2016+2026,2.831e-05,relatif
+Invariansi,Chain identik,Geser titik awal 25% (tertutup),2016+2026,100.0,%
+Invariansi,FD relatif,Rotasi 30° (terbuka),2016+2026,1.378e-14,relatif
+Invariansi,FD relatif,Rotasi 30° (tertutup),2016+2026,2.015e-14,relatif
+Invariansi,FD relatif,Rotasi 90° (terbuka),2016+2026,6.144e-15,relatif
+Invariansi,Chain identik,Rotasi 90° (terbuka),2016+2026,100.0,%
+Invariansi,FD relatif,Rotasi 90° (tertutup),2016+2026,1.505e-14,relatif
+Invariansi,Chain identik,Rotasi 90° (tertutup),2016+2026,100.0,%
+Invariansi,FD relatif,Skala 0.5× (terbuka),2016+2026,1.703e-14,relatif
+Invariansi,Chain identik,Skala 0.5× (terbuka),2016+2026,100.0,%
+Invariansi,FD relatif,Skala 0.5× (tertutup),2016+2026,2.495e-14,relatif
+Invariansi,Chain identik,Skala 0.5× (tertutup),2016+2026,100.0,%
+Invariansi,FD relatif,Skala 2× (terbuka),2016+2026,7.371e-15,relatif
+Invariansi,Chain identik,Skala 2× (terbuka),2016+2026,100.0,%
+Invariansi,FD relatif,Skala 2× (tertutup),2016+2026,1.224e-14,relatif
+Invariansi,Chain identik,Skala 2× (tertutup),2016+2026,100.0,%
+Invariansi,FD relatif,"Translasi (+50,+30) (terbuka)",2016+2026,3.145e-15,relatif
+Invariansi,Chain identik,"Translasi (+50,+30) (terbuka)",2016+2026,100.0,%
+Invariansi,FD relatif,"Translasi (+50,+30) (tertutup)",2016+2026,4.818e-15,relatif
+Invariansi,Chain identik,"Translasi (+50,+30) (tertutup)",2016+2026,100.0,%
+Perubahan,Median NSM,MNDWI Otsu,2016→2026,-7.1,m
+Perubahan,Median EPR,MNDWI Otsu,2016→2026,-0.72,m/tahun
+Perubahan,Median NSM,NDWI Otsu,2016→2026,-8.3,m
+Perubahan,Median EPR,NDWI Otsu,2016→2026,-0.84,m/tahun
+Perubahan,Median NSM,MNDWI T=0,2016→2026,-8.9,m
+Perubahan,Median EPR,MNDWI T=0,2016→2026,-0.91,m/tahun

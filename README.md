@@ -27,9 +27,18 @@ Theme 8 brief on coastal abrasion and tidal flooding (*rob*).
   `data/ground_truth/README.md`.
 - Tide is partial: 2026 prediction only, 2016 unavailable. The 2016–2026
   difference is a **waterline displacement, not tide-corrected erosion**.
-- Preprocessing (Notebook 02) and enhancement (Notebook 03) are implemented.
-  Notebooks 03–06 read the cloud-masked `data/processed/sentinel2/<date>/`
-  bands, so run Notebook 02 first.
+- Preprocessing (Notebook 02), enhancement (Notebook 03), water indices
+  (04), segmentation (05), and edge detection (06) are implemented.
+  Notebooks 03–08 read the cloud-masked
+  `data/processed/sentinel2/<date>/` bands, so run Notebook 02 first.
+- Feature extraction (07: contour, chain code, Fourier descriptor), invariance
+  testing (08), shoreline change (09: overlay, transects, NSM/EPR), and the
+  comparative analysis (10) are implemented. The 2016–2026 result is a
+  waterline displacement (median ≈ 7 m landward, not tide-corrected), not an
+  erosion rate; the method ranking is provisional until labels are filled.
+- Notebook 11 reruns the whole pipeline end-to-end from the clipped 10 m bands
+  and passes 99/99 parity checks against the staged metrics (02–09). It writes
+  only `11_*` outputs and does not replace the detailed notebooks.
 
 ## Repository layout
 
@@ -41,9 +50,9 @@ data/
   ground_truth/   label points, CSV, QGIS instructions
 qgis/             QGIS project + false-color VRTs
 scripts/          acquisition, clipping, tables, labels, previews
-notebooks/        pipeline notebooks (02–06) + dataset/acquisition notebook
+notebooks/        pipeline notebooks (02–11) + dataset/acquisition notebook
 results/          figures/ and metrics/ (PNG via Git LFS)
-src/              reusable functions (preprocessing, enhancement, indices, segmentation, edges, evaluation)
+src/              reusable functions (preprocessing, enhancement, indices, segmentation, edges, contours, descriptors, shoreline analysis, evaluation)
 docs/             PROJECT.md, acquisition checklist, briefs
 ```
 
@@ -81,6 +90,20 @@ Analysis pipeline, in order:
 3. `notebooks/04_water_index.ipynb` — NDWI and MNDWI.
 4. `notebooks/05_segmentation.ipynb` — fixed and Otsu thresholds.
 5. `notebooks/06_edge_detection.ipynb` — morphology, Canny, candidate contours.
+6. `notebooks/07_feature_extraction.ipynb` — all water–land boundary arcs,
+   Freeman chain code, and Fourier descriptor → writes
+   `data/processed/contours/shoreline_arcs_<year>.csv`.
+7. `notebooks/08_invariance_testing.ipynb` — translation, rotation, scale,
+   endpoint, and start-point tests for both descriptors.
+8. `notebooks/09_shoreline_change.ipynb` — sea/pond components, 50 m transects,
+   NSM/EPR (2016 anchors, 2026 targets), area change, and configuration
+   sensitivity → `results/metrics/09_*.csv`, `results/maps/09_*.png`.
+9. `notebooks/10_comparative_analysis.ipynb` — comparison of all stages from
+   the metric CSVs, evaluation status, and provisional conclusion →
+   `results/metrics/10_*.csv`, `results/figures/10_*.png`.
+10. `notebooks/11_full_pipeline.ipynb` — end-to-end rerun from `*_10m.tif` +
+    SCL; writes `results/metrics/11_*.csv` and six summary figures, plus a
+    99-row parity table against 02–09.
 
 Raw imagery and exported PNGs use Git LFS. Do not commit `data/processed/`.
 

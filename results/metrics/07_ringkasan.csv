@@ -1,0 +1,5 @@
+Tahun,closed,Jumlah_busur,Total_panjang_km,Median_panjang_m,Median_kelurusan,Median_entropi,Median_rmse32_m
+2016,False,21,51.51,1844.1,0.35,2.55,3.89
+2016,True,5,8.19,1777.6,,2.8,0.92
+2026,False,10,33.82,1802.9,0.23,2.72,3.16
+2026,True,11,27.67,2228.4,,2.86,1.23
