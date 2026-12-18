@@ -10,8 +10,9 @@ Theme 8 brief on coastal abrasion and tidal flooding (*rob*).
 ## Data
 
 - **Sentinel-2 L2A:** four approved scenes, primary + backup per epoch
-  (2016-08-12 + 2016-09-01; 2026-06-26 + 2026-06-11), five bands per scene
-  (B03, B04, B08, B11, SCL), 10 m, EPSG:32749.
+  (2016-08-12 + 2016-09-01; 2026-06-26 + 2026-06-11), six bands per scene
+  (B02, B03, B04, B08, B11, SCL), 10 m, EPSG:32749. B02 is for true-color
+  visualization only; 2016 B02 is Planetary Computer baseline N0212.)
 - **Landsat 8/9 Collection 2 L2:** L8 2016-08-19 and L9 2026-06-20, 30 m,
   EPSG:32749, bands SR_B3, SR_B5, SR_B6, QA_PIXEL.
 - **AOI:** `data/aoi/timbulsloko.geojson`, one polygon, 16.947 km².
@@ -36,9 +37,8 @@ Theme 8 brief on coastal abrasion and tidal flooding (*rob*).
   comparative analysis (10) are implemented. The 2016–2026 result is a
   waterline displacement (median ≈ 7 m landward, not tide-corrected), not an
   erosion rate; the method ranking is provisional until labels are filled.
-- Notebook 11 reruns the whole pipeline end-to-end from the clipped 10 m bands
-  and passes 99/99 parity checks against the staged metrics (02–09). It writes
-  only `11_*` outputs and does not replace the detailed notebooks.
+- Notebook 11 reruns the whole pipeline end-to-end from the clipped 10 m bands.
+  It writes only `11_*` outputs and does not replace the detailed notebooks.
 
 ## Repository layout
 
@@ -102,8 +102,7 @@ Analysis pipeline, in order:
    the metric CSVs, evaluation status, and provisional conclusion →
    `results/metrics/10_*.csv`, `results/figures/10_*.png`.
 10. `notebooks/11_full_pipeline.ipynb` — end-to-end rerun from `*_10m.tif` +
-    SCL; writes `results/metrics/11_*.csv` and six summary figures, plus a
-    99-row parity table against 02–09.
+    SCL; writes `results/metrics/11_*.csv` and summary figures.
 
 Raw imagery and exported PNGs use Git LFS. Do not commit `data/processed/`.
 

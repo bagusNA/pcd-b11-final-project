@@ -4,7 +4,7 @@
 **Course:** Digital Image Processing
 **Project Category:** Remote Sensing Image Analysis
 **Study Area:** Timbulsloko Village, Demak Regency, Central Java, Indonesia
-**Status:** Acquisition is complete: four Sentinel-2 scenes, two Landsat scenes, AOI, scene table, and point-label setup. Preprocessing is implemented (cloud/shadow masking, registration–crop check, contrast enhancement); notebooks 04–06 run on the cloud-masked 10 m scenes; notebooks 07–08 implement contour extraction, chain code, Fourier descriptor, and invariance testing; notebooks 09–10 implement waterline change (transects, NSM, EPR) and the comparative analysis with a provisional conclusion, and notebook 11 reruns the whole pipeline end-to-end with a 99/99 parity check against the staged metrics. Labels are prepared but not yet filled, so accuracy metrics are still pending (see Section 18). The remaining work is annotation (point labels or GT masks), not new processing stages.
+**Status:** Acquisition is complete: four Sentinel-2 scenes, two Landsat scenes, AOI, scene table, and point-label setup. Preprocessing is implemented (cloud/shadow masking, registration–crop check, contrast enhancement); notebooks 04–06 run on the cloud-masked 10 m scenes; notebooks 07–08 implement contour extraction, chain code, Fourier descriptor, and invariance testing; notebooks 09–10 implement waterline change (transects, NSM, EPR) and the comparative analysis with a provisional conclusion, and notebook 11 reruns the whole pipeline end-to-end and writes only `11_*` outputs. Labels are prepared but not yet filled, so accuracy metrics are still pending (see Section 18). The remaining work is annotation (point labels or GT masks), not new processing stages.
 
 ---
 
@@ -84,7 +84,7 @@ Two main image sources are used:
 | Dataset | Spatial Resolution | Bands Used | Purpose |
 |---|---|---|---|
 | Landsat 8/9 Collection 2 Level-2 | 30 meters | Green, NIR, SWIR1 | Multitemporal shoreline analysis |
-| Sentinel-2 Level-2A | Green and NIR 10 meters; SWIR1 20 meters | B3, B8, B11 | Shoreline extraction with higher spatial detail |
+| Sentinel-2 Level-2A | Green, Blue, Red, NIR 10 meters; SWIR1 20 meters | B03, B08, B11 (indices); B02, B04 (visualization) | Shoreline extraction with higher spatial detail |
 
 Bands used for index calculation:
 
@@ -94,8 +94,10 @@ Bands used for index calculation:
 - SWIR1: Band 6 (`SR_B6`)
 
 **Sentinel-2:**
-- Green: Band 3 (`B3`)
-- NIR: Band 8 (`B8`)
+- Blue: Band 2 (`B02`, true-color visualization only; fetched via `scripts/fetch_b02.py`)
+- Green: Band 3 (`B03`)
+- Red: Band 4 (`B04`, false/true-color visualization only)
+- NIR: Band 8 (`B08`)
 - SWIR1: Band 11 (`B11`)
 
 Google Earth Engine data collections:
@@ -124,7 +126,7 @@ kept only as a comparison sample.
 | Sentinel-2 primary | 2016-08-12 02:59 UTC | 2026-06-26 02:35 UTC |
 | Sentinel-2 backup | 2016-09-01 02:59 UTC | 2026-06-11 02:35 UTC |
 | Sensor / level | Sentinel-2A L2A | Sentinel-2B / 2C L2A |
-| Bands | B03, B04, B08, B11, SCL | same |
+| Bands | B02, B03, B04, B08, B11, SCL | same |
 | Processed grid | 569 × 576 px, EPSG:32749, 10 m | same |
 | AOI cloud (primary / backup) | 0.22% / 0.23% | 0.005% / 0.005% |
 | Landsat cross-check | L8 2016-08-19, 30 m | L9 2026-06-20, 30 m |
@@ -140,9 +142,11 @@ Data usage notes:
 1. The approved exports are in `data/raw/sentinel2/<year>/<date>/`; the flat
    files directly under `data/raw/sentinel2/<year>/` are the old `pcd.zip`
    sample and must not be used as the primary analysis input.
-2. Processed scenes are in `data/processed/sentinel2/<date>/`; all five bands
+2. Processed scenes are in `data/processed/sentinel2/<date>/`; all six bands
    share a 10 m EPSG:32749 grid. B11 and SCL are native 20 m and were resampled
    to 10 m (B11 by the Browser export, SCL nearest-neighbour during clipping).
+   B02 is also native 10 m and is used only for true-color visualization, not
+   for NDWI/MNDWI.
 3. Nodata pixels (0) must be excluded from histograms, Otsu threshold
    determination, edge extraction, and all evaluation metrics. Image borders
    are not shoreline.
@@ -150,7 +154,8 @@ Data usage notes:
    The Browser Analytical export only provided a colorized SCL map, so the raw
    SCL was fetched from Planetary Computer (same ESA L2A product); the 2016 SCL
    is baseline N0212 while the CDSE reflectance is N0500, with <0.25% AOI cloud
-   in both 2016 scenes.
+   in both 2016 scenes. B02 was fetched the same way: 2026 B02 matches CDSE
+   baseline N0512, while 2016 B02 is N0212 (caveat only for visualization).
 5. Two dates per epoch allow water persistence: `water_all_2026` (water in both
    2026 dates) vs `water_any_2026` (water in either), to separate candidate
    permanent loss from temporary rob/tide. The 2016 backup supports the same
@@ -922,7 +927,7 @@ The notebook structure follows the order of work and outputs required by the lec
 | 09 | Shoreline Change | Overlay, transects, and change calculation |
 | 10 | Comparative Analysis | Comparison of all techniques, evaluation, and conclusion |
 
-**Implementation note:** Notebooks 02–11 are the current pipeline and are run in order: `notebooks/02_preprocessing.ipynb` (cloud/shadow masking from SCL, registration and AOI crop check) → `notebooks/03_image_enhancement.ipynb` (histogram stretching and CLAHE, visualization only) → `notebooks/04_water_index.ipynb` → `notebooks/05_segmentation.ipynb` → `notebooks/06_edge_detection.ipynb` → `notebooks/07_feature_extraction.ipynb` → `notebooks/08_invariance_testing.ipynb` → `notebooks/09_shoreline_change.ipynb` → `notebooks/10_comparative_analysis.ipynb`. Notebook 11 (`11_full_pipeline.ipynb`) is the end-to-end rerun: it starts from the clipped 10 m bands (`*_10m.tif`) + SCL, repeats 02–10 in one file, and writes only `11_*` outputs with a parity table against 02–09. Notebook 02 writes the cloud-masked bands, so 03–06 can then run independently; Notebook 07 re-extracts ordered shoreline arcs from the clean mask and writes the arc CSV; Notebook 08 reads that CSV; Notebook 09 reads the arc CSV and the masks to build sea/pond components, 50 m transects, NSM/EPR, area change, and sensitivity; Notebook 10 reads the metric CSVs from 02–09 and writes the comparison and evaluation tables. The functions used are in `src/preprocessing.py`, `src/enhancement.py`, `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, `src/contour_extraction.py`, `src/shape_descriptor.py`, `src/shoreline_analysis.py`, and `src/evaluation.py`. Imagery is read from `data/processed/sentinel2/<date>/<date>_<band>_masked_10m.tif`, ground truth masks from `data/ground_truth/masks/`, processed outputs are written to `data/processed/` (cloud_mask, enhanced, ndwi, mndwi, segmentation, edges, contours), and figures, maps, and tables to `results/figures`, `results/maps`, and `results/metrics`. Notebook 00 documents acquisition; notebook 01 is handled separately by Fauzan.
+**Implementation note:** Notebooks 02–11 are the current pipeline and are run in order: `notebooks/02_preprocessing.ipynb` (cloud/shadow masking from SCL, registration and AOI crop check) → `notebooks/03_image_enhancement.ipynb` (histogram stretching and CLAHE, visualization only) → `notebooks/04_water_index.ipynb` → `notebooks/05_segmentation.ipynb` → `notebooks/06_edge_detection.ipynb` → `notebooks/07_feature_extraction.ipynb` → `notebooks/08_invariance_testing.ipynb` → `notebooks/09_shoreline_change.ipynb` → `notebooks/10_comparative_analysis.ipynb`. Notebook 11 (`11_full_pipeline.ipynb`) is the end-to-end rerun: it starts from the clipped 10 m bands (`*_10m.tif`) + SCL, repeats 02–10 in one file, and writes only `11_*` outputs. Notebook 02 writes the cloud-masked bands, so 03–06 can then run independently; Notebook 07 re-extracts ordered shoreline arcs from the clean mask and writes the arc CSV; Notebook 08 reads that CSV; Notebook 09 reads the arc CSV and the masks to build sea/pond components, 50 m transects, NSM/EPR, area change, and sensitivity; Notebook 10 reads the metric CSVs from 02–09 and writes the comparison and evaluation tables. The functions used are in `src/preprocessing.py`, `src/enhancement.py`, `src/water_index.py`, `src/segmentation.py`, `src/edge_detection.py`, `src/contour_extraction.py`, `src/shape_descriptor.py`, `src/shoreline_analysis.py`, and `src/evaluation.py`. Imagery is read from `data/processed/sentinel2/<date>/<date>_<band>_masked_10m.tif`, ground truth masks from `data/ground_truth/masks/`, processed outputs are written to `data/processed/` (cloud_mask, enhanced, ndwi, mndwi, segmentation, edges, contours), and figures, maps, and tables to `results/figures`, `results/maps`, and `results/metrics`. Notebook 00 documents acquisition; notebook 01 is handled separately by Fauzan.
 
 ### Implementation Format for Each Technique
 
@@ -1185,8 +1190,9 @@ Report structure:
 
 - **AOI:** `data/aoi/timbulsloko.geojson`, one polygon, 16.947 km²; 169,403
   pixels at 10 m after clipping.
-- **Sentinel-2:** four approved scenes (primary + backup per epoch), five bands
-  (B03/B04/B08/B11/SCL), 569 × 576 px, EPSG:32749. AOI cloud: 2016 primary
+- **Sentinel-2:** four approved scenes (primary + backup per epoch), six bands
+  (B02/B03/B04/B08/B11/SCL), 569 × 576 px, EPSG:32749. B02 is visualization
+  only (2016 B02 baseline N0212 vs Browser N0500). AOI cloud: 2016 primary
   0.22%, 2016 backup 0.23%, 2026 primary and backup 0.005%.
 - **Landsat:** L8 2016-08-19 and L9 2026-06-20, C2 L2 Tier 1, 30 m, EPSG:32749;
   AOI cloud 0.048% and 0.074%.
@@ -1232,7 +1238,7 @@ Report structure:
 | 09 | NSM and EPR | signed offset along the normal; + = water body shrinks (sea: seaward/accretion); EPR = NSM / 9.87 yr (2016-08-12 → 2026-06-26); stable threshold ±10 m (1 px) |
 | 09 | LRR | not reported: with two epochs LRR ≡ EPR; requires ≥3 periods |
 | 10 | Comparison criteria | entropy and edge gain; Otsu separability; water fraction fixed vs Otsu; edge components and small fragments; FD reconstruction RMSE; invariance distance; NSM sensitivity across three segmentation configs |
-| 11 | End-to-end rerun | starts from `*_10m.tif` + SCL, repeats 02–10; parity against 02–09 CSVs at reported precision; writes only `11_*` |
+| 11 | End-to-end rerun | starts from `*_10m.tif` + SCL, repeats 02–10; writes only `11_*` |
 | All | Random seed | 42 |
 
 ## 18.2 Preliminary Results from Notebook 04: Water Index Distribution (`certain` pixels)
@@ -1395,9 +1401,7 @@ Notebook 10 reads the metric CSVs from Notebooks 02–09 (135 comparison rows) a
 
 `11_full_pipeline.ipynb` starts from the clipped, **unmasked** 10 m bands plus SCL, rebuilds the three-state mask, and reruns preprocessing, enhancement, indices, segmentation, edges, contours/descriptors, invariance, shoreline change, and the comparative summary in one file. It is a reproducibility check and a compact demonstration, not a replacement for 02–10; it writes only `11_*` outputs.
 
-**Parity:** 99/99 checks pass at the precision of the reference CSVs — 02 valid/certain/cloud counts and AOI area; 03 entropy and edge gain; 04 separability and Otsu thresholds; 05 water fraction and area; 06 edge pixels and small components; 07 arc counts, lengths, and K = 32 RMSE; 08 FD relative distances; 09 NSM medians, net area, sea-component area, and sensitivity medians. The parity table is `results/metrics/11_paritas.csv`; any future mismatch is reported as `BEDA` instead of being hidden.
-
-**Outputs:** `results/metrics/11_ringkasan_pipeline.csv` (71 rows), `11_paritas.csv` (99 rows), `11_evaluasi.csv` (13 status rows). Each implementation step now ends with its own figure: `11_praproses_mask.png` (§4.1, three-state mask and the `valid`/`certain` masks), `11_enhancement.png` (§4.2), `11_indeks.png` (§4.3, indices with the Otsu level drawn on the histogram), `11_segmentasi.png` (§4.4, the four index × method combinations), `11_tepi.png` (§4.5, clean mask plus four edge maps), `11_kontur_deskriptor.png` (§4.6, arcs, FD magnitude spectrum, K = 8/16/32 reconstruction), `11_invariansi.png` (§4.7, FD and chain-code invariance per transform), `11_perubahan_pantai.png` (§4.8), and `11_komparasi.png` (§4.9). The accuracy cells still skip: labels remain unfilled, and the result is still an uncorrected waterline displacement, not an erosion rate.
+**Outputs:** `results/metrics/11_ringkasan_pipeline.csv` (71 rows), `11_evaluasi.csv` (13 status rows). Each implementation step now ends with its own figure: `11_praproses_mask.png` (§4.1, three-state mask and the `valid`/`certain` masks), `11_enhancement.png` (§4.2), `11_indeks.png` (§4.3, indices with the Otsu level drawn on the histogram), `11_segmentasi.png` (§4.4, the four index × method combinations), `11_tepi.png` (§4.5, clean mask plus four edge maps), `11_kontur_deskriptor.png` (§4.6, arcs, FD magnitude spectrum, K = 8/16/32 reconstruction), `11_invariansi.png` (§4.7, FD and chain-code invariance per transform), `11_perubahan_pantai.png` (§4.8), and `11_komparasi.png` (§4.9). The accuracy cells still skip: labels remain unfilled, and the result is still an uncorrected waterline displacement, not an erosion rate.
 
 ## 18.10 Not Yet Filled
 

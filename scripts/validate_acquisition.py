@@ -25,7 +25,7 @@ GT = os.path.join(ROOT, "data", "ground_truth")
 PROC_S2 = os.path.join(ROOT, "data", "processed", "sentinel2")
 PROC_LS = os.path.join(ROOT, "data", "processed", "landsat")
 OUT = os.path.join(ROOT, "results", "metrics", "01_acquisition_check.csv")
-S2_BANDS = ("B03", "B04", "B08", "B11", "SCL")
+S2_BANDS = ("B02", "B03", "B04", "B08", "B11", "SCL")
 LS_BANDS = ("SR_B3", "SR_B5", "SR_B6", "QA_PIXEL")
 
 
@@ -50,7 +50,7 @@ def check_s2(rows, r):
     paths = {b: os.path.join(folder, f"{day}_{b}_10m.tif") for b in S2_BANDS}
     missing = [b for b, p in paths.items() if not os.path.exists(p)]
     add(rows, f"s2_bands_{day}", not missing,
-        "5 bands present" if not missing else f"missing {missing}")
+        f"{len(S2_BANDS)} bands present" if not missing else f"missing {missing}")
     if missing:
         return
     grids = {b: grid_of(paths[b]) for b in S2_BANDS}
@@ -62,7 +62,7 @@ def check_s2(rows, r):
     add(rows, f"s2_scl_{day}", set(np.unique(scl)) <= set(range(12)),
         f"classes {sorted(int(v) for v in np.unique(scl))}")
     maxes = {}
-    for b in ("B03", "B04", "B08", "B11"):
+    for b in ("B02", "B03", "B04", "B08", "B11"):
         with rasterio.open(paths[b]) as src:
             maxes[b] = float(src.read(1).max())
     add(rows, f"s2_nonzero_{day}", all(v > 0 for v in maxes.values()),

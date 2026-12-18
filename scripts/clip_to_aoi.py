@@ -1,6 +1,6 @@
 """Clip ekspor Browser ke AOI dan satukan grid 10 m untuk semua band.
 
-Input : data/raw/sentinel2/<year>/<date>/ (B03, B04, B08, B11, SCL_20m)
+Input : data/raw/sentinel2/<year>/<date>/ (B02, B03, B04, B08, B11, SCL_20m)
 Output: data/processed/sentinel2/<date>/<date>_<band>_10m.tif
 
 Reflectance sudah 10 m dari Browser (tanpa resampling ulang); SCL 20 m
@@ -23,14 +23,14 @@ from rasterio.warp import Resampling, reproject, transform_geom
 from rasterio.windows import from_bounds
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.insert(0, ROOT)
 
-from water_index import save_tif  # noqa: E402
+from src.water_index import save_tif  # noqa: E402
 
 RAW_DIR = os.path.join(ROOT, "data", "raw", "sentinel2")
 PROC_DIR = os.path.join(ROOT, "data", "processed", "sentinel2")
 AOI_PATH = os.path.join(ROOT, "data", "aoi", "timbulsloko.geojson")
-BANDS = ("B03", "B04", "B08", "B11")
+BANDS = ("B03", "B04", "B08", "B11", "B02")  # B03 dipakai sebagai acuan grid
 SCL_MIN, SCL_MAX = 0, 11
 
 
@@ -42,7 +42,7 @@ def aoi_geometry(crs):
 
 
 def scene_dirs():
-    """Semua folder <year>/<date> yang punya 4 band dan SCL 20 m."""
+    """Semua folder <year>/<date> yang punya 5 band dan SCL 20 m."""
     for path in sorted(glob.glob(os.path.join(RAW_DIR, "*", "20??-??-??"))):
         names = os.listdir(path)
         if all(any(f"_{b}_(Raw)" in n for n in names) for b in BANDS) and \

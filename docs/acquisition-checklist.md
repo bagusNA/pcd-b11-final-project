@@ -32,12 +32,12 @@ Answer the Theme 8 question with measured numbers:
 | Item | Current |
 |---|---|
 | Sentinel-2 scenes | 4 exported and approved (2016-08-12, 2016-09-01, 2026-06-26, 2026-06-11) |
-| Bands | B03, B04, B08, B11, SCL |
+| Bands | B02, B03, B04, B08, B11, SCL |
 | SCL / QA | **present** (2016 SCL baseline N0212 caveat) |
 | Product IDs, UTC times, cloud % in AOI | ready; AOI cloud ≤ 0.23% |
 | AOI GeoJSON | **ready** — `data/aoi/timbulsloko.geojson` (16.947 km²) |
 | Candidate scenes | 41 found (11 + 30); 4 exported and clipped |
-| Processed Sentinel-2 | 4 scenes × 5 bands, 569×576 px, EPSG:32749 |
+| Processed Sentinel-2 | 4 scenes × 6 bands, 569×576 px, EPSG:32749 |
 | Baseline labels | points ready (171 + 158); labels **0** |
 | QGIS labeling | **ready** — `qgis/timbulsloko_labels.qgs` |
 | Landsat | **ready** — L8 2016-08-19, L9 2026-06-20 |
@@ -73,7 +73,7 @@ Answer the Theme 8 question with measured numbers:
       Valid area ≈ 17.5 km²; the full bounding box is ≈ 33.8 km² and is
       **47.9% nodata** — do not use the full box as AOI.
 - [x] Analysis CRS: **EPSG:32749 (UTM 49S)**. GeoJSON stored in EPSG:4326.
-- [x] Bands: S2 `B03, B04, B08, B11, SCL`; Landsat `SR_B3, SR_B5, SR_B6, QA_PIXEL`.
+- [x] Bands: S2 `B02, B03, B04, B08, B11, SCL`; Landsat `SR_B3, SR_B5, SR_B6, QA_PIXEL`.
 - [x] Cloud thresholds: primary S2 < 10% in AOI; backup < 20%; Landsat < 20%.
 - [x] Labels: 150/epoch, seed 42; 2016 dev, 2026 test.
 - [x] Tide station: Semarang (BMKG) or nearest; record datum and station offset.
@@ -99,7 +99,7 @@ data/
   raw/
     sentinel2/
       2016/
-        2016-08-12/                # Browser export, 5 bands
+        2016-08-12/                # Browser export + PC B02/SCL, 6 bands
         <backup-date>/
       2026/
         2026-06-26/
@@ -249,7 +249,7 @@ all on tile **T49MDN**. No scene was downloaded.
 `data/processed/sentinel2/<date>/`
 
 - [x] Copernicus Browser → `Download → Analytical → GeoTIFF`.
-- [x] Select `B03, B04, B08, B11, SCL`.
+- [x] Select `B03, B04, B08, B11, SCL`; later add `B02` via `scripts/fetch_b02.py`.
 - [x] Native resolution; **raw values** (no stretch); EPSG:32749 if offered,
       otherwise EPSG:4326.
 - [x] Download and extract to `data/raw/sentinel2/<year>/<date>/`.
@@ -260,7 +260,7 @@ all on tile **T49MDN**. No scene was downloaded.
 
 **Acceptance per scene**
 
-- [x] 5 bands present.
+- [x] 6 bands present.
 - [x] All bands share shape, transform, and CRS after clipping.
 - [x] AOI coverage 100%; no all-zero band.
 - [x] SCL categories in 0–11.
@@ -270,7 +270,9 @@ all on tile **T49MDN**. No scene was downloaded.
 
 - Browser Analytical export: `TIFF (32-bit float)`, `CUSTOM` 10 m, `UTM 49S
   (EPSG:32749)`, raw bands B03/B04/B08/B11. One zip per scene (~7 MB) extracted
-  to `data/raw/sentinel2/<year>/<date>/`.
+  to `data/raw/sentinel2/<year>/<date>/`. B02 was added later into the same
+  folders by `scripts/fetch_b02.py` from Planetary Computer (2026 N0512 matches
+  CDSE; 2016 N0212 differs from Browser N0500, visualization-only caveat).
 - **SCL caveat:** Browser Analytical returns "Scene classification map" as a
   3-band RGB (0–1), not classes 0–11. `scripts/fetch_scl.py` fetches the raw SCL
   COG from Microsoft Planetary Computer (same ESA L2A product) into the same
@@ -278,7 +280,7 @@ all on tile **T49MDN**. No scene was downloaded.
   reflectance is N0500. The AOI cloud fraction from the 2016 SCL is 0.22/0.23%,
   so the baseline mismatch does not change the cloud decision.
 - `scripts/clip_to_aoi.py` clips to the AOI and resamples SCL 20 m → 10 m with
-  nearest-neighbour. Processed scenes: **569 × 576 px**, EPSG:32749, 5 bands,
+  nearest-neighbour. Processed scenes: **569 × 576 px**, EPSG:32749, 6 bands,
   **169,403 AOI pixels**, 0 nodata inside the AOI.
 - AOI cloud from SCL: **2016-08-12 0.22%**, **2016-09-01 0.23%**,
   **2026-06-26 0.00%**, **2026-06-11 0.00%** — all below 10%. Shadow (class 3):
@@ -662,7 +664,7 @@ inputs (labels and 2016 tide), not data-quality defects.
 
 ## 14. Definition of done
 
-- [x] 4 Sentinel-2 scenes (2 per epoch) with B03, B04, B08, B11, SCL.
+- [x] 4 Sentinel-2 scenes (2 per epoch) with B02, B03, B04, B08, B11, SCL.
 - [x] 2 Landsat scenes (L8 2016, L9 2026) with SR_B3, SR_B5, SR_B6, QA_PIXEL.
 - [x] All scenes clipped to the AOI, same CRS, no nodata inside.
 - [x] `data/raw/scenes.csv` complete; primary S2 cloud < 10%.

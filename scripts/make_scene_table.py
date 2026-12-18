@@ -59,7 +59,7 @@ def s2_rows():
         day = r["datetime_utc"][:10]
         folder = os.path.join(PROC_S2, day)
         files = [os.path.join(folder, f"{day}_{b}_10m.tif")
-                 for b in ("B03", "B04", "B08", "B11", "SCL")]
+                 for b in ("B02", "B03", "B04", "B08", "B11", "SCL")]
         missing = [f for f in files if not os.path.exists(f)]
         if missing:
             raise FileNotFoundError(f"file S2 tidak lengkap untuk {day}: {missing}")
@@ -69,7 +69,12 @@ def s2_rows():
         shadow = (scl == 3) & valid
         cloud_pct = 100 * cloud.sum() / valid.sum()
         cloud_shadow_pct = 100 * (cloud | shadow).sum() / valid.sum()
+        b02_note = ("B02 PC N0212 (beda baseline dari Browser N0500), "
+                    "visualisasi true color"
+                    if day.startswith("2016")
+                    else "B02 PC N0512, visualisasi true color")
         notes = ("Browser 10 m, no stretch; B11/SCL native 20 m resampled to 10 m; "
+                 f"{b02_note}; "
                  f"scene cloud {r['cloud_cover_scene']}%; "
                  f"SCL baseline {'N0212' if day.startswith('2016') else 'N0512'}")
         if r["role"] == "backup" and r["cloud_ok"].lower() == "false":
@@ -83,10 +88,10 @@ def s2_rows():
             "tile_path_row": r["tile"],
             "cloud_pct_aoi": round(float(cloud_pct), 3),
             "cloud_shadow_pct_aoi": round(float(cloud_shadow_pct), 3),
-            "bands": "B03,B04,B08,B11,SCL",
+            "bands": "B02,B03,B04,B08,B11,SCL",
             "native_res_m": 10,
             "crs": "EPSG:32749",
-            "source": "CDSE Browser (reflectance) + Planetary Computer (SCL)",
+            "source": "CDSE Browser (B03/B04/B08/B11) + Planetary Computer (SCL, B02)",
             "download_date": DOWNLOAD_DATE,
             "role": r["role"],
             "notes": notes,
